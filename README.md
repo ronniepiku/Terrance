@@ -16,7 +16,8 @@ A hobby humanoid robot modelled on Terrance and Phillip from South Park: about 7
 ## Layout
 - `freecad/`: FreeCAD + CROSS macros. Run on `terrance_humanoid.FCStd` (which holds `Dims`), in this order: `cross_fix_names` (after any New Link/Joint), `make_right_leg`, `make_upper_body`, `set_masses`.
 - `urdf/`: `Terrance.urdf` exported by CROSS (27 links, 26 joints, 23 actuated) and `joints_projectframe.csv`, the source of truth for joint positions.
-- `sim/`: `urdf_to_mjcf.py` builds `terrance.xml` for MuJoCo; `check_model.py` runs the Gate 1 sanity checks.
+- `sim/`: `urdf_to_mjcf.py` builds `terrance.xml` for MuJoCo; `check_model.py` runs the Gate 1 sanity checks; `stair_study.py` is the quasi-static step-up study.
+- `docs/gate1-stair-study.md` and `results/`: step-up results and data.
 
 ## Simulation quick start
 ```
