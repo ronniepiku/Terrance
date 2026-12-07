@@ -1,0 +1,73 @@
+# make_right_leg.FCMacro  (Terrance, FreeCAD + CROSS)
+# Creates the right leg (6 links, 6 joints) as a mirror of the left leg.
+# Positions follow Dims; frames use the same rotations as the left leg.
+# Right hip roll limits are mirrored (outward is negative on the right).
+# Safe to re-run: objects whose Label already exists are reused, not duplicated.
+import FreeCAD as App
+import FreeCADGui as Gui
+from freecad.cross.wb_utils import is_robot
+from freecad.cross.link_proxy import make_link
+from freecad.cross.joint_proxy import make_joint
+
+d = App.ActiveDocument
+robot = [o for o in d.Objects if is_robot(o)][0]
+Gui.Selection.clearSelection()
+
+def get_or_make(label, maker):
+    found = d.getObjectsByLabel(label)
+    if found:
+        return found[0]
+    o = maker(label)
+    robot.addObject(o)
+    o.Label = label
+    o.Label2 = ""      # URDF name = Label (same convention as cross_fix_names)
+    d.recompute()
+    return o
+
+ROT_NONE = App.Rotation()
+ROT_X = App.Rotation(App.Vector(0, 1, 0), 90)    # joint Z -> +X (roll)
+ROT_Y = App.Rotation(App.Vector(1, 0, 0), -90)   # joint Z -> +Y (pitch, from roll frame)
+ROT_AR = App.Rotation(App.Vector(1, 0, 0), 90)   # joint Z -> +X (ankle roll, from shank frame)
+
+# name, parent, child, rotation, {origin path: expression}, lower, upper, effort
+LEG = [
+    ("r_hip_yaw",     "pelvis",          "r_hip_yaw_link",  ROT_NONE,
+        {"Origin.Base.y": "-Dims.hip_y", "Origin.Base.z": "Dims.hip_yaw_z"}, -45, 45, 6),
+    ("r_hip_roll",    "r_hip_yaw_link",  "r_hip_roll_link", ROT_X,
+        {"Origin.Base.z": "Dims.z_hip - Dims.hip_yaw_z"}, -35, 20, 6),
+    ("r_hip_pitch",   "r_hip_roll_link", "r_thigh",         ROT_Y, {}, -125, 30, 17),
+    ("r_knee",        "r_thigh",         "r_shank",         ROT_NONE,
+        {"Origin.Base.x": "Dims.thigh"}, 0, 145, 17),
+    ("r_ankle_pitch", "r_shank",         "r_ankle_link",    ROT_NONE,
+        {"Origin.Base.x": "Dims.shank"}, -40, 50, 6),
+    ("r_ankle_roll",  "r_ankle_link",    "r_foot",          ROT_AR, {}, -25, 25, 6),
+]
+
+for name, parent, child, rot, exprs, lo, hi, eff in LEG:
+    get_or_make(child, make_link)
+    j = get_or_make(name, make_joint)
+    d.recompute()
+    j.Parent = parent
+    d.recompute()
+    j.Child = child
+    j.Type = "revolute"
+    j.Origin = App.Placement(App.Vector(0, 0, 0), rot)
+    for path, ex in exprs.items():
+        j.setExpression(path, ex)
+    j.LowerLimit = lo
+    j.UpperLimit = hi
+    j.Effort = eff
+    d.recompute()
+
+expected = {"r_hip_yaw": (0, -55, 15), "r_hip_roll": (0, -55, -30),
+            "r_hip_pitch": (0, -55, -30), "r_knee": (0, -55, -190),
+            "r_ankle_pitch": (0, -55, -350), "r_ankle_roll": (0, -55, -350)}
+ok = True
+for name, exp in expected.items():
+    j = d.getObjectsByLabel(name)[0]
+    b = j.Placement.Base
+    good = abs(b.x - exp[0]) < 0.01 and abs(b.y - exp[1]) < 0.01 and abs(b.z - exp[2]) < 0.01
+    ok &= good
+    print(f"{'ok ' if good else 'BAD'} {name:14} parent={j.Parent:16} child={j.Child:16} "
+          f"pos=({b.x:.1f}, {b.y:.1f}, {b.z:.1f}) limits={j.LowerLimit:g}/{j.UpperLimit:g}")
+print("make_right_leg:", "all checks passed" if ok else "CHECK FAILED, send this output")

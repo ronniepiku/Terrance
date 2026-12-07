@@ -1,0 +1,101 @@
+# make_upper_body.FCMacro  (Terrance, FreeCAD + CROSS)
+# Creates torso, both arms, neck and head (11 links, 11 joints) from the
+# joint CSV, Rev A.1: waist_yaw and wrist_roll are FIXED joints.
+# Positions follow Dims. Each joint turns about its Origin's Z (CROSS rule).
+# Frames (checked by forward kinematics against joints_projectframe.csv):
+#   shoulder_link, forearm, hand, head: x fwd, y DOWN, z left  -> offsets along +y
+#   upper_arm: y DOWN, z fwd
+# Limits in degrees (mm for the gripper). Servo efforts are PLACEHOLDERS.
+# Safe to re-run: objects whose Label already exists are reused.
+import FreeCAD as App
+import FreeCADGui as Gui
+from freecad.cross.wb_utils import is_robot
+from freecad.cross.link_proxy import make_link
+from freecad.cross.joint_proxy import make_joint
+
+d = App.ActiveDocument
+robot = [o for o in d.Objects if is_robot(o)][0]
+Gui.Selection.clearSelection()
+
+def get_or_make(label, maker):
+    found = d.getObjectsByLabel(label)
+    if found:
+        return found[0]
+    o = maker(label)
+    robot.addObject(o)
+    o.Label = label
+    o.Label2 = ""
+    d.recompute()
+    return o
+
+V = App.Vector
+NONE = App.Rotation()
+TO_Y = App.Rotation(V(1, 0, 0), -90)     # z -> +Y (from an x-fwd, z-up frame)
+SH_ROLL = App.Rotation(V(0, 1, 0), 90)   # in shoulder_link frame: z -> +X
+ELBOW = App.Rotation(V(0, 1, 0), -90)    # in upper_arm frame: z -> +Y
+FLIP = App.Rotation(V(1, 0, 0), 180)     # right gripper opens towards -Y (outward)
+SERVO = 2.9   # N·m, Feetech STS3215 at 12 V, PLACEHOLDER: check datasheet
+GRIP_N = 20   # N, PLACEHOLDER
+
+def arm(s, p):
+    sy = "Dims.shoulder_y" if s > 0 else "-Dims.shoulder_y"
+    roll = (-10, 100) if s > 0 else (-100, 10)
+    grip = NONE if s > 0 else FLIP
+    return [
+        (f"{p}_shoulder_pitch", "torso", f"{p}_shoulder_link", "revolute", TO_Y,
+         {"Origin.Base.y": sy, "Origin.Base.z": "Dims.shoulder_z - Dims.waist_z"}, -150, 60, SERVO),
+        (f"{p}_shoulder_roll", f"{p}_shoulder_link", f"{p}_upper_arm", "revolute", SH_ROLL,
+         {}, roll[0], roll[1], SERVO),
+        (f"{p}_elbow", f"{p}_upper_arm", f"{p}_forearm", "revolute", ELBOW,
+         {"Origin.Base.y": "Dims.upper_arm"}, -140, 0, SERVO),
+        (f"{p}_wrist_roll", f"{p}_forearm", f"{p}_hand", "fixed", NONE,
+         {"Origin.Base.y": "Dims.forearm"}, 0, 0, 0),
+        (f"{p}_gripper", f"{p}_hand", f"{p}_fingers", "prismatic", grip,
+         {"Origin.Base.y": "Dims.grip_off"}, 0, 80, GRIP_N),
+    ]
+
+BODY = [("waist_yaw", "pelvis", "torso", "fixed", NONE,
+         {"Origin.Base.z": "Dims.waist_z"}, 0, 0, 0)]
+BODY += arm(1, "l") + arm(-1, "r")
+BODY += [
+    ("neck_pan", "torso", "neck", "revolute", NONE,
+     {"Origin.Base.z": "Dims.neck_pan_z - Dims.waist_z"}, -90, 90, SERVO),
+    ("neck_tilt", "neck", "head", "revolute", TO_Y,
+     {"Origin.Base.z": "Dims.neck_tilt_z - Dims.neck_pan_z"}, -40, 30, SERVO),   # + = face down
+    ("head_flap", "head", "head_upper", "revolute", NONE,
+     {"Origin.Base.x": "Dims.flap_x", "Origin.Base.y": "-(Dims.flap_z - Dims.neck_tilt_z)"},
+     -35, 0, SERVO),                                                           # - = opens
+]
+
+for name, parent, child, jtype, rot, exprs, lo, hi, eff in BODY:
+    get_or_make(child, make_link)
+    j = get_or_make(name, make_joint)
+    d.recompute()
+    j.Parent = parent
+    d.recompute()
+    j.Child = child
+    j.Type = jtype
+    j.Origin = App.Placement(V(0, 0, 0), rot)
+    for path, ex in exprs.items():
+        j.setExpression(path, ex)
+    j.LowerLimit = lo
+    j.UpperLimit = hi
+    j.Effort = eff
+    d.recompute()
+
+# absolute joint positions from joints_projectframe.csv (mm)
+expected = {"waist_yaw": (0, 0, 40), "neck_pan": (0, 0, 115), "neck_tilt": (0, 0, 130),
+            "head_flap": (-95, 0, 190)}
+for p, y in (("l", 135), ("r", -135)):
+    expected.update({f"{p}_shoulder_pitch": (0, y, 85), f"{p}_shoulder_roll": (0, y, 85),
+                     f"{p}_elbow": (0, y, -45), f"{p}_wrist_roll": (0, y, -165),
+                     f"{p}_gripper": (0, y, -200)})
+ok = True
+for name, exp in expected.items():
+    j = d.getObjectsByLabel(name)[0]
+    b = j.Placement.Base
+    good = all(abs(a - e) < 0.01 for a, e in zip((b.x, b.y, b.z), exp))
+    ok &= good
+    print(f"{'ok ' if good else 'BAD'} {name:17} {j.Type:9} parent={j.Parent:17} "
+          f"pos=({b.x:.1f}, {b.y:.1f}, {b.z:.1f}) limits={j.LowerLimit:g}/{j.UpperLimit:g}")
+print("make_upper_body:", "all checks passed" if ok else "CHECK FAILED, send this output")
