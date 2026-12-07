@@ -81,6 +81,11 @@ def torques(m, d, sole, bid, dofadr):
     return f, tau
 
 
+def home_height(m):
+    """Pelvis height above the sole when standing straight (0.40 for 160 mm legs)."""
+    return float(m.body("pelvis").pos[2])
+
+
 def run(xml, out_dir, risers):
     m = mujoco.MjModel.from_xml_path(xml)
     d = mujoco.MjData(m)
@@ -92,7 +97,7 @@ def run(xml, out_dir, risers):
     for riser_mm in risers:
         riser = riser_mm / 1000
         rows = []
-        for z_p in np.arange(riser + 0.20, riser + 0.40, 0.005):
+        for z_p in np.arange(riser + 0.20, riser + home_height(m), 0.005):
             sole, e_ik, e_com = solve(m, d, riser, z_p, qadr, dofadr, bid)
             if e_ik > 1e-3:
                 continue        # leg cannot reach this height

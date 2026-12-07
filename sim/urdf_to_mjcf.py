@@ -76,8 +76,10 @@ def convert(urdf_path, out_path, hip_y_mm=None, thigh_mm=None, shank_mm=None):
     """hip_y_mm: optional hip half-spacing override (default 55). Moves the hip yaw
     joints and shifts every leg box (all leg boxes sit at |y| = 55) to match."""
     root = ET.parse(urdf_path).getroot()
+    dT = (thigh_mm - 160.0) if thigh_mm is not None else 0.0     # extension in mm
+    dS = (shank_mm - 160.0) if shank_mm is not None else 0.0
     for jn, mm in (("knee", thigh_mm), ("ankle_pitch", shank_mm)):
-        if mm is not None:           # kinematics only: boxes and masses are not rescaled
+        if mm is not None:
             for j in root.findall("joint"):
                 if j.get("name") in (f"l_{jn}", f"r_{jn}"):
                     o = j.find("origin"); xyz = o.get("xyz").split()
@@ -90,6 +92,22 @@ def convert(urdf_path, out_path, hip_y_mm=None, thigh_mm=None, shank_mm=None):
                 xyz[1] = f"{(1 if j.get('name')[0] == 'l' else -1) * hip_y_mm / 1000:.6g}"
                 o.set("xyz", " ".join(xyz))
     links = {l.get("name"): l for l in root.findall("link")}
+    G_PER_MM = 0.001                 # kg per mm of extra thigh or shank (tube, printed ends, belt run)
+    for nm, d_mm, w in (("thigh", dT, 0.070), ("shank", dS, 0.060)):
+        if d_mm == 0:
+            continue
+        for side in "lr":
+            inert = links[f"{side}_{nm}"].find("inertial")
+            m0 = float(inert.find("mass").get("value"))
+            m1 = m0 + G_PER_MM * d_mm
+            o = inert.find("origin"); xyz = o.get("xyz").split()
+            xyz[0] = f"{float(xyz[0]) + d_mm / 2000:.6g}"; o.set("xyz", " ".join(xyz))
+            Lb = 0.160 + d_mm / 1000                                 # box model of the link
+            I = inert.find("inertia")
+            I.set("ixx", f"{m1 / 12 * 2 * w * w:.6g}")
+            I.set("iyy", f"{m1 / 12 * (w * w + Lb * Lb):.6g}")
+            I.set("izz", f"{m1 / 12 * (w * w + Lb * Lb):.6g}")
+            inert.find("mass").set("value", f"{m1:.6g}")
     joints = root.findall("joint")
     children = {}
     child_of = {}
@@ -100,6 +118,12 @@ def convert(urdf_path, out_path, hip_y_mm=None, thigh_mm=None, shank_mm=None):
     roots = [n for n in links if n not in child_of]
     assert len(roots) == 1, f"expected one root link, got {roots}"
     bx = boxes()
+    if dT or dS:
+        def shift(c, sz, dz_c, dz_s):
+            return ((c[0], c[1], c[2] + dz_c), (sz[0], sz[1], sz[2] + dz_s))
+        moves = {"thigh": (-dT / 2, dT), "shank": (-dT - dS / 2, dS),
+                 "ankle_link": (-dT - dS, 0), "foot": (-dT - dS, 0)}
+        bx = {k: (shift(c, sz, *moves[k[2:]]) if k[2:] in moves else (c, sz)) for k, (c, sz) in bx.items()}
     if hip_y_mm is not None:
         bx = {k: ((c[0], math.copysign(hip_y_mm, c[1]), c[2]) if abs(c[1]) == 55 else c, sz)
               for k, (c, sz) in bx.items()}
@@ -162,7 +186,7 @@ def convert(urdf_path, out_path, hip_y_mm=None, thigh_mm=None, shank_mm=None):
             c = j.find("child").get("link")
             add_body(b, c, p, Rj, world_p + world_R @ p, world_R @ Rj)
 
-    add_body(world, roots[0], np.array([0, 0, BASE_HEIGHT]), np.eye(3), np.array([0, 0, 0.0]), np.eye(3))
+    add_body(world, roots[0], np.array([0, 0, BASE_HEIGHT + (dT + dS) / 1000.0]), np.eye(3), np.array([0, 0, 0.0]), np.eye(3))
 
     act = ET.SubElement(m, "actuator")
     for name, jt, eff in actuators:

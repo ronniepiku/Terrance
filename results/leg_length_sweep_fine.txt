@@ -1,0 +1,4 @@
+thigh = shank = 160 mm (standing pelvis 400 mm): largest riser with a foot-lift path 150 mm  (ratio 0.47 of leg length)
+thigh = shank = 175 mm (standing pelvis 430 mm): largest riser with a foot-lift path 180 mm  (ratio 0.51 of leg length)
+thigh = shank = 190 mm (standing pelvis 460 mm): largest riser with a foot-lift path 210 mm  (ratio 0.55 of leg length)
+thigh = shank = 200 mm (standing pelvis 480 mm): largest riser with a foot-lift path 230 mm  (ratio 0.57 of leg length)

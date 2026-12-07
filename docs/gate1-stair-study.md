@@ -71,3 +71,18 @@ I tried to execute the climb in a dynamic simulation (`sim/stair_climb.py`: a 20
 Reading: about 190 mm of thigh and shank would be needed for the 200 mm design riser, and about 200 mm for the 220 mm stretch riser. Longer legs raise mass and torque (knee torque grows with the lever arm and the extra weight), so the study must be rerun with the changed model before choosing. Options that avoid longer legs: more knee and hip flexion in the actuator packaging, a shorter foot (the toe is the first thing to hit the edge), a smaller design riser, or a gait that does not lift a foot onto the step (for example a knee-and-hands crawl). Kinematic limits only: balance, torque and the body-to-step clearance are not covered, and the path points are coarse.
 
 Dynamic observation from the phases that did run: with both hands on the step at pelvis 375 mm, the left shoulder pitch reached about 60% of its 2.9 N·m peak. The static contact model predicted far less (0.10 to 0.26), because the position-controlled arms in the simulation carry more than the optimal share. Arm loads need a force-sharing controller, not just stiff joints.
+
+## Follow-up: 190 mm thigh and shank (`results/stair_200mm_L190.csv`, `results/leg_length_sweep_fine.txt`)
+The converter can now rebuild the model with other thigh and shank lengths (from Python: `convert(urdf, out, thigh_mm=190, shank_mm=190)`). Leg link masses are raised by 1 g per mm of extension (an assumption), their centres of mass and box inertias are rescaled, and the standing height becomes 460 mm.
+
+| | 160 mm legs (now) | 190 mm legs |
+|---|---|---|
+| Largest riser with a foot-lift path | 150 mm | **210 mm** (180 mm at 175, 230 mm at 200) |
+| Robot mass | 10.23 kg | 10.35 kg |
+| Centre of mass height | 372 mm | 419 mm |
+| Foot-flat single-leg band (pelvis above the step sole) | 325 to 395 mm | 365 to 455 mm |
+| Knee static peak in the band | 8.0 N·m | **10.2 N·m** (about 20 N·m moving, over the 12 N·m continuous rating, under the 34 N·m peak) |
+| Hip roll static | 5.5 N·m | 5.6 N·m |
+| Hip pitch, ankle pitch static | 0.4, 1.5 N·m | 0.5, 1.5 N·m |
+
+Reading: 190 mm legs clear the 200 mm design riser with 10 mm to spare but not the 220 mm stretch riser (that needs about 200 mm). The cost is small in mass (+0.12 kg, on top of the 1.2 kg already over the 9 kg limit), a higher centre of mass (47 mm), and a knee that sits closer to its limits: 10.2 N·m static, so the 12 N·m continuous rating is exceeded sooner and in more of the climb. The hip roll problem does not go away. The foot-lift check is kinematic only: balance, torque while moving and clearance of the body against the step still have to be tested dynamically.
