@@ -26,3 +26,6 @@ python sim/check_model.py sim/terrance.xml urdf/joints_projectframe.csv
 python -m mujoco.viewer --mjcf=sim/terrance.xml
 ```
 Each CROSS joint turns about the Z axis of its Origin, so roll and pitch joints carry a rotated Origin.
+
+## Licence
+MIT, see `LICENSE`.
