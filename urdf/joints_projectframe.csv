@@ -1,0 +1,27 @@
+id,joint,side,parent_link,child_link,x_mm,y_mm,z_mm,type,axis,range,actuator_rev_a1
+1,l_hip_yaw,left,pelvis,l_hip_yaw_link,0,55,15,revolute,Z,±45°,Robstride EduLite 05
+1,r_hip_yaw,right,pelvis,r_hip_yaw_link,0,-55,15,revolute,Z,±45°,Robstride EduLite 05
+2,l_hip_roll,left,l_hip_yaw_link,l_hip_roll_link,0,55,-30,revolute,X,20° in / 35° out,Robstride EduLite 05
+2,r_hip_roll,right,r_hip_yaw_link,r_hip_roll_link,0,-55,-30,revolute,X,20° in / 35° out,Robstride EduLite 05
+3,l_hip_pitch,left,l_hip_roll_link,l_thigh,0,55,-30,revolute,Y,125° flex / 30° ext,Robstride RS-02
+3,r_hip_pitch,right,r_hip_roll_link,r_thigh,0,-55,-30,revolute,Y,125° flex / 30° ext,Robstride RS-02
+4,l_knee,left,l_thigh,l_shank,0,55,-190,revolute,Y,0 to 145° flex,Robstride RS-02
+4,r_knee,right,r_thigh,r_shank,0,-55,-190,revolute,Y,0 to 145° flex,Robstride RS-02
+5,l_ankle_pitch,left,l_shank,l_ankle_link,0,55,-350,revolute,Y,40° up / 50° down,Robstride EduLite 05
+5,r_ankle_pitch,right,r_shank,r_ankle_link,0,-55,-350,revolute,Y,40° up / 50° down,Robstride EduLite 05
+6,l_ankle_roll,left,l_ankle_link,l_foot,0,55,-350,revolute,X,±25°,Robstride EduLite 05
+6,r_ankle_roll,right,r_ankle_link,r_foot,0,-55,-350,revolute,X,±25°,Robstride EduLite 05
+7,waist_yaw,centre,pelvis,torso,0,0,40,fixed,-,-,"none (fixed, dropped in Rev A.1)"
+8,l_shoulder_pitch,left,torso,l_shoulder_link,0,135,85,revolute,Y,60° back / 150° fwd,Feetech STS3215
+8,r_shoulder_pitch,right,torso,r_shoulder_link,0,-135,85,revolute,Y,60° back / 150° fwd,Feetech STS3215
+9,l_shoulder_roll,left,l_shoulder_link,l_upper_arm,0,135,85,revolute,X,10° in / 100° out,Feetech STS3215
+9,r_shoulder_roll,right,r_shoulder_link,r_upper_arm,0,-135,85,revolute,X,10° in / 100° out,Feetech STS3215
+10,l_elbow,left,l_upper_arm,l_forearm,0,135,-45,revolute,Y,0 to 140° flex,Feetech STS3215
+10,r_elbow,right,r_upper_arm,r_forearm,0,-135,-45,revolute,Y,0 to 140° flex,Feetech STS3215
+11,l_wrist_roll,left,l_forearm,l_hand,0,135,-165,fixed,-,-,"none (fixed, dropped in Rev A.1)"
+11,r_wrist_roll,right,r_forearm,r_hand,0,-135,-165,fixed,-,-,"none (fixed, dropped in Rev A.1)"
+12,l_gripper,left,l_hand,l_fingers,0,135,-200,prismatic,linear,0 to 80 mm open,Feetech STS3215
+12,r_gripper,right,r_hand,r_fingers,0,-135,-200,prismatic,linear,0 to 80 mm open,Feetech STS3215
+13,neck_pan,centre,torso,neck,0,0,115,revolute,Z,±90°,Feetech STS3215
+14,neck_tilt,centre,neck,head,0,0,130,revolute,Y,30° down / 40° up,Feetech STS3215
+15,head_flap,centre,head,head_upper,-95,0,190,revolute,Y,0 to 35° open,Feetech ST3215-HS

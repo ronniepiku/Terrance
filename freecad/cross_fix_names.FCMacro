@@ -1,0 +1,34 @@
+# cross_fix_names.FCMacro  (Terrance, FreeCAD + CROSS)
+# CROSS names links/joints in the URDF from Description (Label2) if it is set,
+# and the toolbar sets it to "Link"/"Joint". Duplicate names make CROSS
+# silently undo renames. This clears Description on every CROSS link and joint
+# so the URDF name is the Label you see in the tree, then prints a table.
+# Run after creating new links/joints, BEFORE renaming them.
+import FreeCAD as App
+from freecad.cross.wb_utils import is_link, is_joint, is_robot
+
+doc = App.ActiveDocument
+if doc is None:
+    raise SystemExit("No active document")
+
+cleared = 0
+for o in doc.Objects:
+    if (is_link(o) or is_joint(o)) and o.Label2:
+        o.Label2 = ""
+        cleared += 1
+doc.recompute()
+
+print(f"cross_fix_names: cleared Description on {cleared} objects")
+for o in doc.Objects:
+    if is_robot(o):
+        print(f"ROBOT  {o.Label}")
+    elif is_link(o):
+        print(f"LINK   label={o.Label!r:24} desc={o.Label2!r}")
+    elif is_joint(o):
+        print(f"JOINT  label={o.Label!r:24} desc={o.Label2!r:8} type={o.Type:9} "
+              f"parent={o.Parent!r:20} child={o.Child!r}")
+labels = [o.Label for o in doc.Objects if is_link(o) or is_joint(o)]
+dups = sorted({l for l in labels if labels.count(l) > 1})
+blank = [o.Name for o in doc.Objects if (is_link(o) or is_joint(o)) and not o.Label]
+print("duplicates:", dups or "none")
+print("blank labels:", blank or "none")

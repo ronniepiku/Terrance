@@ -12,3 +12,20 @@ A hobby humanoid robot modelled on Terrance and Phillip from South Park: about 7
 - `main` is protected by convention: all changes come in through pull requests for review.
 - Branch names: `claude/...` for assistant work, `feature/...` or `fix/...` otherwise.
 - Pull requests: say what changed, what was run, and which reference documents are now out of date.
+
+## Layout
+- `freecad/`: FreeCAD + CROSS macros. Run on `terrance_humanoid.FCStd` (which holds `Dims`), in this order: `cross_fix_names` (after any New Link/Joint), `make_right_leg`, `make_upper_body`, `set_masses`.
+- `urdf/`: `Terrance.urdf` exported by CROSS (27 links, 26 joints, 23 actuated) and `joints_projectframe.csv`, the source of truth for joint positions.
+- `sim/`: `urdf_to_mjcf.py` builds `terrance.xml` for MuJoCo; `check_model.py` runs the Gate 1 sanity checks.
+
+## Simulation quick start
+```
+pip install mujoco numpy
+python sim/urdf_to_mjcf.py urdf/Terrance.urdf sim/terrance.xml
+python sim/check_model.py sim/terrance.xml urdf/joints_projectframe.csv
+python -m mujoco.viewer --mjcf=sim/terrance.xml
+```
+Each CROSS joint turns about the Z axis of its Origin, so roll and pitch joints carry a rotated Origin.
+
+## Licence
+MIT, see `LICENSE`.

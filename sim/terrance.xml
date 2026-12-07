@@ -1,0 +1,173 @@
+<mujoco model="Terrance">
+  <compiler angle="radian" inertiafromgeom="false" autolimits="true" />
+  <option timestep="0.002" integrator="implicitfast" />
+  <default>
+    <geom contype="2" conaffinity="1" density="0" rgba="0.85 0.75 0.55 0.6" friction="0.9 0.02 0.001" />
+    <joint damping="0.5" armature="0.01" />
+  </default>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.3 0.35 0.4" rgb2="0.2 0.25 0.3" />
+    <material name="grid" texture="grid" texrepeat="8 8" />
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true" />
+    <geom name="floor" type="plane" size="5 5 0.05" material="grid" contype="1" conaffinity="1" />
+    <body name="pelvis" pos="0 0 0.4" quat="1 0 0 0">
+      <freejoint name="root" />
+      <inertial pos="0 0 0.04" mass="2.234" fullinertia="0.0102019 0.00484033 0.0126593 0 0 0" />
+      <geom name="pelvis_box" type="box" size="0.07 0.11 0.04" pos="0 0 0.04" quat="1 0 0 0" />
+      <body name="l_hip_yaw_link" pos="0 0.055 0.015" quat="1 0 0 0">
+        <joint name="l_hip_yaw" axis="0 0 1" type="hinge" range="-0.785398 0.785398" />
+        <inertial pos="0 0 -0.025" mass="0.402" fullinertia="0.000282238 0.000282238 0.0004288 0 0 0" />
+        <geom name="l_hip_yaw_link_box" type="box" size="0.04 0.04 0.0225" pos="0 0 -0.025" quat="1 0 0 0" />
+        <body name="l_hip_roll_link" pos="0 0 -0.045" quat="0.707107 -0 0.707107 0">
+          <joint name="l_hip_roll" axis="0 0 1" type="hinge" range="-0.349066 0.610865" />
+          <inertial pos="0 0 0" mass="0.585" fullinertia="0.000570375 0.00078975 0.000570375 0 0 0" />
+          <geom name="l_hip_roll_link_box" type="box" size="0.045 0.03 0.045" pos="0 0 0" quat="0.707107 0 -0.707107 0" />
+          <body name="l_thigh" pos="0 0 0" quat="0.707107 -0.707107 0 0">
+            <joint name="l_hip_pitch" axis="0 0 1" type="hinge" range="-2.18166 0.523599" />
+            <inertial pos="0.05 0 0" mass="0.71" fullinertia="0.000579833 0.00180458 0.00180458 0 0 0" />
+            <geom name="l_thigh_box" type="box" size="0.035 0.035 0.08" pos="0.05 3.06162e-18 1.17216e-33" quat="0.5 0.5 -0.5 -0.5" />
+            <body name="l_shank" pos="0.16 0 0" quat="1 0 0 0">
+              <joint name="l_knee" axis="0 0 1" type="hinge" range="0 2.53073" />
+              <inertial pos="0.04 0 0" mass="0.749" fullinertia="0.0004494 0.00182257 0.00182257 0 0 0" />
+              <geom name="l_shank_box" type="box" size="0.03 0.03 0.08" pos="0.04 1.22465e-17 4.68864e-33" quat="0.5 0.5 -0.5 -0.5" />
+              <body name="l_ankle_link" pos="0.16 0 0" quat="1 0 0 0">
+                <joint name="l_ankle_pitch" axis="0 0 1" type="hinge" range="-0.698132 0.872665" />
+                <inertial pos="-5.68434e-17 0 0" mass="0.045" fullinertia="1.2e-05 9.375e-06 9.375e-06 0 0 0" />
+                <geom name="l_ankle_link_box" type="box" size="0.02 0.02 0.015" pos="-1.19981e-33 1.95943e-17 7.50183e-33" quat="0.5 0.5 -0.5 -0.5" />
+                <body name="l_foot" pos="0 0 0" quat="0.707107 0.707107 0 0">
+                  <joint name="l_ankle_roll" axis="0 0 1" type="hinge" range="-0.436332 0.436332" />
+                  <inertial pos="0.035 0 0.015" mass="0.125" fullinertia="0.000292969 0.000240885 6.51042e-05 3.14988e-53 -1.1034e-36 2.75993e-20" />
+                  <geom name="l_foot_box" type="box" size="0.075 0.0375 0.0125" pos="0.0375 -6.66134e-18 0.015" quat="0.707107 0 -0.707107 -0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="r_hip_yaw_link" pos="0 -0.055 0.015" quat="1 0 0 0">
+        <joint name="r_hip_yaw" axis="0 0 1" type="hinge" range="-0.785398 0.785398" />
+        <inertial pos="0 0 -0.025" mass="0.402" fullinertia="0.000282238 0.000282238 0.0004288 0 0 0" />
+        <geom name="r_hip_yaw_link_box" type="box" size="0.04 0.04 0.0225" pos="0 0 -0.025" quat="1 0 0 0" />
+        <body name="r_hip_roll_link" pos="0 0 -0.045" quat="0.707107 -0 0.707107 0">
+          <joint name="r_hip_roll" axis="0 0 1" type="hinge" range="-0.610865 0.349066" />
+          <inertial pos="0 0 0" mass="0.585" fullinertia="0.000570375 0.00078975 0.000570375 0 0 0" />
+          <geom name="r_hip_roll_link_box" type="box" size="0.045 0.03 0.045" pos="0 0 0" quat="0.707107 0 -0.707107 0" />
+          <body name="r_thigh" pos="0 0 0" quat="0.707107 -0.707107 0 0">
+            <joint name="r_hip_pitch" axis="0 0 1" type="hinge" range="-2.18166 0.523599" />
+            <inertial pos="0.05 0 0" mass="0.71" fullinertia="0.000579833 0.00180458 0.00180458 0 0 0" />
+            <geom name="r_thigh_box" type="box" size="0.035 0.035 0.08" pos="0.05 3.06162e-18 1.17216e-33" quat="0.5 0.5 -0.5 -0.5" />
+            <body name="r_shank" pos="0.16 0 0" quat="1 0 0 0">
+              <joint name="r_knee" axis="0 0 1" type="hinge" range="0 2.53073" />
+              <inertial pos="0.04 0 0" mass="0.749" fullinertia="0.0004494 0.00182257 0.00182257 0 0 0" />
+              <geom name="r_shank_box" type="box" size="0.03 0.03 0.08" pos="0.04 1.22465e-17 4.68864e-33" quat="0.5 0.5 -0.5 -0.5" />
+              <body name="r_ankle_link" pos="0.16 0 0" quat="1 0 0 0">
+                <joint name="r_ankle_pitch" axis="0 0 1" type="hinge" range="-0.698132 0.872665" />
+                <inertial pos="-5.68434e-17 0 0" mass="0.045" fullinertia="1.2e-05 9.375e-06 9.375e-06 0 0 0" />
+                <geom name="r_ankle_link_box" type="box" size="0.02 0.02 0.015" pos="-1.19981e-33 1.95943e-17 7.50183e-33" quat="0.5 0.5 -0.5 -0.5" />
+                <body name="r_foot" pos="0 0 0" quat="0.707107 0.707107 0 0">
+                  <joint name="r_ankle_roll" axis="0 0 1" type="hinge" range="-0.436332 0.436332" />
+                  <inertial pos="0.035 0 0.015" mass="0.125" fullinertia="0.000292969 0.000240885 6.51042e-05 3.14988e-53 -1.1034e-36 2.75993e-20" />
+                  <geom name="r_foot_box" type="box" size="0.075 0.0375 0.0125" pos="0.0375 -6.66134e-18 0.015" quat="0.707107 0 -0.707107 -0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="torso" pos="0 0 0.04" quat="1 0 0 0">
+        <inertial pos="0 0 0.055" mass="1.105" fullinertia="0.00557104 0.00244021 0.00578283 0 0 0" />
+        <geom name="torso_box" type="box" size="0.06 0.11 0.055" pos="0 0 0.055" quat="1 0 0 0" />
+        <body name="l_shoulder_link" pos="0 0.135 0.045" quat="0.707107 -0.707107 0 0">
+          <joint name="l_shoulder_pitch" axis="0 0 1" type="hinge" range="-2.61799 1.0472" />
+          <inertial pos="0 0 0" mass="0.085" fullinertia="2.26667e-05 2.56771e-05 2.56771e-05 0 0 0" />
+          <geom name="l_shoulder_link_box" type="box" size="0.0225 0.02 0.02" pos="0 -1.38778e-17 -5.31321e-33" quat="0.707107 0.707107 0 0" />
+          <body name="l_upper_arm" pos="0 0 0" quat="0.707107 -0 0.707107 0">
+            <joint name="l_shoulder_roll" axis="0 0 1" type="hinge" range="-0.174533 1.74533" />
+            <inertial pos="-2.84217e-17 0.1 0" mass="0.1" fullinertia="0.000154167 2.66667e-05 0.000154167 2.83107e-20 0 0" />
+            <geom name="l_upper_arm_box" type="box" size="0.02 0.02 0.065" pos="-3.82857e-17 0.1 2.34432e-33" quat="0.5 0.5 -0.5 0.5" />
+            <body name="l_forearm" pos="0 0.13 0" quat="0.707107 -0 -0.707107 0">
+              <joint name="l_elbow" axis="0 0 1" type="hinge" range="-2.44346 0" />
+              <inertial pos="6.31089e-33 0.06 2.84217e-17" mass="0.03" fullinertia="3.825e-05 4.5e-06 3.825e-05 -9.46399e-37 1.50463e-36 -1.1241e-20" />
+              <geom name="l_forearm_box" type="box" size="0.015 0.015 0.06" pos="-3.48533e-32 0.06 7.84826e-17" quat="0.707107 0.707107 -0 0" />
+              <body name="l_hand" pos="0 0.12 0" quat="1 0 0 0">
+                <inertial pos="6.31089e-33 0.015 5.68434e-17" mass="0.095" fullinertia="4.82917e-05 4.11667e-05 3.24583e-05 5.07923e-37 -2.48598e-21 2.90046e-21" />
+                <geom name="l_hand_box" type="box" size="0.02 0.03 0.025" pos="-5.18541e-32 0.015 1.16765e-16" quat="0.707107 0.707107 -0 0" />
+                <body name="l_fingers" pos="0 0.035 0" quat="1 0 0 0">
+                  <joint name="l_gripper" axis="0 0 1" type="slide" range="0 0.08" />
+                  <inertial pos="6.31089e-33 0.015 8.52651e-17" mass="0.03" fullinertia="8.5e-06 7.25e-06 3.25e-06 2.1831e-37 -8.24299e-22 1.33227e-21" />
+                  <geom name="l_fingers_box" type="box" size="0.01 0.025 0.015" pos="-5.18541e-32 0.015 1.16765e-16" quat="0.707107 0.707107 -0 0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="r_shoulder_link" pos="0 -0.135 0.045" quat="0.707107 -0.707107 0 0">
+          <joint name="r_shoulder_pitch" axis="0 0 1" type="hinge" range="-2.61799 1.0472" />
+          <inertial pos="0 0 0" mass="0.085" fullinertia="2.26667e-05 2.56771e-05 2.56771e-05 0 0 0" />
+          <geom name="r_shoulder_link_box" type="box" size="0.0225 0.02 0.02" pos="0 -1.38778e-17 -5.31321e-33" quat="0.707107 0.707107 0 0" />
+          <body name="r_upper_arm" pos="0 0 0" quat="0.707107 -0 0.707107 0">
+            <joint name="r_shoulder_roll" axis="0 0 1" type="hinge" range="-1.74533 0.174533" />
+            <inertial pos="-2.84217e-17 0.1 0" mass="0.1" fullinertia="0.000154167 2.66667e-05 0.000154167 2.83107e-20 0 0" />
+            <geom name="r_upper_arm_box" type="box" size="0.02 0.02 0.065" pos="-3.82857e-17 0.1 2.34432e-33" quat="0.5 0.5 -0.5 0.5" />
+            <body name="r_forearm" pos="0 0.13 0" quat="0.707107 -0 -0.707107 0">
+              <joint name="r_elbow" axis="0 0 1" type="hinge" range="-2.44346 0" />
+              <inertial pos="9.46633e-33 0.06 2.84217e-17" mass="0.03" fullinertia="3.825e-05 4.5e-06 3.825e-05 -9.46399e-37 1.50463e-36 -1.1241e-20" />
+              <geom name="r_forearm_box" type="box" size="0.015 0.015 0.06" pos="-3.48533e-32 0.06 7.84826e-17" quat="0.707107 0.707107 -0 0" />
+              <body name="r_hand" pos="0 0.12 0" quat="1 0 0 0">
+                <inertial pos="6.31089e-33 0.015 5.68434e-17" mass="0.095" fullinertia="4.82917e-05 4.11667e-05 3.24583e-05 5.07923e-37 -2.48598e-21 2.90046e-21" />
+                <geom name="r_hand_box" type="box" size="0.02 0.03 0.025" pos="-5.18541e-32 0.015 1.16765e-16" quat="0.707107 0.707107 -0 0" />
+                <body name="r_fingers" pos="0 0.035 0" quat="0 1 0 0">
+                  <joint name="r_gripper" axis="0 0 1" type="slide" range="0 0.08" />
+                  <inertial pos="6.31089e-33 -0.015 -8.52651e-17" mass="0.03" fullinertia="8.5e-06 7.25e-06 3.25e-06 -2.33718e-37 8.24299e-22 1.33227e-21" />
+                  <geom name="r_fingers_box" type="box" size="0.01 0.025 0.015" pos="-5.18541e-32 -0.015 -1.18602e-16" quat="0.707107 -0.707107 0 0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="neck" pos="0 0 0.075" quat="1 0 0 0">
+          <joint name="neck_pan" axis="0 0 1" type="hinge" range="-1.5708 1.5708" />
+          <inertial pos="0 0 0.007" mass="0.095" fullinertia="1.97917e-05 1.97917e-05 2.53333e-05 0 0 0" />
+          <geom name="neck_box" type="box" size="0.02 0.02 0.015" pos="0 0 0.007" quat="1 0 0 0" />
+          <body name="head" pos="0 0 0.015" quat="0.707107 -0.707107 0 0">
+            <joint name="neck_tilt" axis="0 0 1" type="hinge" range="-0.698132 0.523599" />
+            <inertial pos="0 -0.035 -7.77156e-18" mass="0.575" fullinertia="0.00300917 0.00443229 0.00280312 0 0 3.61748e-19" />
+            <geom name="head_box" type="box" size="0.105 0.11 0.06" pos="0 -0.035 -1.34e-17" quat="0.707107 0.707107 0 0" />
+            <body name="head_upper" pos="-0.095 -0.06 0" quat="1 0 0 0">
+              <joint name="head_flap" axis="0 0 1" type="hinge" range="-0.610865 0" />
+              <inertial pos="0.095 -0.075 -2.9976e-17" mass="0.31" fullinertia="0.00175667 0.00238958 0.00164558 0 0 1.65201e-19" />
+              <geom name="head_upper_box" type="box" size="0.105 0.11 0.07" pos="0.095 -0.075 -5.16857e-17" quat="0.707107 0.707107 0 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="l_hip_yaw" joint="l_hip_yaw" kp="40" kv="2.0" forcerange="-6 6" />
+    <position name="l_hip_roll" joint="l_hip_roll" kp="100" kv="5.0" forcerange="-12 12" />
+    <position name="l_hip_pitch" joint="l_hip_pitch" kp="300" kv="15.0" forcerange="-34 34" />
+    <position name="l_knee" joint="l_knee" kp="300" kv="15.0" forcerange="-34 34" />
+    <position name="l_ankle_pitch" joint="l_ankle_pitch" kp="100" kv="5.0" forcerange="-12 12" />
+    <position name="l_ankle_roll" joint="l_ankle_roll" kp="40" kv="2.0" forcerange="-6 6" />
+    <position name="r_hip_yaw" joint="r_hip_yaw" kp="40" kv="2.0" forcerange="-6 6" />
+    <position name="r_hip_roll" joint="r_hip_roll" kp="100" kv="5.0" forcerange="-12 12" />
+    <position name="r_hip_pitch" joint="r_hip_pitch" kp="300" kv="15.0" forcerange="-34 34" />
+    <position name="r_knee" joint="r_knee" kp="300" kv="15.0" forcerange="-34 34" />
+    <position name="r_ankle_pitch" joint="r_ankle_pitch" kp="100" kv="5.0" forcerange="-12 12" />
+    <position name="r_ankle_roll" joint="r_ankle_roll" kp="40" kv="2.0" forcerange="-6 6" />
+    <position name="l_shoulder_pitch" joint="l_shoulder_pitch" kp="10" kv="0.5" forcerange="-2.9 2.9" />
+    <position name="l_shoulder_roll" joint="l_shoulder_roll" kp="10" kv="0.5" forcerange="-2.9 2.9" />
+    <position name="l_elbow" joint="l_elbow" kp="10" kv="0.5" forcerange="-2.9 2.9" />
+    <position name="l_gripper" joint="l_gripper" kp="2000" kv="100.0" forcerange="-20 20" />
+    <position name="r_shoulder_pitch" joint="r_shoulder_pitch" kp="10" kv="0.5" forcerange="-2.9 2.9" />
+    <position name="r_shoulder_roll" joint="r_shoulder_roll" kp="10" kv="0.5" forcerange="-2.9 2.9" />
+    <position name="r_elbow" joint="r_elbow" kp="10" kv="0.5" forcerange="-2.9 2.9" />
+    <position name="r_gripper" joint="r_gripper" kp="2000" kv="100.0" forcerange="-20 20" />
+    <position name="neck_pan" joint="neck_pan" kp="10" kv="0.5" forcerange="-2.9 2.9" />
+    <position name="neck_tilt" joint="neck_tilt" kp="10" kv="0.5" forcerange="-2.9 2.9" />
+    <position name="head_flap" joint="head_flap" kp="10" kv="0.5" forcerange="-2.9 2.9" />
+  </actuator>
+</mujoco>
