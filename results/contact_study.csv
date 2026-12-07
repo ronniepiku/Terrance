@@ -1,0 +1,29 @@
+scenario,pelvis_z_mm,feasible,t_star,worst_joint,hands_share_pct,pelvis_x_mm,pelvis_y_mm,pitch_deg,hand_x_mm
+"A: L foot on step, R leg lifted, no hands",300,False,,,,,,,
+"A: L foot on step, R leg lifted, no hands",350,False,,,,,,,
+"A: L foot on step, R leg lifted, no hands",375,False,,,,,,,
+"A: L foot on step, R leg lifted, no hands",400,False,,,,,,,
+"A: L foot on step, R leg lifted, no hands",425,True,0.591,l_hip_yaw,0,230,60,40,0
+"A: L foot on step, R leg lifted, no hands",450,True,0.416,l_hip_roll,0,230,60,20,0
+"A: L foot on step, R leg lifted, no hands",500,True,0.42,l_hip_roll,0,230,60,20,0
+"B: L foot on step, R leg lifted, both hands on step",300,False,,,,,,,
+"B: L foot on step, R leg lifted, both hands on step",350,False,,,,,,,
+"B: L foot on step, R leg lifted, both hands on step",375,True,0.263,l_ankle_roll,23,230,0,20,250
+"B: L foot on step, R leg lifted, both hands on step",400,True,0.17,l_shoulder_pitch,50,230,0,20,250
+"B: L foot on step, R leg lifted, both hands on step",425,False,,,,,,,
+"B: L foot on step, R leg lifted, both hands on step",450,False,,,,,,,
+"B: L foot on step, R leg lifted, both hands on step",500,False,,,,,,,
+"C: L foot on step, R foot on floor, both hands on step",300,False,,,,,,,
+"C: L foot on step, R foot on floor, both hands on step",350,True,0.145,r_hip_roll,0,130,0,0,250
+"C: L foot on step, R foot on floor, both hands on step",375,True,0.1,r_hip_yaw,4,180,0,0,250
+"C: L foot on step, R foot on floor, both hands on step",400,False,,,,,,,
+"C: L foot on step, R foot on floor, both hands on step",425,False,,,,,,,
+"C: L foot on step, R foot on floor, both hands on step",450,False,,,,,,,
+"C: L foot on step, R foot on floor, both hands on step",500,False,,,,,,,
+"D: both feet on floor, both hands on step",300,True,0.121,r_hip_yaw,0,50,0,20,300
+"D: both feet on floor, both hands on step",350,True,0.1,r_hip_yaw,0,100,0,0,250
+"D: both feet on floor, both hands on step",375,True,0.1,l_ankle_roll,20,150,0,0,250
+"D: both feet on floor, both hands on step",400,False,,,,,,,
+"D: both feet on floor, both hands on step",425,False,,,,,,,
+"D: both feet on floor, both hands on step",450,False,,,,,,,
+"D: both feet on floor, both hands on step",500,False,,,,,,,
