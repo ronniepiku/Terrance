@@ -1,0 +1,9 @@
+* text=auto
+*.FCMacro text eol=lf
+*.py text eol=lf
+*.xml text eol=lf
+*.urdf text eol=lf
+*.csv text eol=lf
+*.FCStd binary
+*.step binary
+*.stl binary
