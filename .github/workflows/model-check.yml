@@ -1,0 +1,20 @@
+name: model-check
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  mujoco:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install mujoco numpy
+      - name: Rebuild MJCF from the URDF
+        run: python sim/urdf_to_mjcf.py urdf/Terrance.urdf sim/terrance.xml
+      - name: Load and check the model
+        run: python sim/check_model.py sim/terrance.xml urdf/joints_projectframe.csv
+      - name: MJCF is up to date
+        run: git diff --exit-code sim/terrance.xml

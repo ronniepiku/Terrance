@@ -28,6 +28,7 @@ for r in csv.DictReader(open(csv_path)):
     if not ok:
         print("MISMATCH", r["joint"], pos, ax, exp)
 print(f"joint positions/axes vs CSV: {26-bad}/26 ok")
+failed = bad > 0
 mass = m.body_subtreemass[1]
 com = d.subtree_com[1]
 print(f"total mass {mass:.3f} kg, CoM {com*1000} mm (z above ground)")
@@ -35,8 +36,9 @@ print(f"total mass {mass:.3f} kg, CoM {com*1000} mm (z above ground)")
 # standing test: hold home pose 5 s
 for t in range(int(5 / m.opt.timestep)):
     mujoco.mj_step(m, d)
-print(f"standing 5 s: pelvis height {d.qpos[2]*1000:.1f} mm (start 400), "
-      f"tilt {np.degrees(2*np.arccos(min(1,abs(d.qpos[3])))):.2f} deg")
+tilt = np.degrees(2*np.arccos(min(1, abs(d.qpos[3]))))
+print(f"standing 5 s: pelvis height {d.qpos[2]*1000:.1f} mm (start 400), tilt {tilt:.2f} deg")
+failed |= not (d.qpos[2] > 0.38 and tilt < 5)
 
 # static crouch: hip -40, knee 80, ankle -40 deg (deep step-up posture)
 mujoco.mj_resetData(m, d)
@@ -52,3 +54,7 @@ print(f"crouch 4 s: pelvis height {d.qpos[2]*1000:.0f} mm, tilt "
 for k in ["hip_pitch", "knee", "ankle_pitch", "hip_roll"]:
     a = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_ACTUATOR, f"l_{k}")
     print(f"  l_{k}: torque {d.actuator_force[a]:+.2f} N·m (limit {m.actuator_forcerange[a][1]:g})")
+
+if failed:
+    sys.exit("CHECK FAILED")
+print("all checks passed")
