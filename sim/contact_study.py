@@ -22,6 +22,7 @@ SOLE_DROP = 0.05
 LEG = {s: [f"{s}_hip_yaw", f"{s}_hip_roll", f"{s}_hip_pitch", f"{s}_knee", f"{s}_ankle_pitch", f"{s}_ankle_roll"] for s in "lr"}
 ARM = {s: [f"{s}_shoulder_pitch", f"{s}_shoulder_roll", f"{s}_elbow"] for s in "lr"}
 LEG_START = [0, 0, -0.6, 1.2, -0.6, 0]
+LEG_START_LIFT = [0, 0, -1.4, 2.2, -0.5, 0]     # high knee, for a foot lifted onto a step
 ARM_START = [-1.0, 0.0, -1.0]
 SWING = {"hip_pitch": -0.45, "knee": 1.1}
 SHOULDER_Y = 0.135
@@ -73,8 +74,13 @@ class Rig:
         resid = 0.0
         for s, tgt in feet.items():
             if tgt is None: continue
-            for j, a in zip(LEG[s], LEG_START): d.qpos[self.qadr[j]] = a
-            resid = max(resid, self.ik(LEG[s], m.body(f"{s}_foot").id, np.array(tgt), self.R_flat))
+            for j, a in zip(LEG[s], LEG_START_LIFT if len(tgt) == 4 else LEG_START): d.qpos[self.qadr[j]] = a
+            if len(tgt) == 4:     # (x, y, z, toe_up_deg): lifted foot, toe pitched up by that angle
+                a = np.radians(-tgt[3])
+                Ry = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+                resid = max(resid, self.ik(LEG[s], m.body(f"{s}_foot").id, np.array(tgt[:3]), Ry @ self.R_flat))
+            else:
+                resid = max(resid, self.ik(LEG[s], m.body(f"{s}_foot").id, np.array(tgt), self.R_flat))
         for s, tgt in hands.items():
             if tgt is None: continue
             for j, a in zip(ARM[s], ARM_START): d.qpos[self.qadr[j]] = a

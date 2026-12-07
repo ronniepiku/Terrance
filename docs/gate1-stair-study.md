@@ -55,3 +55,19 @@ Contact-force model: friction pyramids under each sole corner and each hand (mu 
 Reading: legs alone cannot lift the pelvis from standing height (400 mm) while the foot is on the step. With both hands on the step, the 375 to 400 mm gap is bridged: the arms take up to half the weight at a shoulder load of about 0.17 of the servo rating. A sequence D, C, B, A therefore exists on paper with no joint over its peak rating. Pelvis heights between the sampled values (for example 410 and 435 mm) and the transitions between phases still need checking in a dynamic simulation.
 
 Limits of this model: the hands only reach the step while the pelvis is at or below about 400 mm (arm reach 285 mm); the trunk leans up to 40 deg near the step edge, so body-to-step collisions must be checked in CAD; hand grip is assumed (friction contact on the step top, no finger model); the Feetech servos are rated 2.9 N·m peak and their continuous rating is lower, so loads over about 0.3 of rating need a thermal check on a long staircase.
+
+## Follow-up: can the legs step onto a 200 mm riser at all? (`sim/leg_length_sweep.py`, `sim/stair_climb.py`)
+I tried to execute the climb in a dynamic simulation (`sim/stair_climb.py`: a 200 mm step in the model, waypoint-driven position control, contacts and torque limits on). The reach, lean and weight-shift phases run. The robot falls at the left foot lift, and the inverse kinematics shows why: **no foot-lift path onto a 200 mm riser exists inside the joint ranges with 160 mm thigh and shank.** To put the foot on the step, the ankle has to rise 150 mm above its resting height while staying clear of the step edge. The hip is at most 400 mm above the floor and the leg folds only to 145 deg at the knee and 125 deg at the hip, so there is no pose that gets the foot there.
+
+`leg_length_sweep.py` finds, for each leg length, the largest riser with a collision-free foot path (3 cm margin over the edge, right foot flat on the floor, no hands, pelvis pose and trunk pitch searched):
+
+| Thigh = shank | Standing pelvis | Largest riser (kinematic) |
+|---|---|---|
+| 160 mm (now) | 400 mm | **150 mm** |
+| 180 mm | 440 mm | 190 mm |
+| 200 mm | 480 mm | 230 mm |
+| 220 mm | 520 mm | 270 mm |
+
+Reading: about 190 mm of thigh and shank would be needed for the 200 mm design riser, and about 200 mm for the 220 mm stretch riser. Longer legs raise mass and torque (knee torque grows with the lever arm and the extra weight), so the study must be rerun with the changed model before choosing. Options that avoid longer legs: more knee and hip flexion in the actuator packaging, a shorter foot (the toe is the first thing to hit the edge), a smaller design riser, or a gait that does not lift a foot onto the step (for example a knee-and-hands crawl). Kinematic limits only: balance, torque and the body-to-step clearance are not covered, and the path points are coarse.
+
+Dynamic observation from the phases that did run: with both hands on the step at pelvis 375 mm, the left shoulder pitch reached about 60% of its 2.9 N·m peak. The static contact model predicted far less (0.10 to 0.26), because the position-controlled arms in the simulation carry more than the optimal share. Arm loads need a force-sharing controller, not just stiff joints.

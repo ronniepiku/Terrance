@@ -72,10 +72,16 @@ def parse_origin(el):
     return np.array(xyz), rpy_to_R(*rpy)
 
 
-def convert(urdf_path, out_path, hip_y_mm=None):
+def convert(urdf_path, out_path, hip_y_mm=None, thigh_mm=None, shank_mm=None):
     """hip_y_mm: optional hip half-spacing override (default 55). Moves the hip yaw
     joints and shifts every leg box (all leg boxes sit at |y| = 55) to match."""
     root = ET.parse(urdf_path).getroot()
+    for jn, mm in (("knee", thigh_mm), ("ankle_pitch", shank_mm)):
+        if mm is not None:           # kinematics only: boxes and masses are not rescaled
+            for j in root.findall("joint"):
+                if j.get("name") in (f"l_{jn}", f"r_{jn}"):
+                    o = j.find("origin"); xyz = o.get("xyz").split()
+                    xyz[0] = f"{mm / 1000:.6g}"; o.set("xyz", " ".join(xyz))
     if hip_y_mm is not None:
         for j in root.findall("joint"):
             if j.get("name") in ("l_hip_yaw", "r_hip_yaw"):
