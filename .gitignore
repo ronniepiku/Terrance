@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# FreeCAD
+*.FCBak
+*.FCStd1
+*.FCStd.bak
+
+# ROS / colcon workspace output
+build/
+install/
+log/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
