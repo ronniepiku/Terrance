@@ -1,0 +1,8 @@
+
+riser 200 mm: 19/52 reachable heights inside joint limits (weight 101.5 N, Fz check 101.5)
+  hip_yaw      peak   0.00 N·m   rated peak   6   continuous   1.8   x2 moving   0.00  ok
+  hip_roll     peak   5.58 N·m   rated peak  12   continuous   3.6   x2 moving  11.16  OVER continuous
+  hip_pitch    peak   0.51 N·m   rated peak  34   continuous    12   x2 moving   1.02  ok
+  knee         peak  10.21 N·m   rated peak  34   continuous    12   x2 moving  20.42  ok
+  ankle_pitch  peak   1.49 N·m   rated peak  12   continuous   3.6   x2 moving   2.98  ok
+  ankle_roll   peak   0.00 N·m   rated peak   6   continuous   1.8   x2 moving   0.00  ok
