@@ -5,7 +5,7 @@ simple box collision geoms (from the set_masses.FCMacro box model, robot frame
 at the home pose, mm), position actuators with the URDF effort limits, and a
 'home' keyframe. Inertials are copied exactly from the URDF.
 
-Usage:  python urdf_to_mjcf.py Terrance.urdf terrance.xml
+Usage:  python urdf_to_mjcf.py Terrance.urdf terrance.xml [hip_half_spacing_mm]
 """
 import sys
 import math
@@ -72,8 +72,17 @@ def parse_origin(el):
     return np.array(xyz), rpy_to_R(*rpy)
 
 
-def convert(urdf_path, out_path):
+def convert(urdf_path, out_path, hip_y_mm=None):
+    """hip_y_mm: optional hip half-spacing override (default 55). Moves the hip yaw
+    joints and shifts every leg box (all leg boxes sit at |y| = 55) to match."""
     root = ET.parse(urdf_path).getroot()
+    if hip_y_mm is not None:
+        for j in root.findall("joint"):
+            if j.get("name") in ("l_hip_yaw", "r_hip_yaw"):
+                o = j.find("origin")
+                xyz = o.get("xyz").split()
+                xyz[1] = f"{(1 if j.get('name')[0] == 'l' else -1) * hip_y_mm / 1000:.6g}"
+                o.set("xyz", " ".join(xyz))
     links = {l.get("name"): l for l in root.findall("link")}
     joints = root.findall("joint")
     children = {}
@@ -85,6 +94,9 @@ def convert(urdf_path, out_path):
     roots = [n for n in links if n not in child_of]
     assert len(roots) == 1, f"expected one root link, got {roots}"
     bx = boxes()
+    if hip_y_mm is not None:
+        bx = {k: ((c[0], math.copysign(hip_y_mm, c[1]), c[2]) if abs(c[1]) == 55 else c, sz)
+              for k, (c, sz) in bx.items()}
 
     m = ET.Element("mujoco", model=root.get("name"))
     ET.SubElement(m, "compiler", angle="radian", inertiafromgeom="false", autolimits="true")
@@ -157,4 +169,4 @@ def convert(urdf_path, out_path):
 
 
 if __name__ == "__main__":
-    convert(sys.argv[1], sys.argv[2])
+    convert(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else None)

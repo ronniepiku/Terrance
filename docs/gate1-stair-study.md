@@ -25,3 +25,33 @@ Continuous ratings are the datasheet values times the 2:1 ratio where there is o
 
 ## Not covered
 Dynamics, impact on landing, double support torque sharing, foot lateral stability margin, and the real gear efficiency. Those need the policy or a scripted gait.
+
+## Follow-up: hip spacing and climbing with the hands
+
+### Hip spacing (`sim/hip_spacing_sweep.py`, `results/hip_spacing_sweep.txt`)
+Hip roll torque in single-leg stance is linear in the half-spacing h: about 100.4 N x h. The knee is unchanged.
+
+| h (mm) | Hip roll static (N·m) | Moving, about 2x | vs 12 N·m peak | vs 3.6 N·m continuous |
+|---|---|---|---|---|
+| 35 | 3.5 | 7.0 | 58% | 98% |
+| 45 | 4.5 | 9.0 | 75% | 126% |
+| 55 (current) | 5.5 | 11.0 | 92% | 153% |
+| 65 | 6.5 | 13.0 | 109% | 181% |
+
+Narrowing to 35 mm brings the continuous load to the rating, but it is not free: the RS-02 hip pitch actuators are 45.5 mm thick and the hip roll and yaw EduLite 05s must fit around them. Whether 35 to 45 mm fits is a Stage 5 packaging question with the real STEP models; this study does not check it.
+
+### Four-limb climb (`sim/contact_study.py`, `results/contact_study.csv`)
+Contact-force model: friction pyramids under each sole corner and each hand (mu 0.6 feet, 0.5 hands), solved as a linear programme that minimises the largest joint torque as a fraction of its peak rating (t*; below 1 is inside rating). The pelvis position, trunk pitch (0 to 75 deg) and hand position are searched. Riser 200 mm, step edge at 200 mm, left foot flat on the step, quasi-static, contact forces only (no collision check of the body against the step).
+
+| Phase | Pelvis height (mm above lower floor) | Feasible? | Worst joint load t* | Hands carry |
+|---|---|---|---|---|
+| D: both feet on floor, hands on step | 300 to 375 | yes | 0.10 to 0.12 | 0 to 20% |
+| C: left foot on step, right on floor, hands on step | 350 to 375 | yes | 0.10 to 0.14 | 0 to 4% |
+| B: left foot on step, right leg lifted, hands on step | 375 to 400 | yes | 0.26 (375), 0.17 (400) | 23% to 50% |
+| A: left foot on step, right leg lifted, no hands | 425 | yes, only with 40 deg trunk lean | 0.59 | 0% |
+| A: same, no hands | 450 and above | yes, 20 deg lean | 0.42 (hip roll) | 0% |
+| A: same, no hands | 400 and below | **no** (ankle limit) | n/a | n/a |
+
+Reading: legs alone cannot lift the pelvis from standing height (400 mm) while the foot is on the step. With both hands on the step, the 375 to 400 mm gap is bridged: the arms take up to half the weight at a shoulder load of about 0.17 of the servo rating. A sequence D, C, B, A therefore exists on paper with no joint over its peak rating. Pelvis heights between the sampled values (for example 410 and 435 mm) and the transitions between phases still need checking in a dynamic simulation.
+
+Limits of this model: the hands only reach the step while the pelvis is at or below about 400 mm (arm reach 285 mm); the trunk leans up to 40 deg near the step edge, so body-to-step collisions must be checked in CAD; hand grip is assumed (friction contact on the step top, no finger model); the Feetech servos are rated 2.9 N·m peak and their continuous rating is lower, so loads over about 0.3 of rating need a thermal check on a long staircase.
