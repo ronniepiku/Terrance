@@ -1,0 +1,4 @@
+# Walking-policy training, WSL2/Linux with an NVIDIA GPU and a recent Windows/Linux driver.
+# jax is pinned: brax 0.14.2 (pulled in by playground) breaks on jax 0.12.
+playground==0.2.0
+jax[cuda12]==0.7.2
