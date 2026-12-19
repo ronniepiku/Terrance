@@ -84,11 +84,15 @@ def com_height(m):
 
 
 def main(xml):
+    # sim/terrance.xml is now the LB variant (applied 19 Dec 2026); the others are
+    # rebuilt from it by undoing the changes.
+    lb = {**LITE, "pelvis": LITE["pelvis"] + BATTERY_18650["pelvis"]}
+    undo_all = {k: -v for k, v in lb.items()}
     variants = [
-        ("A1  Rev A.1 as modelled", None, 0.160, A1),
-        ("L   lighter, direct-drive RS-02 x6", LITE, 0.160, DIRECT),
-        ("LB  L + 18650 battery", {**LITE, "pelvis": LITE["pelvis"] + BATTERY_18650["pelvis"]}, 0.160, DIRECT),
-        ("LB140 LB + legs 140/140", {**LITE, "pelvis": LITE["pelvis"] + BATTERY_18650["pelvis"]}, 0.140, DIRECT),
+        ("A1  Rev A.1 as modelled", undo_all, 0.160, A1),
+        ("L   lighter, direct-drive RS-02 x6", {"pelvis": -BATTERY_18650["pelvis"]}, 0.160, DIRECT),
+        ("LB  L + 18650 battery (current model)", None, 0.160, DIRECT),
+        ("LB140 LB + legs 140/140", None, 0.140, DIRECT),
     ]
     print(f"{'variant':38} {'kg':>6} {'CoM mm':>7} {'height mm':>9} | {'hip roll':>8} {'(cont)':>6} | "
           f"{'knee walk':>9} {'knee low':>8} {'(cont/peak)':>11} | {'ankle p':>7}  pelvis low mm")

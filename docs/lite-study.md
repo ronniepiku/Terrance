@@ -40,3 +40,8 @@ RS-02 EUR 166.95, EduLite 05 EUR 79.95, RS-00 EUR 139.95 (14 N·m peak, 5 N·m r
 
 ## Not covered
 Dynamics, getting up from the floor, packaging of a direct-drive RS-02 at hip roll inside the 110 mm hip spacing (78.5 mm diameter each, about 31 mm gap at the centreline), thermal behaviour.
+
+## Applied (19 Dec 2026, Ronald: "apply all")
+All four changes are now in the model: `freecad/set_masses.FCMacro` (masses, efforts 17 N·m at hip roll, hip pitch, knee), `urdf/Terrance.urdf` (same masses, inertia scaled with mass, efforts), `urdf/joints_projectframe.csv` (hip roll actuator RS-02), `sim/terrance.xml` and `sim/rl/terrance_walk/xmls/terrance_walk.xml` rebuilt. `sim/lite_study.py` now rebuilds Rev A.1 from the current model by undoing the changes; its results are unchanged. `sim/stair_study.py` ratings updated to direct drive.
+
+Side effects: `urdf_to_mjcf.py` picks position gains from effort, so hip pitch and knee go from kp 300 to 100. The standing push test now survives 40/28/44/44 N (forward/back/left/right) for 0.1 s, against 46/30/48/48 before.

@@ -1,5 +1,5 @@
 variant                                    kg  CoM mm height mm | hip roll (cont) | knee walk knee low (cont/peak) | ankle p  pelvis low mm
 A1  Rev A.1 as modelled                 10.23     372       730 |     5.52    3.6 |      4.03     7.98    12/34    |    1.45  325
 L   lighter, direct-drive RS-02 x6       9.62     365       730 |     5.19    6.0 |      3.75     7.70     6/17    |    1.36  320
-LB  L + 18650 battery                    9.35     363       730 |     5.04    6.0 |      3.63     7.46     6/17    |    1.32  320
+LB  L + 18650 battery (current model)    9.35     363       730 |     5.04    6.0 |      3.63     7.46     6/17    |    1.32  320
 LB140 LB + legs 140/140                  9.35     329       690 |     5.04    6.0 |      3.23     6.29     6/17    |    1.31  290

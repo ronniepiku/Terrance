@@ -22,8 +22,9 @@ import mujoco
 
 STANCE = ["l_hip_yaw", "l_hip_roll", "l_hip_pitch", "l_knee", "l_ankle_pitch", "l_ankle_roll"]
 SWING = {"r_hip_pitch": -0.45, "r_knee": 1.1}          # foot lifted clear of the step
-PEAK = {"hip_yaw": 6, "hip_roll": 12, "hip_pitch": 34, "knee": 34, "ankle_pitch": 12, "ankle_roll": 6}
-CONT = {"hip_yaw": 1.8, "hip_roll": 3.6, "hip_pitch": 12, "knee": 12, "ankle_pitch": 3.6, "ankle_roll": 1.8}
+# Joint-side ratings, Rev A.2-lite (19 Dec 2026): RS-02 direct at hip roll, hip pitch, knee.
+PEAK = {"hip_yaw": 6, "hip_roll": 17, "hip_pitch": 17, "knee": 17, "ankle_pitch": 12, "ankle_roll": 6}
+CONT = {"hip_yaw": 1.8, "hip_roll": 6, "hip_pitch": 6, "knee": 6, "ankle_pitch": 3.6, "ankle_roll": 1.8}
 SOLE_X = 0.015      # sole centre ahead of the ankle axis (foot box centre)
 ANKLE_H = 0.050     # ankle axis above the sole
 import os
@@ -134,7 +135,7 @@ def plot(summary, out_dir):
         ax.axhline(CONT["knee"], color="k", ls=":", lw=0.8)
         ax.set_title(f"{riser} mm riser"); ax.set_xlabel("pelvis height above the step (mm)")
     axs[0].set_ylabel("static joint torque (N·m)"); axs[0].legend(fontsize=7)
-    fig.suptitle("Single-leg step-up, quasi-static (dotted: RS-02 continuous 12 N·m at the joint)")
+    fig.suptitle("Single-leg step-up, quasi-static (dotted: RS-02 direct continuous 6 N·m)")
     fig.tight_layout(); fig.savefig(f"{out_dir}/stair_torques.png", dpi=130)
 
 
