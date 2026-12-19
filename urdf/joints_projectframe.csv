@@ -1,8 +1,8 @@
 id,joint,side,parent_link,child_link,x_mm,y_mm,z_mm,type,axis,range,actuator_rev_a1
 1,l_hip_yaw,left,pelvis,l_hip_yaw_link,0,55,15,revolute,Z,±45°,Robstride EduLite 05
 1,r_hip_yaw,right,pelvis,r_hip_yaw_link,0,-55,15,revolute,Z,±45°,Robstride EduLite 05
-2,l_hip_roll,left,l_hip_yaw_link,l_hip_roll_link,0,55,-30,revolute,X,20° in / 35° out,Robstride EduLite 05
-2,r_hip_roll,right,r_hip_yaw_link,r_hip_roll_link,0,-55,-30,revolute,X,20° in / 35° out,Robstride EduLite 05
+2,l_hip_roll,left,l_hip_yaw_link,l_hip_roll_link,0,55,-30,revolute,X,20° in / 35° out,Robstride RS-02
+2,r_hip_roll,right,r_hip_yaw_link,r_hip_roll_link,0,-55,-30,revolute,X,20° in / 35° out,Robstride RS-02
 3,l_hip_pitch,left,l_hip_roll_link,l_thigh,0,55,-30,revolute,Y,125° flex / 30° ext,Robstride RS-02
 3,r_hip_pitch,right,r_hip_roll_link,r_thigh,0,-55,-30,revolute,Y,125° flex / 30° ext,Robstride RS-02
 4,l_knee,left,l_thigh,l_shank,0,55,-190,revolute,Y,0 to 145° flex,Robstride RS-02
