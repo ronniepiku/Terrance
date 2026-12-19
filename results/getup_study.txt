@@ -1,0 +1,50 @@
+model sim/terrance.xml: 9.347 kg   (fractions are of PEAK rating; arms/head: 2.9 N·m servos)
+
+stand (reference): upright, two feet
+  pose: trunk pitch 0 deg, hip_pitch 4, knee 0, ankle_pitch -5, shoulder_pitch -0, elbow -0; contact gaps (mm) l_heel 0.0, r_heel 0.0, l_toe -0.0, r_toe -0.0
+  contact forces (N): l_heel 23, r_heel 23, l_toe 23, r_toe 23
+  worst joint per group (fraction of peak): ankle 8% (+1.0 N·m); knee 3% (+0.4 N·m); shoulder 0% (-0.0 N·m); elbow 0% (-0.0 N·m); hip pitch 0% (-0.0 N·m)
+  minimax: 8% of peak -> OK
+
+deep squat, feet only: pelvis low, trunk leaning, hands free
+  pose: trunk pitch 29 deg, hip_pitch -90, knee 101, ankle_pitch -40, shoulder_pitch -35, elbow -41; contact gaps (mm) l_heel 0.0, r_heel 0.0, l_toe -0.0, r_toe -0.0
+  contact forces (N): l_heel 24, r_heel 24, l_toe 22, r_toe 22
+  worst joint per group (fraction of peak): knee 20% (-3.4 N·m); hip pitch 8% (+1.4 N·m); ankle 8% (+0.9 N·m); shoulder 6% (-0.2 N·m); elbow 5% (-0.1 N·m)
+  minimax: 20% of peak -> OK
+
+squat, hands on floor: pelvis low, hands in front on the floor
+  pose: trunk pitch 52 deg, hip_pitch -116, knee 103, ankle_pitch -40, shoulder_pitch -53, elbow -0; contact gaps (mm) l_heel 0.0, r_heel 0.0, l_toe -0.0, r_toe -0.0, l_hand 0.0, r_hand 0.0
+  contact forces (N): l_heel 14, r_heel 16, l_toe 23, r_toe 2, l_hand 14, r_hand 21
+  worst joint per group (fraction of peak): knee 12% (-2.1 N·m); ankle 12% (+1.5 N·m); hip pitch 10% (+1.7 N·m); shoulder 1% (+0.0 N·m); elbow 1% (+0.0 N·m)
+  minimax: 12% of peak -> OK
+
+kneeling upright: on knees and toes, trunk upright
+  pose: trunk pitch -5 deg, hip_pitch -52, knee 145, ankle_pitch 50, shoulder_pitch 29, elbow -0; contact gaps (mm) l_knee 0.0, r_knee 0.0, l_toe -0.0, r_toe -0.0
+  contact forces (N): l_knee 25, r_knee 26, l_toe 20, r_toe 20
+  worst joint per group (fraction of peak): knee 30% (-5.1 N·m); ankle 16% (-2.0 N·m); shoulder 7% (+0.2 N·m); elbow 3% (+0.1 N·m); hip pitch 3% (-0.4 N·m)
+  minimax: 30% of peak -> OK
+
+prone, push up on hands (legs on thighs and toes): lying face down, torso raised on straight arms, thighs and toes on the floor
+  pose: trunk pitch 74 deg, hip_pitch -46, knee 77, ankle_pitch 50, shoulder_pitch -134, elbow -9; contact gaps (mm) l_thigh -0.0, r_thigh -0.0, l_toe -0.0, r_toe -0.0, l_hand 0.0, r_hand 0.0
+  contact forces (N): l_thigh 41, r_thigh 41, l_toe 0, r_toe 0, l_hand 5, r_hand 5
+  worst joint per group (fraction of peak): shoulder 32% (+0.9 N·m); elbow 22% (+0.6 N·m); hip pitch 6% (+1.0 N·m); knee 3% (+0.6 N·m); ankle 0% (+0.0 N·m)
+  minimax: 32% of peak -> OK
+
+prone, push up on hands, knees down: torso raised on straight arms, thighs and knees on the floor
+  pose: trunk pitch 70 deg, hip_pitch -1, knee 67, ankle_pitch 43, shoulder_pitch -91, elbow -73; contact gaps (mm) l_knee 0.0, r_knee 0.0, l_thigh -0.0, r_thigh -0.0, l_hand -0.0, r_hand -0.0
+  contact forces (N): l_knee 0, r_knee 0, l_thigh 37, r_thigh 36, l_hand 9, r_hand 9
+  worst joint per group (fraction of peak): shoulder 64% (+1.9 N·m); elbow 53% (+1.5 N·m); hip pitch 3% (-0.5 N·m); knee 2% (+0.4 N·m); ankle 0% (+0.0 N·m)
+  minimax: 64% of peak -> TIGHT (moving needs ~2x)
+
+hands and knees: quadruped, trunk horizontal
+  pose: trunk pitch 84 deg, hip_pitch -103, knee 108, ankle_pitch 43, shoulder_pitch -125, elbow -20; contact gaps (mm) l_knee 0.0, r_knee 0.0, l_toe -0.0, r_toe -0.0, l_hand -0.0, r_hand -0.0
+  contact forces (N): l_knee 41, r_knee 42, l_toe 0, r_toe 0, l_hand 4, r_hand 4
+  worst joint per group (fraction of peak): shoulder 25% (+0.7 N·m); elbow 19% (+0.5 N·m); hip pitch 8% (+1.3 N·m); knee 1% (-0.2 N·m); ankle 0% (+0.0 N·m)
+  minimax: 25% of peak -> OK
+
+sitting, hands behind: sat on the floor, legs forward, hands behind
+  pose: trunk pitch 42 deg, hip_pitch -101, knee 0, ankle_pitch -1, shoulder_pitch -33, elbow -8; contact gaps (mm) seat -0.1, l_heel -0.0, r_heel -0.0, l_hand 0.0, r_hand 0.0
+  contact forces (N): seat 15, l_heel 16, r_heel 16, l_hand 23, r_hand 23
+  worst joint per group (fraction of peak): hip pitch 15% (+2.6 N·m); shoulder 15% (-0.4 N·m); knee 12% (+2.0 N·m); ankle 2% (+0.3 N·m); elbow 1% (-0.0 N·m)
+  minimax: 15% of peak -> OK
+
