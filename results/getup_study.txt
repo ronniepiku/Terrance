@@ -36,6 +36,18 @@ prone, push up on hands, knees down: torso raised on straight arms, thighs and k
   worst joint per group (fraction of peak): shoulder 64% (+1.9 N·m); elbow 53% (+1.5 N·m); hip pitch 3% (-0.5 N·m); knee 2% (+0.4 N·m); ankle 0% (+0.0 N·m)
   minimax: 64% of peak -> TIGHT (moving needs ~2x)
 
+FIX knees tucked under the chest (child's pose), chest 140 mm up: from lying face down, pull the knees under the body first; hands below the shoulders only steady it
+  pose: trunk pitch 95 deg, hip_pitch -125, knee 118, ankle_pitch 50, shoulder_pitch -16, elbow -122; contact gaps (mm) l_knee 0.0, r_knee 0.0, l_toe -0.0, r_toe -0.0, l_hand -0.0, r_hand -0.0
+  contact forces (N): l_knee 46, r_knee 44, l_toe 0, r_toe 2, l_hand 0, r_hand 0
+  worst joint per group (fraction of peak): hip pitch 15% (+2.5 N·m); shoulder 5% (+0.2 N·m); elbow 5% (-0.1 N·m); knee 4% (-0.6 N·m); ankle 1% (-0.1 N·m)
+  minimax: 15% of peak -> OK
+
+ROLL on the back, sitting up without arms (trunk 80 deg back): roll onto the back first, feet drawn up, hips lift the trunk; arms reach forward as counterweight
+  pose: trunk pitch -80 deg, hip_pitch 30, knee 130, ankle_pitch -34, shoulder_pitch -31, elbow -0; contact gaps (mm) seat -0.0, l_heel 0.0, r_heel 0.0
+  contact forces (N): seat 15, l_heel 38, r_heel 38
+  worst joint per group (fraction of peak): knee 47% (-8.0 N·m); hip pitch 28% (-4.7 N·m); ankle 21% (-2.5 N·m); shoulder 16% (-0.5 N·m); elbow 6% (-0.2 N·m)
+  minimax: 47% of peak -> OK
+
 hands and knees: quadruped, trunk horizontal
   pose: trunk pitch 84 deg, hip_pitch -103, knee 108, ankle_pitch 43, shoulder_pitch -125, elbow -20; contact gaps (mm) l_knee 0.0, r_knee 0.0, l_toe -0.0, r_toe -0.0, l_hand -0.0, r_hand -0.0
   contact forces (N): l_knee 41, r_knee 42, l_toe 0, r_toe 0, l_hand 4, r_hand 4

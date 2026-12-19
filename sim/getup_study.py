@@ -42,7 +42,7 @@ def contact_points(names):
     pts = []                                      # (label, body id, local position m)
     for n in names:
         body, p = CONTACT_DEFS[n]
-        sides = [""] if body == "pelvis" else ["l_", "r_"]
+        sides = [""] if body in ("pelvis", "torso") else ["l_", "r_"]
         for s in sides:
             bid = m.body(s + body if s else body).id
             pw = np.array(p, float) / 1000
@@ -74,11 +74,23 @@ def world(pts):
     return np.array([d.xpos[b] + d.xmat[b].reshape(3, 3) @ p for _, b, p in pts])
 
 
-def solve_pose(seed, contacts, pitch0, com_x_weight=0.3):
+def solve_pose(seed, contacts, pitch0, com_x_weight=0.3, opts=None):
+    """opts: lock {joint: deg} fixes a joint; hand_under_shoulder puts the fingertip straight
+    below the shoulder (arm load becomes axial); chest_mm holds the torso front edge at that
+    height; pitch_w weights the trunk pitch target."""
+    opts = opts or {}
     pts = contact_points(contacts)
     lo = np.array([-1, 0.0, -2.0] + [m.jnt_range[JN[v]][0] for v in VARS])
     hi = np.array([1, 0.6, 2.0] + [m.jnt_range[JN[v]][1] for v in VARS])
+    for jn, deg in opts.get("lock", {}).items():
+        k = 3 + VARS.index(jn)
+        lo[k], hi[k] = np.radians(deg) - 1e-6, np.radians(deg) + 1e-6
+        seed = dict(seed, **{jn: deg})
+    hand = contact_points(["hand"])[0]
+    chest = contact_points(["chest"])[0]
+    sh = m.body("l_shoulder_link").id
     x0 = np.array([0, 0.3, pitch0] + [np.radians(seed[v]) for v in VARS])
+    x0 = np.clip(x0, lo, hi)
     xs = x0.copy()
 
     def res(x):
@@ -87,7 +99,11 @@ def solve_pose(seed, contacts, pitch0, com_x_weight=0.3):
         r = list(w[:, 2] * 50)                        # contacts on the floor (50 per m)
         r.append(com_x_weight * (d.subtree_com[1][0] - w[:, 0].mean()) * 10)
         r += list((x[3:] - xs[3:]) * 0.05)           # stay near the seed pose
-        r.append((x[2] - pitch0) * 0.3)               # and near the intended trunk pitch
+        r.append((x[2] - pitch0) * opts.get("pitch_w", 0.3))   # and near the intended trunk pitch
+        if opts.get("hand_under_shoulder"):
+            r.append((world([hand])[0, 0] - d.xpos[sh][0]) * 50)
+        if "chest_mm" in opts:
+            r.append((world([chest])[0, 2] - opts["chest_mm"] / 1000) * 50)
         return r
     sol = least_squares(res, x0, bounds=(lo, hi))
     apply(sol.x)
@@ -147,6 +163,12 @@ POSES = {
                         "lying face down, torso raised on straight arms, thighs and toes on the floor"),
     "prone, push up on hands, knees down": (["knee", "thigh", "hand"], dict(l_hip_pitch=-10, l_knee=60, l_ankle_pitch=40, l_shoulder_pitch=-120, l_elbow=-10), 1.2,
                         "torso raised on straight arms, thighs and knees on the floor"),
+    "FIX knees tucked under the chest (child's pose), chest 140 mm up": (["knee", "toe", "hand"], dict(l_hip_pitch=0, l_knee=20, l_ankle_pitch=40, l_shoulder_pitch=-60, l_elbow=-90), 1.5,
+                        "from lying face down, pull the knees under the body first; hands below the shoulders only steady it",
+                        dict(hand_under_shoulder=True, chest_mm=140)),
+    "ROLL on the back, sitting up without arms (trunk 80 deg back)": (["seat", "heel"], dict(l_hip_pitch=-20, l_knee=0, l_ankle_pitch=0, l_shoulder_pitch=-90, l_elbow=0), -1.4,
+                        "roll onto the back first, feet drawn up, hips lift the trunk; arms reach forward as counterweight",
+                        dict(pitch_w=5)),
     "hands and knees": (["knee", "toe", "hand"], dict(l_hip_pitch=-90, l_knee=100, l_ankle_pitch=40, l_shoulder_pitch=-90, l_elbow=0), 1.5,
                         "quadruped, trunk horizontal"),
     "sitting, hands behind": (["seat", "heel", "hand"], dict(l_hip_pitch=-90, l_knee=0, l_ankle_pitch=0, l_shoulder_pitch=60, l_elbow=0), 0.0,
@@ -156,8 +178,10 @@ POSES = {
 
 def main():
     print(f"model {MODEL}: {m.body_subtreemass[1]:.3f} kg   (fractions are of PEAK rating; arms/head: 2.9 N·m servos)\n")
-    for name, (contacts, seed, pitch0, desc) in POSES.items():
-        x, pts, gaps = solve_pose(seed, contacts, pitch0)
+    for name, spec in POSES.items():
+        contacts, seed, pitch0, desc = spec[:4]
+        opts = spec[4] if len(spec) > 4 else None
+        x, pts, gaps = solve_pose(seed, contacts, pitch0, opts=opts)
         out = balance(pts)
         pose_s = ", ".join(f"{v[2:]} {np.degrees(a):.0f}" for v, a in zip(VARS, x[3:]))
         print(f"{name}: {desc}\n  pose: trunk pitch {np.degrees(x[2]):.0f} deg, {pose_s}; contact gaps (mm) "
