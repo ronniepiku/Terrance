@@ -1,0 +1,51 @@
+partdown 3
+part "Upper arm" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#eceef2"
+  made by print(walls: 5, infill: 100)
+
+  // The origin is the shoulder's centre. The yaw motor turns the round top, and the elbow motor sits in the ring below.
+  param length = 220 mm in 200..230 mm "Shoulder to elbow"
+  param motor_d = 57 mm "Diameter of the elbow motor"
+  param wall = 3.2 mm in 2..4 mm "Wall of the arm"
+  let top = -89 mm
+
+  // A round top flows into a slim arm that lies back a little, so that the elbow can fold.
+  sketch collar on xy(top) { outline = circle(d: 55 mm) }
+  sketch slim on xy(top - 44 mm) { outline = rect(40 mm, 42 mm, center: [-4 mm, 0], corner: 17 mm) }
+  sketch low on xy(-length + 14 mm) { outline = rect(44 mm, 56.5 mm, center: [-7 mm, -3.25 mm], corner: 14 mm) }
+  arm = loft([collar, slim, low])
+  // The arm is a tube with an even wall, and a solid disc on top for the screws of the yaw motor.
+  hollow = shell(open: arm.end, wall: wall)
+  sketch disc_top on xy(top) { disc = circle(d: 53 mm) }
+  sketch disc_low on xy(top - 9 mm) { disc = circle(d: 46 mm, center: [-1.2 mm, 0]) }
+  top_disc = loft([disc_low, disc_top])
+  sketch ring_plan on xz(-25 mm) { ring = circle(d: motor_d + 7.4 mm, center: [0, -length]) }
+  ring = extrude(ring_plan, 56.5 mm)
+  soft_ring = fillet(edges(ring.end, ring.sides), 4 mm)
+  // The ring stays whole where the arm meets it.
+  sketch patch_plan on xz(-25 mm) { patch = circle(d: motor_d + 7.4 mm, center: [0, -length]) }
+  patch = extrude(patch_plan, 56.5 mm)
+  // why: the arm pulls on the top of the ring, so the ring is thicker there. The forearm's cover still clears it.
+  sketch saddle_plan on xz(-24 mm) { saddle = circle(d: 68.6 mm, center: [0, -length]) & path([0, -length], line([-40 mm, -length + 24 mm]), line([-40 mm, -length + 50 mm]), line([40 mm, -length + 50 mm]), line([40 mm, -length + 24 mm]), line([0, -length])) }
+  saddle = extrude(saddle_plan, 54.5 mm)
+
+  soft_neck = fillet(edges(arm.sides, saddle.sides, concave), 4 mm)
+  sketch seat_plan on xz(28.6 mm) { bore = circle(d: motor_d + 0.4 mm, center: [0, -length]) }
+  elbow_seat = cut(seat_plan, depth: 58 mm)
+  sketch vent_plan on xz(40 mm) { vent = circle(d: 26 mm, center: [0, -length]) }
+  vent = cut(vent_plan, depth: 20 mm)
+  sketch screw_plan on xy(top + 5 mm) { holes = repeat(circle(d: 3.2 mm), at: [[7 mm, 12.12 mm], [-7 mm, 12.12 mm], [-7 mm, -12.12 mm], [7 mm, -12.12 mm]]) }
+  screws = cut(screw_plan, depth: 20 mm)
+  sketch cable_plan on xy(top + 5 mm) { channel = circle(d: 13 mm) }
+  cable_way = cut(cable_plan, depth: 20 mm)
+  sketch low_cable_plan on xy(-length + 36 mm) { hole = slot(from: [-10 mm, 0], to: [2 mm, 0], width: 10 mm) }
+  low_cable_way = cut(low_cable_plan, depth: 16 mm)
+  // A long key reaches the four screws of the yaw motor through these holes, before the elbow motor goes in.
+  sketch key_plan on xy(-length + 36 mm) { keys = repeat(circle(d: 5.6 mm), at: [[7 mm, 12.12 mm], [-7 mm, 12.12 mm], [-7 mm, -12.12 mm], [7 mm, -12.12 mm]]) }
+  key_holes = cut(key_plan, depth: 16 mm)
+
+  frame yaw = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -31.5 mm, -150 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame elbow = place(origin: [0, 0, -length], z: [0, 1, 0], x: [1, 0, 0])
+}

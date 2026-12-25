@@ -1,0 +1,23 @@
+partdown 3
+part "Wrist coupler" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#3a3f49"
+  made by print(walls: 6, infill: 100)
+
+  // Joins the horn of the wrist servo to the tube. The origin is on the horn's face, and the part hangs along -Z.
+  sketch plan on xy { outline = circle(d: 22 mm) }
+  body = extrude(plan, 14.2 mm, down: true)
+  // Four M3 screws come through the horn from behind. The horn's middle screw is tightened through the tube.
+  sketch screw_plan on xy { screws = repeat(circle(d: 2.6 mm), at: ring(center: [0, 0], d: 14 mm, count: 4)) }
+  screws = cut(screw_plan, depth: 8 mm)
+  sketch middle_plan on xy { middle = circle(d: 6.4 mm) }
+  middle = cut(middle_plan)
+  sketch tube_plan on xy(-3.9 mm) { tube = circle(d: 10.1 mm) }
+  tube_hole = cut(tube_plan, depth: 20 mm)
+  // why: this step rests on the inner ring of the bearing below, so that pulling at the hand doesn't pull at the servo.
+  sketch step_plan on xy(-13.2 mm) { step = circle(d: 24 mm) - circle(d: 13.5 mm) }
+  step = cut(step_plan, depth: 5 mm)
+  sketch cross_plan on yz { cross = circle(d: 3.2 mm, center: [0, -9 mm]) }
+  cross_hole = cut(cross_plan)
+  frame horn = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Thigh plate" {
+  material "Carbon fibre plate" (density: 1550 kg/m3, modulus: 50 GPa, poisson: 0.3, yield: 250 MPa)
+  color "#262a31"
+  made by cnc_router
+
+  // Lies on the outer side of the thigh. It takes the hip motor's torque, so that no plastic sits under those screws.
+  param length = 205 mm in 180..310 mm "Hip axis to knee axis"
+  param waist = 43 mm in 38..50 mm "Depth of the slim middle"
+  param plate = 2.5 mm in 1.5..3 mm "Thickness"
+  let front = 32.5 mm
+
+  sketch side_view on xz(-29.2 mm - plate) {
+    middle = path([27 mm, 0], spline([[front, -45 mm], [front + 2 mm, -100 mm], [front + 1 mm, -length + 45 mm], [front - 0.5 mm, -length]]), line([-10 mm, -length]), line([-30.6 mm, -length + 17.6 mm]), spline([[-27 mm, -length + 22.7 mm], [-22.7 mm, -length + 27 mm], [-17.7 mm, -length + 30.6 mm], [-14.2 mm, -length + 32.9 mm], [-12.2 mm, -length + 36.8 mm], [-11.2 mm, -length + 43 mm], [-10.8 mm, -length + 52 mm], [front - waist + 1 mm, -length + 80 mm], [front - waist, -85 mm], [-22 mm, -35 mm], [-27.5 mm, 0]]))
+    lower_end = path([-60 mm, 60 mm], line([60 mm, 60 mm]), line([60 mm, -124 mm]), spline([[33 mm, -126 mm], [27 mm, -133 mm], [12 mm, -135 mm], [-3 mm, -133.5 mm], [-10 mm, -126 mm], [-60 mm, -124 mm]]))
+    outline = circle(d: 55 mm) + offset(middle & lower_end, -1.2 mm) - circle(d: 20 mm)
+  }
+  plate_body = extrude(side_view, plate)
+  let screws = [[27 mm, -47 mm], [28.5 mm, -74 mm], [28.5 mm, -100 mm], [27.5 mm, -124 mm], [12 mm, -128 mm], [-3 mm, -124 mm], [-2 mm, -100 mm], [-5.5 mm, -76 mm], [-13 mm, -50 mm]]
+  sketch screw_plan on xz(-26 mm) { holes = repeat(circle(d: 3.2 mm), at: screws) + repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 34 mm, count: 6)) }
+  screw_holes = cut(screw_plan, depth: 20 mm)
+
+  frame hip = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

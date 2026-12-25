@@ -1,0 +1,31 @@
+name: strider-check
+on:
+  pull_request:
+    paths: ["strider/**", ".github/workflows/strider-check.yml"]
+  push:
+    branches: [main]
+    paths: ["strider/**", ".github/workflows/strider-check.yml"]
+permissions:
+  contents: read
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: strider/software/scripts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install mujoco numpy scipy usd-core
+      - name: Rebuild the MuJoCo models
+        run: python robots.py
+      - name: Rebuild the robots for Isaac Lab
+        run: python make_usd.py
+      - name: The robots for Isaac Lab match the MuJoCo models
+        run: python check_usd.py
+      - name: Quick checks
+        run: python -m unittest
+      - name: The stored models are up to date
+        run: git diff --exit-code -- ..

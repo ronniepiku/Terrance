@@ -1,0 +1,19 @@
+partdown 3
+part "Ankle crank" {
+  material "6061-T6"
+  color "#3a3f49"
+  made by waterjet
+  or made by laser
+
+  // A disc on an ankle motor's output, flush in the calf. It pushes and pulls one rod.
+  param arm = 24 mm in 18..30 mm "Lever arm"
+  param thick = 4 mm in 3..5 mm "Thickness"
+  sketch plan on xz {
+    hub = circle(d: 38 mm)
+    tip = slot(from: [0, 0], to: [-arm, 0], width: 24 mm, end_width: 11 mm)
+    outline = round(hub + tip, 8 mm) - circle(d: 12 mm) - circle(d: 4 mm, center: [-arm, 0]) - repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 28 mm, count: 6, start: 30 deg))
+  }
+  plate = extrude(plan, thick, down: true)
+  frame hub = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame rod_end = place(origin: [-arm, thick, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

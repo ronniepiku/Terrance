@@ -1,0 +1,19 @@
+partdown 3
+part "Forearm hatch" {
+  material "PETG"
+  color "#eceef2"
+  made by print(walls: 4, infill: 100)
+
+  // Drawn in the forearm's own place, so the origin is the elbow. A tongue hooks in at the top and two screws hold the bottom.
+  param outside = 37.5 mm in 34.7..38.2 mm "Same as the forearm's outside"
+  sketch side_view on yz(-16 mm) { sheet = path([outside, -37.2 mm], line([outside, -77.4 mm]), spline([[outside - 1.2 mm, -87.4 mm], [30.95 mm, -102.4 mm]]), line([28.75 mm, -102.35 mm]), spline([[outside - 3.2 mm, -87 mm], [outside - 2 mm, -77.4 mm]]), line([outside - 2 mm, -37.2 mm]), line([outside, -37.2 mm])) }
+  sheet = extrude(side_view, 32 mm)
+  sketch tongue_plan on yz(-10 mm) { tongue = rect(6.3 mm, 2.8 mm, center: [outside - 5 mm, -41.7 mm]) + rect(2.3 mm, 5 mm, center: [30.8 mm, -40 mm]) }
+  tongue = extrude(tongue_plan, 20 mm)
+  // This pad presses the servo into its seat.
+  sketch pad_plan on yz(-11 mm) { pad = rect(1.8 mm, 26 mm, center: [outside - 2.8 mm, -61 mm]) }
+  pad = extrude(pad_plan, 22 mm)
+  sketch screw_plan on xz(-20 mm) { screws = circle(d: 2.7 mm, center: [11 mm, -99.2 mm]) + circle(d: 2.7 mm, center: [-11 mm, -99.2 mm]) }
+  screws = cut(screw_plan, depth: 30 mm)
+  frame elbow = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

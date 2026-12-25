@@ -1,0 +1,81 @@
+partdown 3
+part "Pelvis" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#3a3f49"
+  made by print(walls: 4, infill: 100)
+
+  // The origin is midway between the hips. Two sockets behind them hold the yaw bearings and motors, and the chest stands on top.
+  param half_hips = 65 mm in 60..80 mm "Half the distance between the hips"
+  param yaw_x = 60 mm in 50..75 mm "Yaw axes behind the hips"
+  param motor_d = 57 mm "Diameter of a yaw motor"
+  param low = 50 mm in 50..62 mm "Underside above the hip axes"
+  param high = 117 mm in 100..120 mm "Top above the hip axes"
+  param wall = 3.2 mm in 2..5 mm "Wall"
+  let seat = 65 mm
+  let od = seat + 2 * wall
+
+  // Seen from above: two discs behind, and a bridge that reaches forward under the chest.
+  sketch plan on xy(low) {
+    left = circle(d: od, center: [-yaw_x, half_hips])
+    right = circle(d: od, center: [-yaw_x, -half_hips])
+    bridge = rect(121 mm, 108 mm, center: [-28.5 mm, 0], corner: 14 mm)
+    outline = round(left + right + bridge, 14 mm)
+  }
+  body = extrude(plan, high - low)
+  // Seen from the side: the underside rises towards the front, clear of the thighs.
+  sketch side_view on xz { keep = path([-120 mm, low], line([-22 mm, low]), spline([[-8 mm, low + 7 mm], [12 mm, low + 30 mm], [34 mm, high - 16 mm]]), line([60 mm, high - 13 mm]), line([60 mm, high]), line([-120 mm, high]), line([-120 mm, low])) }
+  raised = cut(side_view, outside: true)
+  soft_rim = fillet(edges(body.end, body.sides), 3 mm)
+
+  // The middle is hollow and open below, for the power board and the cables of both legs.
+  sketch room_plan on xy(high - 4 mm) {
+    left = circle(d: od, center: [-yaw_x, half_hips])
+    right = circle(d: od, center: [-yaw_x, -half_hips])
+    bridge = rect(121 mm - 2 * wall, 108 mm - 2 * wall, center: [-28.5 mm, 0], corner: 11 mm)
+    room = round(bridge - left - right, 7 mm)
+  }
+  room = cut(room_plan, depth: high - low - 7.2 mm)
+  // The floor between the sockets stays closed but for one opening, where the cables and the power board go in.
+  // why: a leg pushes the lower rims of the sockets apart, and an open box would let them go.
+  sketch door_plan on xy(low + 10 mm) { door = rect(60 mm, 44 mm, center: [6 mm, 0], corner: 16 mm) + rect(16 mm, 24 mm, center: [-62 mm, 0], corner: 6 mm) }
+  door = cut(door_plan, depth: 30 mm)
+
+  // A wall across stands right under the back of the chest, and closes a box between the two sockets.
+  sketch cross_plan on xy(high - 2 mm) { cross = rect(wall, 2 * half_hips - od + 6 mm, center: [-50.4 mm, 0]) }
+  cross_wall = extrude(cross_plan, high - low - 2 mm, down: true)
+
+  // The chest slides over this collar and is screwed to it all round.
+  // why: the load of a stumble goes from wall to wall, and doesn't bend the deck.
+  sketch collar_plan on xy(high - 2 mm) {
+    rough = path([-44 mm, -49.8 mm], line([10 mm, -52 mm]), line([10 mm, 52 mm]), line([-44 mm, 49.8 mm]), arc([-44 mm, -49.8 mm], through: [-51.8 mm, 0]))
+    collar = round(rough, 14 mm) - offset(round(rough, 14 mm), -4.6 mm) - rect(20 mm, 66 mm, center: [8 mm, 0])
+  }
+  collar = extrude(collar_plan, 30 mm)
+  soft_collar = fillet(edges(collar.sides.near([-48 mm, 0, high + 6 mm]) + collar.sides.near([-20 mm, 46.8 mm, high + 6 mm]) + collar.sides.near([-20 mm, -46.8 mm, high + 6 mm]), body.end, concave), 2.4 mm)
+
+  // Each socket: a seat for the double row 3810 bearing below, and the yaw motor above it.
+  sketch seat_plan on xy(low + 12.2 mm) { seats = circle(d: seat + 0.1 mm, center: [-yaw_x, half_hips]) + circle(d: seat + 0.1 mm, center: [-yaw_x, -half_hips]) }
+  seats = cut(seat_plan, depth: 40 mm)
+  sketch bore_plan on xy(high - 2.9 mm) { bores = circle(d: motor_d + 0.4 mm, center: [-yaw_x, half_hips]) + circle(d: motor_d + 0.4 mm, center: [-yaw_x, -half_hips]) }
+  bores = cut(bore_plan, depth: 90 mm)
+  sketch vent_plan on xy(high + 5 mm) { vents = circle(d: 22 mm, center: [-yaw_x, half_hips]) + circle(d: 22 mm, center: [-yaw_x, -half_hips]) + rect(50 mm, 44 mm, center: [-4 mm, 0], corner: 10 mm) }
+  vents = cut(vent_plan, depth: 30 mm)
+
+  // The depth camera lies across the collar's front corners, behind the chest's sloping window.
+  sketch camera_plan on xz { room = polygon([[27 mm, high + 8 mm], [-8 mm, high + 43 mm], [27 mm, high + 43 mm]]) }
+  camera_room = cut(camera_plan, both: true, depth: 93 mm)
+  // Twelve M3 screws go through the chest's hem into the collar.
+  sketch side_screws on xz(-40 mm) { holes = repeat(circle(d: 2.6 mm), at: [[2 mm, high + 18 mm], [-14 mm, high + 18 mm], [-30 mm, high + 18 mm]]) }
+  side_holes = cut(side_screws, depth: 20 mm)
+  other_side_holes = mirror(side_holes, across: xz)
+  sketch back_screws on yz(-40 mm) { holes = repeat(circle(d: 2.6 mm), at: row(from: [-36 mm, high + 18 mm], to: [36 mm, high + 18 mm], count: 6)) }
+  back_holes = cut(back_screws, depth: 30 mm)
+
+  frame hip_l = place(origin: [-yaw_x, half_hips, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_r = place(origin: [-yaw_x, -half_hips, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame yaw_motor_l = place(origin: [-yaw_x, half_hips, 88 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame yaw_motor_r = place(origin: [-yaw_x, -half_hips, 88 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame chest = place(origin: [0, 0, high], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-95 mm, 0, 84 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

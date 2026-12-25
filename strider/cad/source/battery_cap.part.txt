@@ -1,0 +1,27 @@
+partdown 3
+part "Battery cap" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#14161b"
+  made by print(walls: 3, infill: 100)
+
+  // A soft lid that snaps over the rim of the battery case. It holds both packs if the robot falls, and keeps
+  // dust and drips out. The origin is the middle of the case's flat front, level with its rim.
+  param width = 130 mm in 124..150 mm "Width of the case"
+  param depth = 46 mm in 44..54 mm "Depth of the case"
+  param skirt = 11 mm in 9..16 mm "How far it reaches down"
+  let wall = 1.8 mm
+  let gap = 0.2 mm
+  // Pack handles stand a little above the case, so the lid starts 1.2 mm higher.
+  sketch top_plan on xy(1.2 mm) { outline = offset(rect(depth, width, center: [-depth / 2, 0], corner: 14 mm), 1.2 mm + gap + wall) & rect(120 mm, 220 mm, center: [-60 mm, 0]) }
+  top = extrude(top_plan, 2 mm)
+  soft_top = fillet(edges(top.end, top.sides), 1.6 mm)
+  sketch skirt_plan on xy(1.2 mm) { ring = (offset(rect(depth, width, center: [-depth / 2, 0], corner: 14 mm), 1.2 mm + gap + wall) - offset(rect(depth, width, center: [-depth / 2, 0], corner: 14 mm), 1.2 mm + gap)) & rect(120 mm, 220 mm, center: [-68 mm, 0]) }
+  skirt_ring = extrude(skirt_plan, skirt, down: true)
+  // why: a bead catches below the case's rim, so that the lid needs a firm pull.
+  sketch bead_plan on xy(-6.4 mm) { bead = (offset(rect(depth, width, center: [-depth / 2, 0], corner: 14 mm), 1.2 mm + gap + 0.4 mm) - offset(rect(depth, width, center: [-depth / 2, 0], corner: 14 mm), gap)) & rect(120 mm, 220 mm, center: [-68 mm, 0]) }
+  bead = extrude(bead_plan, 1.8 mm, down: true)
+  // A tab to pull it off.
+  sketch tab_plan on xy(1.2 mm) { tab = slot(from: [-depth + 2 mm, 0], to: [-depth + 1 mm, 0], width: 26 mm) }
+  tab = extrude(tab_plan, 2 mm)
+  frame rim = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Feetech STS3215 servo" {
+  // rough: outline only.
+  material "Servo mix" (density: 1410 kg/m3)
+  mass 55 g
+  color "#2b2e35"
+  bought
+  designation "Feetech STS3215, 12 V, 30 kg-cm"
+  // The output faces +Z, and the origin is on its axis.
+  sketch plan on xy { case = rect(24.7 mm, 45.2 mm, center: [0, -11 mm], corner: 2 mm) }
+  case = extrude(plan, 35 mm, down: true)
+  sketch horn_plan on case.top { horn = circle(d: 20 mm) }
+  horn = extrude(horn_plan, 2.5 mm)
+  frame output = place(origin: [0, 0, 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame axis_top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

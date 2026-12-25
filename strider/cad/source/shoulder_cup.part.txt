@@ -1,0 +1,44 @@
+partdown 3
+part "Shoulder cup" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#e8682f"
+  made by print(walls: 5, infill: 60)
+
+  // The origin is the shoulder's centre. The front disc sits on the roll motor, and the ring below holds the yaw motor.
+  param motor_d = 52 mm "Diameter of the yaw motor"
+  param wall = 3.3 mm in 3..5 mm "Wall round the yaw motor"
+  let od = motor_d + 2 * wall
+
+  // Seen from the front: a disc that flows down into the ring.
+  sketch front_plan on yz(17 mm) {
+    disc = circle(d: 62 mm)
+    skirt = rect(od, 86 mm, center: [0, -43 mm], corner: [0, 0, 6 mm, 6 mm])
+    outline = round(disc + skirt, 14 mm)
+  }
+  front = extrude(front_plan, 17.6 mm)
+  soft_front = fillet(edges(front.end, front.sides), 11.5 mm)
+  sketch ring_plan on xy(-86 mm) { ring = circle(d: od) }
+  ring = extrude(ring_plan, 47.8 mm)
+  // Two cheeks spread the ring's load over the front.
+  sketch cheek_plan on xy(-86 mm) {
+    cheeks = path([0, -od / 2], line([24 mm, -od / 2]), line([24 mm, od / 2]), line([0, od / 2]), line([0, -od / 2]))
+  }
+  cheeks = extrude(cheek_plan, 47.8 mm)
+  // A ramp under the roll motor takes the sharp corner out of the load's way.
+  sketch ramp_plan on xz(-od / 2) { ramp = polygon([[17.5 mm, -29.6 mm], [17.5 mm, -40 mm], [6 mm, -40 mm]]) }
+  ramp = extrude(ramp_plan, od)
+  soft_ring = fillet(edges(ring.end, ring.sides), 3 mm)
+
+  // The yaw motor goes in from below, against a floor that carries its screws.
+  sketch bore_plan on xy(-41.3 mm) { bore = circle(d: motor_d + 0.4 mm) }
+  bore = cut(bore_plan, depth: 51 mm)
+  sketch vent_plan on xy(-30 mm) { vent = circle(d: 26 mm) }
+  vent = cut(vent_plan, depth: 20 mm)
+
+  // Six screws into the roll motor's output.
+  roll_screws = hole(front.right, at: ring(center: [0, 0], d: 32 mm, count: 6), d: 3.2 mm, counterbore_d: 6 mm, counterbore_depth: 5 mm)
+  frame roll = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame yaw = place(origin: [0, 0, -88 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -31 mm, -40 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame yaw_motor = place(origin: [0, 0, -65 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

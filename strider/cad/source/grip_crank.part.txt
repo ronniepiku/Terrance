@@ -1,0 +1,17 @@
+partdown 3
+part "Grip crank" {
+  material "Aluminium 5083" (density: 2660 kg/m3, modulus: 71 GPa, poisson: 0.33, yield: 125 MPa)
+  color "#c9ced6"
+  made by laser
+
+  // Screws onto the horn of the grip servo. The origin is on the servo's axis, on the horn. Cut with the other plates.
+  param radius = 8 mm in 7..9 mm "Servo axis to link pin"
+  param plate = 3 mm in 2..4 mm "Thickness"
+  sketch plan on xy { outline = slot(from: [-radius, 0], to: [radius, 0], width: 7.6 mm) + circle(d: 21 mm) }
+  body = extrude(plan, plate, down: true)
+  sketch hole_plan on xy { holes = circle(d: 7 mm) + repeat(circle(d: 3.2 mm), at: [[4.95 mm, 4.95 mm], [-4.95 mm, 4.95 mm], [-4.95 mm, -4.95 mm], [4.95 mm, -4.95 mm]]) + repeat(circle(d: 2.5 mm), at: [[radius, 0], [-radius, 0]]) }
+  holes = cut(hole_plan)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_l = place(origin: [radius, 0, -plate - 2.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_r = place(origin: [-radius, 0, -plate - 2.2 mm], z: [0, 0, 1], x: [-1, 0, 0])
+}

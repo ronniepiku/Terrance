@@ -1,0 +1,24 @@
+partdown 3
+part "Sole" {
+  material "TPU 85A" (density: 1200 kg/m3, modulus: 12 MPa, poisson: 0.48, yield: 9 MPa)
+  color "#2b2e35"
+  made by print(walls: 3, infill: 20)
+
+  param toe = 105 mm in 90..120 mm "Sole ahead of the ankle"
+  param heel = 55 mm in 45..65 mm "Sole behind the ankle"
+  param width = 84 mm in 70..95 mm "Width of the sole"
+  param thick = 8 mm in 6..10 mm "Thickness"
+
+  // The origin is under the ankle, on the face that is glued to the foot.
+  sketch plan on xy {
+    outline = path([toe - 32 mm, -width / 2], arc([toe - 32 mm, width / 2], through: [toe, 0]), line([-heel + 28 mm, width / 2 - 5 mm]), arc([-heel + 28 mm, -width / 2 + 5 mm], through: [-heel, 0]))
+  }
+  pad = extrude(plan, thick, down: true)
+  soft_rim = fillet(edges(pad.bottom, pad.sides), 2.5 mm)
+
+  // Grooves across the sole grip the edge of a step.
+  sketch groove_plan on pad.bottom { grooves = repeat(rect(2.5 mm, 120 mm), at: row(from: [-40 mm, 0], to: [90 mm, 0], count: 14)) }
+  grooves = cut(groove_plan, depth: 2 mm)
+
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

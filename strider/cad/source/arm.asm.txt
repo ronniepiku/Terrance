@@ -1,0 +1,65 @@
+partdown 3
+assembly "Arm" {
+  // The left arm. Its origin is the shoulder's centre. The right arm is its mirror image.
+  param roll_at = 8 deg in -20..110 deg "Shoulder roll"
+  param yaw_at = 0 deg in -90..90 deg "Shoulder yaw"
+  param elbow_at = -70 deg in -125..0 deg "Elbow"
+  param wrist_at = 0 deg in -90..90 deg "Wrist"
+  param open_at = 8 deg in 0..50 deg "Fingers"
+
+  // One servo moves both fingers alike: its crank pushes a link to the lever of each finger.
+  let lever = 25 deg - open_at
+  let crank_at = asin(14.5 * sin(lever) / 8)
+  let aim = 6.9 mm - 8 mm * cos(crank_at)
+
+  use link = part("shoulder_link.part")
+  use roll_motor = part("motor_rs00.part")
+  use cup = part("shoulder_cup.part")
+  use yaw_motor = part("motor_el05.part")
+  use upper = part("upper_arm.part")
+  use elbow_motor = part("motor_j4340p.part")
+  use fore = part("forearm.part")
+  use hatch = part("forearm_hatch.part")
+  use wrist_servo = part("servo_sts3215.part")
+  use coupler = part("wrist_coupler.part")
+  use tube = part("wrist_tube.part")
+  use upper_bearing = part("bearing_6800.part")
+  use lower_bearing = part("bearing_6803.part")
+  use palm = part("palm.part")
+  use cap = part("palm_cap.part")
+  use grip_servo = part("servo_sts3215.part")
+  use crank = part("grip_crank.part")
+  use link_l = part("grip_link.part", length: 19 mm)
+  use link_r = part("grip_link.part", length: 25 mm)
+  use finger_l = part("finger.part")
+  use finger_r = part("finger.part")
+  use pad_l = part("finger_pad.part")
+  use pad_r = part("finger_pad.part")
+  use ball_l = part("ball_stud.part")
+  use ball_r = part("ball_stud.part")
+
+  joint roll_seat = fixed(link.roll_motor, roll_motor.middle, same_way: true)
+  joint roll = revolute(link.roll, cup.roll, same_way: true, limit: -20..110 deg, at: roll_at)
+  joint yaw_seat = fixed(cup.yaw_motor, yaw_motor.middle, same_way: true)
+  joint yaw = revolute(cup.yaw, upper.yaw, same_way: true, limit: -90..90 deg, at: yaw_at, offset_b: place(origin: [0, 0, 1 mm], z: [0, 0, 1]))
+  joint elbow_seat = fixed(upper.elbow, elbow_motor.middle, same_way: true)
+  joint elbow = revolute(upper.elbow, fore.elbow, same_way: true, limit: -125..0 deg, at: elbow_at)
+  joint wrist = revolute(fore.wrist, palm.wrist, limit: -90..90 deg, at: wrist_at)
+  joint hatch_seat = fixed(fore.elbow, hatch.elbow, same_way: true)
+  joint wrist_servo_seat = fixed(fore.servo, wrist_servo.axis_top, same_way: true)
+  joint upper_bearing_seat = fixed(fore.bearing_u, upper_bearing.middle, same_way: true)
+  joint lower_bearing_seat = fixed(fore.bearing_l, lower_bearing.middle, same_way: true)
+  joint tube_seat = fixed(palm.wrist, tube.wrist, same_way: true)
+  joint coupler_seat = fixed(tube.servo_end, coupler.horn, same_way: true)
+  joint cap_seat = fixed(palm.cap, cap.seat, same_way: true)
+  joint grip_servo_seat = fixed(palm.servo, grip_servo.axis_top, same_way: true)
+  joint grip_l = revolute(palm.pivot_l, finger_l.pivot_x, same_way: true, limit: 0..50 deg, at: open_at)
+  joint grip_r = revolute(palm.pivot_r, finger_r.pivot_x, same_way: true, follows: grip_l, ratio: 1, at: open_at)
+  joint pad_l_seat = fixed(finger_l.pivot_x, pad_l.pivot_x, same_way: true)
+  joint pad_r_seat = fixed(finger_r.pivot_x, pad_r.pivot_x, same_way: true)
+  joint ball_l_seat = fixed(finger_l.ball, ball_l.ball, same_way: true)
+  joint ball_r_seat = fixed(finger_r.ball, ball_r.ball, same_way: true)
+  joint crank_turn = revolute(palm.crank, crank.hub, same_way: true, follows: grip_l, ratio: -2, at: crank_at)
+  joint link_l_turn = revolute(crank.pin_l, link_l.pin, same_way: true, follows: grip_l, ratio: 2, at: 90 deg - crank_at - asin(aim / 19 mm))
+  joint link_r_turn = revolute(crank.pin_r, link_r.pin, same_way: true, follows: grip_l, ratio: 2, at: 90 deg - crank_at - asin(aim / 25 mm))
+}

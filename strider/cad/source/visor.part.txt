@@ -1,0 +1,23 @@
+partdown 3
+part "Visor" {
+  material "PETG"
+  color "#14161b"
+  made by print(walls: 2, infill: 0)
+  or made by thermoform, material "Smoked PETG sheet" (density: 1270 kg/m3)
+
+  // The same egg as the head shell, cut down to its window. The origin is the middle of the egg.
+  param r = 75 mm in 65..90 mm "Radius of the egg"
+  param wall = 1.6 mm in 1.2..2.4 mm "Thickness"
+  sketch egg_plan on xz { half = path([0, r + 10 mm], arc([r, 10 mm], center: [0, 10 mm], way: cw), arc([r * 0.77, -r * 0.75], radius: r * 1.9, way: cw), arc([r * 0.42, -r * 1.06], radius: r * 0.55, way: cw), line([0, -r * 1.06])) }
+  egg = revolve(egg_plan, axis: y)
+  hollow = shell(open: egg.bottom, wall: wall)
+  sketch window_plan on yz { window = rect(107.4 mm, 61.4 mm, center: [0, 10 mm], corner: 28.7 mm) }
+  window = cut(window_plan, outside: true)
+  sketch back_plan on yz { back = rect(200 mm, 200 mm) }
+  front_only = cut(back_plan, depth: 100 mm)
+  sketch eye_plan on yz { eyes = ellipse(15.4 mm, 24.4 mm, center: [22 mm, 12 mm]) + ellipse(15.4 mm, 24.4 mm, center: [-22 mm, 12 mm]) }
+  eye_holes = cut(eye_plan, both: true, depth: 300 mm)
+  frame eye_l = place(origin: [69.6 mm, 22 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame eye_r = place(origin: [69.6 mm, -22 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,31 @@
+partdown 3
+part "Stop button" {
+  // rough: outline only.
+  material "ABS"
+  mass 20 g
+  color "#d4322c"
+  bought
+  designation "Emergency stop button, 16 mm hole, 1NC, twist to release"
+
+  // The origin is on the panel's outer face. The button points along +Z and its contacts hang below.
+  param head = 24.8 mm "Diameter of the red head"
+  param length = 51.5 mm "Whole length"
+  sketch barrel_plan on xy { disc = circle(d: 15.8 mm) }
+  barrel = extrude(barrel_plan, 13 mm, down: true)
+  sketch nut_plan on xy(-3 mm) { hex = polygon([[10.97 mm, 0.00 mm], [5.48 mm, 9.50 mm], [-5.48 mm, 9.50 mm], [-10.97 mm, 0.00 mm], [-5.48 mm, -9.50 mm], [5.48 mm, -9.50 mm]]) }
+  nut = extrude(nut_plan, 3 mm, down: true)
+  sketch contact_plan on xy(-13 mm) { block = round(rect(16 mm, 16 mm), 2 mm) }
+  contacts = extrude(contact_plan, length - 20.5 mm - 13 mm, down: true)
+  sketch label_plan on xy { ring = circle(d: 30 mm) }
+  label = extrude(label_plan, 1 mm)
+  color label "#f2c230"
+  sketch neck_plan on label.top { disc = circle(d: 17 mm) }
+  neck = extrude(neck_plan, 9.5 mm)
+  sketch head_plan on neck.top { disc = circle(d: head) }
+  button = extrude(head_plan, 10 mm)
+  soft_head = fillet(edges(button.end, button.sides, convex), 3 mm)
+  color barrel "#23262d"
+  color nut "#8d949e"
+  color contacts "#23262d"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

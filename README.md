@@ -18,6 +18,7 @@ A hobby humanoid robot modelled on Terrance and Phillip from South Park: about 7
 - `urdf/`: `Terrance.urdf` exported by CROSS (27 links, 26 joints, 23 actuated) and `joints_projectframe.csv`, the source of truth for joint positions.
 - `sim/`: `urdf_to_mjcf.py` builds `terrance.xml` for MuJoCo; `check_model.py` runs the Gate 1 sanity checks; `stair_study.py` is the quasi-static step-up study.
 - `docs/gate1-stair-study.md` and `results/`: step-up results and data.
+- `strider/`: a separate, larger robot (two legs, 1.12 m, 13.7 kg): CAD text sources, simulation, calculations and training package. It shares nothing with Terrance and has its own conventions. Start at `strider/README.md`.
 
 ## Simulation quick start
 ```

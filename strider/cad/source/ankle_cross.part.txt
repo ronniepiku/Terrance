@@ -1,0 +1,18 @@
+partdown 3
+part "Ankle cross" {
+  material "6061-T6"
+  color "#8a8f98"
+  made by saw then drill
+  or made by print, material "PA12-CF" (density: 1060 kg/m3)
+
+  // A short piece of square bar that joins shin and foot. Both axes meet in its middle.
+  param size = 24 mm in 20..25 mm "Side of the bar"
+  sketch bar_plan on xz(-size / 2) { block = rect(size, size, corner: 4 mm) }
+  bar = extrude(bar_plan, size)
+  sketch pitch_plan on xz { hole = circle(d: 8 mm) }
+  pitch_bore = cut(pitch_plan)
+  sketch roll_plan on yz { hole = circle(d: 5 mm) }
+  roll_bore = cut(roll_plan)
+  frame pitch = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame roll = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

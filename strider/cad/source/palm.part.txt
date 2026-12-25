@@ -1,0 +1,60 @@
+partdown 3
+part "Palm" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#3a3f49"
+  made by print(walls: 5, infill: 100)
+
+  // The origin is the wrist, where the forearm ends. The grip servo stands inside and looks at the fingers.
+  // It goes in from the finger end, with its crank and links already on.
+  param width = 73 mm in 72..84 mm "Width"
+  param wall = 3.2 mm in 2.4..4.5 mm "Thickness of the front and the back"
+  param roof = 12.4 mm in 9..14 mm "Thickness under the wrist"
+  let height = roof + 65 mm
+  let pivots = -roof - 56.5 mm
+  let inside = 25.2 mm
+  // why: the servo stands 3 mm to the left, so that its square corners stay clear of the palm's round ones.
+  let aside = 3 mm
+  let depth = inside + 2 * wall
+  sketch plan on xy(-1 mm) { outline = rect(depth, width, corner: 9 mm) }
+  body = extrude(plan, height - 1 mm, down: true)
+  shoulders = fillet(edges(body.start, body.sides), 8 mm)
+  // The neck turns in the forearm's thin bearing. A 10 mm tube goes through it to the wrist servo.
+  sketch boss_plan on xy { boss = circle(d: 20.5 mm) }
+  boss = extrude(boss_plan, 4 mm, down: true)
+  sketch neck_plan on xy { neck = circle(d: 17 mm) }
+  neck = extrude(neck_plan, 4.6 mm)
+
+  // One room for servo, crank and links.
+  sketch room_plan on xy(-roof) { room = rect(inside, 45.8 mm, center: [0, aside - 11 mm], corner: 2.3 mm) + rect(inside, width - 5.4 mm, corner: 8 mm) }
+  room = cut(room_plan, depth: height)
+  // why: this rib and the far wall hold the servo's long case, so that its torque doesn't rest on four small screws.
+  sketch rib_plan on xz(-aside - 11.9 mm) { rib = rect(inside + 1 mm, 33 mm, center: [0, -roof - 15.5 mm]) }
+  rib = extrude(rib_plan, 2.8 mm, down: true)
+  // The fingers swing out through the lower corners.
+  // why: the slots end in an arch, because the front and the back would tear away from the sides at a square corner.
+  sketch left_slot_plan on xz(-13.6 mm) { slot = rect(inside, 60 mm, center: [0, pivots - 23 mm], corner: 7 mm) }
+  left_slot = cut(left_slot_plan, depth: 30 mm)
+  sketch right_slot_plan on xz(43.6 mm) { slot = rect(inside, 60 mm, center: [0, pivots - 23 mm], corner: 7 mm) }
+  right_slot = cut(right_slot_plan, depth: 30 mm)
+  sketch pin_plan on yz { pins = circle(d: 4 mm, center: [22 mm, pivots]) + circle(d: 4 mm, center: [-22 mm, pivots]) }
+  pins = cut(pin_plan)
+  sketch tube_plan on xy(5 mm) { tube = circle(d: 10.1 mm) }
+  tube_hole = cut(tube_plan, depth: 20 mm)
+  // An M3 screw across the tube takes the turning. Four M2.5 screws hold the servo's back.
+  sketch cross_plan on yz { cross = circle(d: 3.2 mm, center: [0, -6.8 mm]) }
+  cross_hole = cut(cross_plan)
+  sketch screw_plan on xy(1 mm) { screws = repeat(circle(d: 2.7 mm), at: [[10 mm, aside - 31.2 mm], [-10 mm, aside - 31.2 mm], [10 mm, aside + 9.2 mm], [-10 mm, aside + 9.2 mm]]) }
+  screws = cut(screw_plan, depth: 20 mm)
+  // Two screws hold the soft cap between the fingers.
+  sketch cap_plan on yz { cap_screws = circle(d: 2.7 mm, center: [8 mm, -height + 4 mm]) + circle(d: 2.7 mm, center: [-8 mm, -height + 4 mm]) }
+  cap_screws = cut(cap_plan)
+
+  frame wrist = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo = place(origin: [0, aside, -roof - 35 mm], z: [0, 0, -1], x: [-1, 0, 0])
+  frame crank = place(origin: [0, aside, -roof - 37.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cap = place(origin: [0, 0, -height], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot_l = place(origin: [0, 22 mm, pivots], z: [1, 0, 0], x: [0, 1, 0])
+  frame pivot_r = place(origin: [0, -22 mm, pivots], z: [-1, 0, 0], x: [0, -1, 0])
+  // Printed standing on the finger end. Its only ceiling is a 25 mm bridge.
+  frame print_bed = place(origin: [0, 0, -height], z: [0, 0, -1], x: [1, 0, 0])
+}

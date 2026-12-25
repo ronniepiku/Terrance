@@ -1,0 +1,1307 @@
+#usda 1.0
+(
+    defaultPrim = "strider"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "strider" (
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+)
+{
+    def Scope "joints"
+    {
+        def PhysicsRevoluteJoint "l_hip_yaw" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </strider/base>
+            rel physics:body1 = </strider/l_hip_yaw>
+            point3f physics:localPos0 = (-0.06, 0.065, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -40
+            float physics:upperLimit = 40
+        }
+
+        def PhysicsRevoluteJoint "l_hip_roll" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "X"
+            rel physics:body0 = </strider/l_hip_yaw>
+            rel physics:body1 = </strider/l_hip_roll>
+            point3f physics:localPos0 = (0.06, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -25
+            float physics:upperLimit = 40
+        }
+
+        def PhysicsRevoluteJoint "l_hip_pitch" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </strider/l_hip_roll>
+            rel physics:body1 = </strider/l_thigh>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -125
+            float physics:upperLimit = 28
+        }
+
+        def PhysicsRevoluteJoint "l_knee" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </strider/l_thigh>
+            rel physics:body1 = </strider/l_shin>
+            point3f physics:localPos0 = (0, 0, -0.205)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 140
+        }
+
+        def PhysicsRevoluteJoint "l_ankle" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </strider/l_shin>
+            rel physics:body1 = </strider/l_foot_cross>
+            point3f physics:localPos0 = (0, 0, -0.29)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -48
+            float physics:upperLimit = 32
+        }
+
+        def PhysicsRevoluteJoint "l_ankle_roll" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "X"
+            rel physics:body0 = </strider/l_foot_cross>
+            rel physics:body1 = </strider/l_foot>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -22
+            float physics:upperLimit = 22
+        }
+
+        def PhysicsRevoluteJoint "r_hip_yaw" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </strider/base>
+            rel physics:body1 = </strider/r_hip_yaw>
+            point3f physics:localPos0 = (-0.06, -0.065, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -40
+            float physics:upperLimit = 40
+        }
+
+        def PhysicsRevoluteJoint "r_hip_roll" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "X"
+            rel physics:body0 = </strider/r_hip_yaw>
+            rel physics:body1 = </strider/r_hip_roll>
+            point3f physics:localPos0 = (0.06, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -40
+            float physics:upperLimit = 25
+        }
+
+        def PhysicsRevoluteJoint "r_hip_pitch" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </strider/r_hip_roll>
+            rel physics:body1 = </strider/r_thigh>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -125
+            float physics:upperLimit = 28
+        }
+
+        def PhysicsRevoluteJoint "r_knee" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </strider/r_thigh>
+            rel physics:body1 = </strider/r_shin>
+            point3f physics:localPos0 = (0, 0, -0.205)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 140
+        }
+
+        def PhysicsRevoluteJoint "r_ankle" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </strider/r_shin>
+            rel physics:body1 = </strider/r_foot_cross>
+            point3f physics:localPos0 = (0, 0, -0.29)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -48
+            float physics:upperLimit = 32
+        }
+
+        def PhysicsRevoluteJoint "r_ankle_roll" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "X"
+            rel physics:body0 = </strider/r_foot_cross>
+            rel physics:body1 = </strider/r_foot>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -22
+            float physics:upperLimit = 22
+        }
+
+        def PhysicsRevoluteJoint "l_shoulder_pitch" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </strider/base>
+            rel physics:body1 = </strider/l_shoulder>
+            point3f physics:localPos0 = (0, 0.115, 0.31)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -150
+            float physics:upperLimit = 60
+        }
+
+        def PhysicsRevoluteJoint "l_shoulder_roll" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "X"
+            rel physics:body0 = </strider/l_shoulder>
+            rel physics:body1 = </strider/l_shoulder_roll>
+            point3f physics:localPos0 = (0, 0.045, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -20
+            float physics:upperLimit = 110
+        }
+
+        def PhysicsRevoluteJoint "l_shoulder_yaw" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </strider/l_shoulder_roll>
+            rel physics:body1 = </strider/l_upper_arm>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+        }
+
+        def PhysicsRevoluteJoint "l_elbow" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </strider/l_upper_arm>
+            rel physics:body1 = </strider/l_forearm>
+            point3f physics:localPos0 = (0, 0, -0.22)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -125
+            float physics:upperLimit = 0
+        }
+
+        def PhysicsRevoluteJoint "l_wrist" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </strider/l_forearm>
+            rel physics:body1 = </strider/l_hand>
+            point3f physics:localPos0 = (0, 0, -0.18)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+        }
+
+        def PhysicsRevoluteJoint "r_shoulder_pitch" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </strider/base>
+            rel physics:body1 = </strider/r_shoulder>
+            point3f physics:localPos0 = (0, -0.115, 0.31)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -150
+            float physics:upperLimit = 60
+        }
+
+        def PhysicsRevoluteJoint "r_shoulder_roll" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "X"
+            rel physics:body0 = </strider/r_shoulder>
+            rel physics:body1 = </strider/r_shoulder_roll>
+            point3f physics:localPos0 = (0, -0.045, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -110
+            float physics:upperLimit = 20
+        }
+
+        def PhysicsRevoluteJoint "r_shoulder_yaw" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </strider/r_shoulder_roll>
+            rel physics:body1 = </strider/r_upper_arm>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+        }
+
+        def PhysicsRevoluteJoint "r_elbow" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </strider/r_upper_arm>
+            rel physics:body1 = </strider/r_forearm>
+            point3f physics:localPos0 = (0, 0, -0.22)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -125
+            float physics:upperLimit = 0
+        }
+
+        def PhysicsRevoluteJoint "r_wrist" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </strider/r_forearm>
+            rel physics:body1 = </strider/r_hand>
+            point3f physics:localPos0 = (0, 0, -0.18)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+        }
+
+        def PhysicsRevoluteJoint "neck_yaw" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </strider/base>
+            rel physics:body1 = </strider/head>
+            point3f physics:localPos0 = (0, 0, 0.36)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -80
+            float physics:upperLimit = 80
+        }
+    }
+
+    def Xform "base" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.039236654, 0, 0.19311434)
+        float3 physics:diagonalInertia = (0.020292282, 0.04087997, 0.04638176)
+        float physics:mass = 4.758
+        quatf physics:principalAxes = (0.771069, 0, -0.63675165, -8.4106004e-17)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "look_0"
+        {
+            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.062, 0.054, 0.033)
+            double3 xformOp:translate = (-0.03, 0, 0.084)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cylinder "look_1"
+        {
+            uniform token axis = "Z"
+            double height = 0.065
+            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            double radius = 0.035
+            quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
+            double3 xformOp:translate = (-0.06, 0.065, 0.0845)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "look_2"
+        {
+            uniform token axis = "Z"
+            double height = 0.065
+            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            double radius = 0.035
+            quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
+            double3 xformOp:translate = (-0.06, -0.065, 0.0845)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "look_3"
+        {
+            uniform token axis = "Z"
+            double height = 0.216
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.082
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, 0.215)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "look_4"
+        {
+            uniform token axis = "Z"
+            double height = 0.15
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            double radius = 0.048
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.045, 0, 0.225)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cube "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 2
+            float3 xformOp:scale = (0.065, 0.1, 0.034)
+            double3 xformOp:translate = (-0.03, 0, 0.084)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "collider_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 2
+            float3 xformOp:scale = (0.055, 0.085, 0.11)
+            double3 xformOp:translate = (0, 0, 0.24)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Xform "l_hip_yaw" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.012364975, 0, 0.011292962)
+        float3 physics:diagonalInertia = (0.00031591728, 0.00043154455, 0.00045346067)
+        float physics:mass = 0.611
+        quatf physics:principalAxes = (0.5635978, -0.5635978, -0.4270334, -0.4270334)
+        double3 xformOp:translate = (-0.06, 0.065, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0.061
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.032
+            quatf xformOp:orient = (0.70710677, 0, -0.70710677, 0)
+            double3 xformOp:translate = (-0.0165, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "look_1"
+        {
+            uniform token axis = "Z"
+            double height = 0.035
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.028
+            quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
+            double3 xformOp:translate = (0, 0, 0.0375)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "l_hip_roll" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.0024527472, 0, 0)
+        float3 physics:diagonalInertia = (0.00021467629, 0.00021561095, 0.00022626569)
+        float physics:mass = 0.455
+        quatf physics:principalAxes = (0.70710677, 0, 0, -0.70710677)
+        double3 xformOp:translate = (0, 0.065, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "l_thigh" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.003812102, 0.0012707006, -0.16476114)
+        float3 physics:diagonalInertia = (0.00032446883, 0.0025115085, 0.0025196273)
+        float physics:mass = 0.628
+        quatf physics:principalAxes = (0.6831371, 0.058244366, 0.723943, -0.076405674)
+        double3 xformOp:translate = (0, 0.065, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0.064
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            double radius = 0.031
+            quatf xformOp:orient = (0.70710677, 0.70710677, 0, -0)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "look_1"
+        {
+            uniform token axis = "Z"
+            double height = 0.145
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.027
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.1025)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.175
+            uniform token purpose = "guide"
+            double radius = 0.032
+            quatf xformOp:orient = (6.123234e-17, 0, 1, 0)
+            double3 xformOp:translate = (0, 0, -0.1175)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "l_shin" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.002189781, 0, -0.1053528)
+        float3 physics:diagonalInertia = (0.00037822942, 0.0025072761, 0.002512015)
+        float physics:mass = 0.822
+        quatf physics:principalAxes = (0.48131698, -0.48131698, 0.5180096, 0.5180096)
+        double3 xformOp:translate = (0, 0.065, -0.205)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0.064
+            color3f[] primvars:displayColor = [(0.33, 0.36, 0.42)]
+            double radius = 0.031
+            quatf xformOp:orient = (0.70710677, 0.70710677, 0, -0)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "look_1"
+        {
+            uniform token axis = "Z"
+            double height = 0.09000000000000001
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.029
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.095)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "look_2"
+        {
+            uniform token axis = "Z"
+            double height = 0.13
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.017
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.20500000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.08000000000000002
+            uniform token purpose = "guide"
+            double radius = 0.029
+            quatf xformOp:orient = (6.123234e-17, 0, 1, 0)
+            double3 xformOp:translate = (0.004, 0, -0.1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "collider_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.12999999999999995
+            uniform token purpose = "guide"
+            double radius = 0.017
+            quatf xformOp:orient = (6.123234e-17, 0, 1, 0)
+            double3 xformOp:translate = (0, 0, -0.205)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "l_foot" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.025, 0, -0.04)
+        float3 physics:diagonalInertia = (0.00009301333, 0.00030768, 0.00038533335)
+        float physics:mass = 0.16
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0.065, -0.495)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "look_0"
+        {
+            color3f[] primvars:displayColor = [(0.08, 0.08, 0.09)]
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.08, 0.042, 0.013)
+            double3 xformOp:translate = (0.025, 0, -0.042)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "look_1"
+        {
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.05, 0.03, 0.018)
+            double3 xformOp:translate = (0.02, 0, -0.022)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 2
+            float3 xformOp:scale = (0.08, 0.042, 0.013)
+            double3 xformOp:translate = (0.024999999999999998, 0, -0.042)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Xform "l_foot_cross" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, 0)
+        float3 physics:diagonalInertia = (0.00000507, 0.00000507, 0.00000507)
+        float physics:mass = 0.045
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0.065, -0.495)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "r_hip_yaw" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.012364975, 0, 0.011292962)
+        float3 physics:diagonalInertia = (0.00031591728, 0.00043154455, 0.00045346067)
+        float physics:mass = 0.611
+        quatf physics:principalAxes = (0.5635978, -0.5635978, -0.4270334, -0.4270334)
+        double3 xformOp:translate = (-0.06, -0.065, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0.061
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.032
+            quatf xformOp:orient = (0.70710677, 0, -0.70710677, 0)
+            double3 xformOp:translate = (-0.0165, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "look_1"
+        {
+            uniform token axis = "Z"
+            double height = 0.035
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.028
+            quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
+            double3 xformOp:translate = (0, 0, 0.0375)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "r_hip_roll" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.0024527472, 0, 0)
+        float3 physics:diagonalInertia = (0.00021467629, 0.00021561095, 0.00022626569)
+        float physics:mass = 0.455
+        quatf physics:principalAxes = (0.70710677, 0, 0, -0.70710677)
+        double3 xformOp:translate = (0, -0.065, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "r_thigh" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.003812102, -0.0012707006, -0.16476114)
+        float3 physics:diagonalInertia = (0.00032446883, 0.0025115085, 0.0025196273)
+        float physics:mass = 0.628
+        quatf physics:principalAxes = (0.6831371, -0.058244366, 0.723943, 0.076405674)
+        double3 xformOp:translate = (0, -0.065, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0.064
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            double radius = 0.031
+            quatf xformOp:orient = (0.70710677, 0.70710677, 0, -0)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "look_1"
+        {
+            uniform token axis = "Z"
+            double height = 0.145
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.027
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.1025)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.175
+            uniform token purpose = "guide"
+            double radius = 0.032
+            quatf xformOp:orient = (6.123234e-17, 0, 1, 0)
+            double3 xformOp:translate = (0, 0, -0.1175)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "r_shin" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.002189781, 0, -0.1053528)
+        float3 physics:diagonalInertia = (0.00037822942, 0.0025072761, 0.002512015)
+        float physics:mass = 0.822
+        quatf physics:principalAxes = (0.48131698, -0.48131698, 0.5180096, 0.5180096)
+        double3 xformOp:translate = (0, -0.065, -0.205)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0.064
+            color3f[] primvars:displayColor = [(0.33, 0.36, 0.42)]
+            double radius = 0.031
+            quatf xformOp:orient = (0.70710677, 0.70710677, 0, -0)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "look_1"
+        {
+            uniform token axis = "Z"
+            double height = 0.09000000000000001
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.029
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.095)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "look_2"
+        {
+            uniform token axis = "Z"
+            double height = 0.13
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.017
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.20500000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.08000000000000002
+            uniform token purpose = "guide"
+            double radius = 0.029
+            quatf xformOp:orient = (6.123234e-17, 0, 1, 0)
+            double3 xformOp:translate = (0.004, 0, -0.1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "collider_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.12999999999999995
+            uniform token purpose = "guide"
+            double radius = 0.017
+            quatf xformOp:orient = (6.123234e-17, 0, 1, 0)
+            double3 xformOp:translate = (0, 0, -0.205)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "r_foot" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.025, 0, -0.04)
+        float3 physics:diagonalInertia = (0.00009301333, 0.00030768, 0.00038533335)
+        float physics:mass = 0.16
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, -0.065, -0.495)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "look_0"
+        {
+            color3f[] primvars:displayColor = [(0.08, 0.08, 0.09)]
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.08, 0.042, 0.013)
+            double3 xformOp:translate = (0.025, 0, -0.042)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "look_1"
+        {
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.05, 0.03, 0.018)
+            double3 xformOp:translate = (0.02, 0, -0.022)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 2
+            float3 xformOp:scale = (0.08, 0.042, 0.013)
+            double3 xformOp:translate = (0.024999999999999998, 0, -0.042)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Xform "r_foot_cross" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, 0)
+        float3 physics:diagonalInertia = (0.00000507, 0.00000507, 0.00000507)
+        float physics:mass = 0.045
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, -0.065, -0.495)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "l_shoulder" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.008157895, 0.04039474, 0)
+        float3 physics:diagonalInertia = (0.00014876742, 0.00018755482, 0.0001907255)
+        float physics:mass = 0.38
+        quatf physics:principalAxes = (0.5468221, -0, 0, 0.83724886)
+        double3 xformOp:translate = (0, 0.115, 0.31)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "l_shoulder_roll" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0.01, -0.01)
+        float3 physics:diagonalInertia = (0.000045066667, 0.000045066667, 0.0000624)
+        float physics:mass = 0.104
+        quatf physics:principalAxes = (-0, 0, 0.70710677, 0.70710677)
+        double3 xformOp:translate = (0, 0.16, 0.31)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            double radius = 0.04
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "l_upper_arm" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, -0.15484606)
+        float3 physics:diagonalInertia = (0.0003134872, 0.0041156807, 0.004139034)
+        float physics:mass = 0.747
+        quatf physics:principalAxes = (0.70710677, 0, 0.70710677, -0)
+        double3 xformOp:translate = (0, 0.16, 0.31)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Capsule "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0.13999999999999999
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.027
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.11)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.16
+            uniform token purpose = "guide"
+            double radius = 0.032
+            quatf xformOp:orient = (6.123234e-17, 0, 1, 0)
+            double3 xformOp:translate = (0, 0, -0.14)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "l_forearm" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0.0026190476, -0.08309524)
+        float3 physics:diagonalInertia = (0.00006314386, 0.0005422202, 0.0005531507)
+        float physics:mass = 0.231
+        quatf physics:principalAxes = (0.009869972, 0.70703787, 0.009869972, 0.70703787)
+        double3 xformOp:translate = (0, 0.16, 0.09)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0.054
+            color3f[] primvars:displayColor = [(0.33, 0.36, 0.42)]
+            double radius = 0.029
+            quatf xformOp:orient = (0.70710677, 0.70710677, 0, -0)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "look_1"
+        {
+            uniform token axis = "Z"
+            double height = 0.12
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.021
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.09)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.13
+            uniform token purpose = "guide"
+            double radius = 0.022
+            quatf xformOp:orient = (6.123234e-17, 0, 1, 0)
+            double3 xformOp:translate = (0, 0, -0.095)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "l_hand" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, -0.055)
+        float3 physics:diagonalInertia = (0.00007128667, 0.00014066166, 0.000180375)
+        float physics:mass = 0.185
+        quatf physics:principalAxes = (0.70710677, 0, 0.70710677, -0)
+        double3 xformOp:translate = (0, 0.16, -0.09)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "look_0"
+        {
+            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.016, 0.036, 0.038)
+            double3 xformOp:translate = (0, 0, -0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "look_1"
+        {
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.01, 0.007, 0.036)
+            double3 xformOp:translate = (0, 0.026, -0.11)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "look_2"
+        {
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.01, 0.007, 0.036)
+            double3 xformOp:translate = (0, -0.026, -0.11)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 2
+            float3 xformOp:scale = (0.018, 0.037, 0.0745)
+            double3 xformOp:translate = (0, 0, -0.0735)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Xform "r_shoulder" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.008157895, -0.04039474, 0)
+        float3 physics:diagonalInertia = (0.00014876742, 0.00018755482, 0.0001907255)
+        float physics:mass = 0.38
+        quatf physics:principalAxes = (0.83724886, 0, 0, 0.5468221)
+        double3 xformOp:translate = (0, -0.115, 0.31)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "r_shoulder_roll" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, -0.01, -0.01)
+        float3 physics:diagonalInertia = (0.000045066667, 0.000045066667, 0.0000624)
+        float physics:mass = 0.104
+        quatf physics:principalAxes = (-0, 0, 0.70710677, 0.70710677)
+        double3 xformOp:translate = (0, -0.16, 0.31)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            double radius = 0.04
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "r_upper_arm" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, -0.15484606)
+        float3 physics:diagonalInertia = (0.0003134872, 0.0041156807, 0.004139034)
+        float physics:mass = 0.747
+        quatf physics:principalAxes = (0.70710677, 0, 0.70710677, -0)
+        double3 xformOp:translate = (0, -0.16, 0.31)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Capsule "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0.13999999999999999
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.027
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.11)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.16
+            uniform token purpose = "guide"
+            double radius = 0.032
+            quatf xformOp:orient = (6.123234e-17, 0, 1, 0)
+            double3 xformOp:translate = (0, 0, -0.14)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "r_forearm" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, -0.0026190476, -0.08309524)
+        float3 physics:diagonalInertia = (0.00006314386, 0.0005422202, 0.0005531507)
+        float physics:mass = 0.231
+        quatf physics:principalAxes = (-0.009869972, 0.70703787, -0.009869972, 0.70703787)
+        double3 xformOp:translate = (0, -0.16, 0.09)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0.054
+            color3f[] primvars:displayColor = [(0.33, 0.36, 0.42)]
+            double radius = 0.029
+            quatf xformOp:orient = (0.70710677, 0.70710677, 0, -0)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "look_1"
+        {
+            uniform token axis = "Z"
+            double height = 0.12
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.021
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.09)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Capsule "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.13
+            uniform token purpose = "guide"
+            double radius = 0.022
+            quatf xformOp:orient = (6.123234e-17, 0, 1, 0)
+            double3 xformOp:translate = (0, 0, -0.095)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "r_hand" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, -0.055)
+        float3 physics:diagonalInertia = (0.00007128667, 0.00014066166, 0.000180375)
+        float physics:mass = 0.185
+        quatf physics:principalAxes = (0.70710677, 0, 0.70710677, -0)
+        double3 xformOp:translate = (0, -0.16, -0.09)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "look_0"
+        {
+            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.016, 0.036, 0.038)
+            double3 xformOp:translate = (0, 0, -0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "look_1"
+        {
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.01, 0.007, 0.036)
+            double3 xformOp:translate = (0, 0.026, -0.11)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "look_2"
+        {
+            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.01, 0.007, 0.036)
+            double3 xformOp:translate = (0, -0.026, -0.11)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 2
+            float3 xformOp:scale = (0.018, 0.037, 0.0745)
+            double3 xformOp:translate = (0, 0, -0.0735)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Xform "head" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.01, 0, 0.09)
+        float3 physics:diagonalInertia = (0.000595, 0.0007, 0.000791)
+        float physics:mass = 0.21
+        quatf physics:principalAxes = (-0.5, 0.5, 0.5, 0.5)
+        double3 xformOp:translate = (0, 0, 0.36)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "look_0"
+        {
+            uniform token axis = "Z"
+            double height = 0.04
+            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            double radius = 0.03
+            quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "look_1"
+        {
+            uniform token axis = "Z"
+            double height = 0.16
+            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            double radius = 0.085
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, 0.115)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "look_2"
+        {
+            uniform token axis = "Z"
+            double height = 0.128
+            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            double radius = 0.056
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.04, 0, 0.12)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Sphere "collider_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double radius = 0.085
+            double3 xformOp:translate = (0, 0, 0.11)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

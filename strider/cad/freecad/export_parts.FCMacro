@@ -1,0 +1,123 @@
+"""Writes parts of strider.FCStd as files for a printer, a cutting shop or another CAD program.
+
+Select parts first, in the tree or by a click on the robot. With nothing selected, all parts are written.
+The files go to the folder "export" beside strider.FCStd: STEP and 3MF of every part, and DXF of the flat ones.
+The 3MF files show each part as it sits in the robot. Turn it on its flat side in the slicer.
+"""
+
+import math
+from pathlib import Path
+
+import FreeCAD as App
+import MeshPart
+
+MESH_ERROR, MESH_ANGLE = 0.02, 0.2  # mm and radians between the printed surface and the drawn one
+CURVE_ERROR = 0.005  # mm, for curves in a DXF file that are no circles
+
+
+def finished_parts(doc):
+    """The last feature of every part, and the group of features it belongs to. Bought parts are left out."""
+    bought = set(doc.Bought.OutListRecursive)
+    parts = {o.LinkedObject for o in doc.Objects if o.TypeId == "App::Link"} - bought
+    return {part: part.getParentGroup() for part in sorted(parts, key=lambda part: part.Label)}
+
+
+def selected(parts):
+    """The parts that the selection belongs to: a piece of the robot, a part or one of its features. All, if none is selected."""
+    if not App.GuiUp:
+        return list(parts)
+    import FreeCADGui as Gui
+
+    selection, chosen = Gui.Selection.getSelectionEx("", 0), set()
+    if not selection:
+        return list(parts)
+    for picked in selection:
+        for path in picked.SubElementNames or [""]:
+            below = reach((picked.Object.getSubObjectList(path) or [picked.Object])[-1])
+            chosen |= {part for part, group in parts.items() if below & {part, group, *group.Group}}
+    return [part for part in parts if part in chosen]
+
+
+def reach(obj):
+    """An object, or all that hangs on it if it is a joint of the robot or a group."""
+    held = obj.OutListRecursive if obj.TypeId in ("App::Part", "App::DocumentObjectGroup") else []
+    return {o.LinkedObject if o.TypeId == "App::Link" else o for o in (obj, *held)}
+
+
+def file_name(label):
+    return label.lower().replace(", ", "_").replace("-hand", "").replace(" ", "_")
+
+
+def flat_face(shape):
+    """The flat side of a plate, or nothing if the part has more than two levels."""
+    face = max(shape.Faces, key=lambda f: f.Area)
+    if face.Surface.TypeId != "Part::GeomPlane":
+        return None
+    normal = face.normalAt(0, 0)
+    return face if all(edge_on(f, normal) or lies_flat(f, normal) for f in shape.Faces) else None
+
+
+def edge_on(face, normal):
+    u, v = (sum(face.ParameterRange[i : i + 2]) / 2 for i in (0, 2))
+    return abs(face.normalAt(u, v).dot(normal)) < 1e-6
+
+
+def lies_flat(face, normal):
+    return face.Surface.TypeId == "Part::GeomPlane" and abs(face.normalAt(0, 0).dot(normal)) > 1 - 1e-9
+
+
+def dxf(face):
+    """The outline of a flat face on the layer CUT and its holes on the layer HOLES."""
+    upright = App.Placement(App.Vector(), App.Rotation(face.normalAt(0, 0), App.Vector(0, 0, 1)))
+    face = face.transformed(upright.toMatrix())
+    lines = [999, "Units: mm", 0, "SECTION", 2, "ENTITIES"]
+    for wire in face.Wires:
+        layer = "CUT" if wire.isSame(face.OuterWire) else "HOLES"
+        for edge in wire.Edges:
+            lines += entity(edge, layer)
+    lines += [0, "ENDSEC", 0, "EOF"]
+    return "\n".join(str(item) for item in lines) + "\n"
+
+
+def entity(edge, layer):
+    first, last = edge.valueAt(edge.FirstParameter), edge.valueAt(edge.LastParameter)
+    if edge.Curve.TypeId == "Part::GeomLine":
+        return [0, "LINE", 8, layer, 10, first.x, 20, first.y, 11, last.x, 21, last.y]
+    if edge.Curve.TypeId == "Part::GeomCircle":
+        centre = edge.Curve.Center
+        round_part = [8, layer, 10, centre.x, 20, centre.y, 40, edge.Curve.Radius]
+        if edge.isClosed():
+            return [0, "CIRCLE", *round_part]
+        start, end = (math.degrees(math.atan2(p.y - centre.y, p.x - centre.x)) for p in (first, last))
+        if edge.Curve.Axis.z < 0:  # a DXF arc always runs anticlockwise
+            start, end = end, start
+        return [0, "ARC", *round_part, 50, start, 51, end]
+    points = edge.discretize(Deflection=CURVE_ERROR)
+    return [
+        item
+        for a, b in zip(points, points[1:])
+        for item in (0, "LINE", 8, layer, 10, a.x, 20, a.y, 11, b.x, 21, b.y)
+    ]
+
+
+def main():
+    doc = App.ActiveDocument
+    parts = finished_parts(doc)
+    chosen = selected(parts)
+    if not chosen:
+        App.Console.PrintWarning("The selection holds only bought parts, which are not written.\n")
+        return
+    folder = Path(doc.FileName).parent / "export"
+    folder.mkdir(exist_ok=True)
+    for part in chosen:
+        shape, path = part.Shape, folder / file_name(part.Label)
+        shape.exportStep(f"{path}.step")
+        mesh = MeshPart.meshFromShape(Shape=shape, LinearDeflection=MESH_ERROR, AngularDeflection=MESH_ANGLE)
+        mesh.write(f"{path}.3mf")
+        face = flat_face(shape)
+        if face:
+            Path(f"{path}.dxf").write_text(dxf(face))
+    App.Console.PrintMessage(f"Wrote {len(chosen)} parts to {folder}\n")
+
+
+main()

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "companion-lab"
+version = "0.1.0"
+description = "Walking and stair training for the companion robots Strider 3 and Centaur 2 in Isaac Lab"
+requires-python = "==3.12.*"
+dependencies = ["isaaclab==3.1.0"]
+
+# Isaac Lab finds the tasks through this entry point, so `isaaclab train --task ...` works from any folder.
+[project.entry-points."isaaclab.tasks"]
+companion_lab = "companion_lab.tasks"
+
+[tool.setuptools.packages.find]
+include = ["companion_lab*"]
+
+[tool.setuptools.package-data]
+"companion_lab.robots" = ["*.usda", "*.json"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+ignore = ["RUF012"]  # Isaac Lab's configclass gives every configuration its own copy of the defaults

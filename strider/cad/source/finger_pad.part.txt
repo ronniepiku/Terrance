@@ -1,0 +1,27 @@
+partdown 3
+part "Finger pad" {
+  material "TPU 95A" (density: 1210 kg/m3, modulus: 26 MPa, poisson: 0.48, yield: 20 MPa)
+  color "#e8682f"
+  made by print(walls: 3, infill: 40)
+
+  // Drawn in the finger's own place, so the origin is the finger's pivot.
+  param width = 21 mm in 16..24 mm "Width"
+  sketch side_view on yz(-width / 2) {
+    whole = path([-6 mm, -9 mm], spline([[-5.6 mm, -26 mm], [-9.2 mm, -35.5 mm], [-16.4 mm, -43 mm], [-21.8 mm, -50 mm]]), line([-21.8 mm, -72.5 mm]), arc([-16.9 mm, -77.4 mm], through: [-20.4 mm, -76 mm]), line([-8 mm, -70 mm]), line([4 mm, -40 mm]), line([4 mm, -9 mm]), line([-6 mm, -9 mm]))
+    bone = path([-5.5 mm, 0], line([12 mm, 0]), line([12 mm, -78 mm]), line([-13.4 mm, -78 mm]), line([-13.4 mm, -74.6 mm]), arc([-18.4 mm, -73.6 mm], through: [-16.9 mm, -77 mm]), line([-18.4 mm, -52 mm]), spline([[-13 mm, -45.5 mm], [-5.5 mm, -37 mm], [-2 mm, -26 mm], [-3 mm, -13 mm], [-5.5 mm, 0]]))
+    outline = whole - bone
+  }
+  body = extrude(side_view, width)
+  sketch front_view on xz { outline = path([-12.5 mm, 20 mm], line([12.5 mm, 20 mm]), line([12.5 mm, -20 mm]), line([8 mm, -70 mm]), arc([-8 mm, -70 mm], through: [0, -79 mm]), line([-12.5 mm, -20 mm]), line([-12.5 mm, 20 mm])) }
+  slim = cut(front_view, outside: true)
+  // Two plugs snap through the finger. No glue, so a worn pad is swapped in a minute.
+  sketch upper_plug_plan on xz(-9 mm) { plug = circle(d: 5.8 mm, center: [0, -25 mm]) }
+  upper_plug = extrude(upper_plug_plan, 13 mm)
+  sketch upper_head_plan on xz(-11 mm) { head = circle(d: 8.6 mm, center: [0, -25 mm]) }
+  upper_head = extrude(upper_head_plan, 2.3 mm)
+  sketch lower_plug_plan on xz(8 mm) { plug = circle(d: 5.8 mm, center: [0, -62 mm]) }
+  lower_plug = extrude(lower_plug_plan, 11.5 mm)
+  sketch lower_head_plan on xz(6 mm) { head = circle(d: 8.6 mm, center: [0, -62 mm]) }
+  lower_head = extrude(lower_head_plan, 2.3 mm)
+  frame pivot_x = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

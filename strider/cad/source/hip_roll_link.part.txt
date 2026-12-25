@@ -1,0 +1,45 @@
+partdown 3
+part "Hip roll link" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#3a3f49"
+  made by print(walls: 4, infill: 100)
+
+  // The origin is the hip's centre. The roll motor turns the block, and the pitch motor sits in the ring.
+  // Both robots use it: twice on Strider and four times on Centaur.
+  param motor_d = 57 mm "Diameter of the pitch motor"
+  param wall = 3.2 mm in 2.4..5 mm "Wall round the motor"
+  param floor = 3.6 mm in 3..5 mm "Floor behind the motor"
+  param blend = 6 mm in 2..8 mm "Rounding where the ring meets the block"
+  let r = motor_d / 2 + 0.2 mm + wall
+
+  sketch ring_plan on xz(-28 mm) { ring = circle(d: 2 * r) }
+  ring = extrude(ring_plan, 56.4 mm + floor)
+  // why: the block reaches as far as the bore, so that it holds the ring at its top and bottom too.
+  sketch block_plan on yz(-46 mm) { block = circle(d: 54 mm) }
+  block = extrude(block_plan, 37 mm)
+  soft_joint = fillet(edges(block.sides, ring.sides, concave), blend)
+  soft_ring = fillet(edges(ring.end, ring.sides, convex), 2 mm)
+
+  // The motor goes in from the outside. The floor behind it carries its screws, and a stub for the thigh's bearing.
+  // why: the thigh is held on both sides, so that a sideways blow doesn't bend a plate.
+  sketch bore_plan on xz(28.4 mm) { bore = circle(d: motor_d + 0.4 mm) }
+  bore = cut(bore_plan, depth: 60 mm)
+  sketch stub_plan on xz(28.4 mm + floor) { stub = circle(d: 25 mm) - circle(d: 16 mm) }
+  stub = extrude(stub_plan, 5.6 mm)
+  sketch vent_plan on xz { vent = circle(d: 16 mm) }
+  vent = cut(vent_plan, both: true, depth: 60 mm)
+  // The block is hollow between its screws.
+  sketch hollow_plan on yz(-20 mm) { hollow = circle(d: 24 mm) }
+  hollow = cut(hollow_plan, depth: 40 mm)
+  // The screws into the roll motor have their heads in the bore. A key reaches them through six holes in front.
+  sketch screw_plan on yz(10 mm) { holes = repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 34 mm, count: 6)) }
+  roll_screws = cut(screw_plan, depth: 60 mm)
+  sketch head_plan on yz(40 mm) { heads = repeat(circle(d: 6.2 mm), at: ring(center: [0, 0], d: 34 mm, count: 6)) }
+  heads = cut(head_plan, depth: 78 mm)
+
+  frame roll = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame roll_face = place(origin: [-46 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pitch_motor = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame pitch_turned = place(origin: [0, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  frame print_bed = place(ring.start, at: [0, 0])
+}

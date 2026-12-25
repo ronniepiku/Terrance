@@ -1,0 +1,15 @@
+partdown 3
+part "Orbbec Gemini 335 depth camera" {
+  // rough: outline only. The places of the lenses are a guess.
+  material "Camera mix" (density: 1437 kg/m3)
+  mass 97 g
+  color "#1f2229"
+  bought
+  designation "Orbbec Gemini 335, 90 x 25 x 30 mm"
+  // It looks along +Z, and the origin is its middle.
+  sketch plan on xy(-15 mm) { case = rect(90 mm, 25 mm, corner: 8 mm) }
+  case = extrude(plan, 30 mm)
+  sketch lens_plan on case.end { lenses = repeat(circle(d: 9 mm), at: [[-30 mm, 0], [-10 mm, 0], [10 mm, 0], [30 mm, 0]]) }
+  lenses = cut(lens_plan, depth: 1 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Damiao J4340P motor" {
+  // rough: outline only. Bolt circles and connectors have to come from the maker's drawing.
+  material "Motor mix" (density: 2640 kg/m3)
+  mass 381 g
+  color "#5b616b"
+  bought
+  designation "DM-J4340P-2EC V4 48 V"
+  param d = 57 mm "Diameter"
+  param length = 56.5 mm "Length without the output lip"
+  // The body lies along Y, and the output faces +Y.
+  sketch body_plan on xz(-28 mm) { disc = circle(d: d) }
+  body = extrude(body_plan, length)
+  sketch output_plan on xz(-28 mm) { ring = circle(d: 42 mm) }
+  output = extrude(output_plan, 1 mm, down: true)
+  soft_ends = fillet(edges(body.sides, body.start + body.end, convex), 1.5 mm)
+  bolts = hole(output.end, at: ring(center: [0, 0], d: 34 mm, count: 6), d: 2.5 mm, depth: 5 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

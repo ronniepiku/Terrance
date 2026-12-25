@@ -1,0 +1,72 @@
+<mujoco model="strider_3">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <default>
+    <joint solreflimit="0.005 1"/>
+  </default>
+  <visual>
+    <global offwidth="2400" offheight="1800" azimuth="130" elevation="-12"/>
+    <quality shadowsize="4096" offsamples="8"/>
+    <headlight ambient="0.45 0.45 0.45" diffuse="0.45 0.45 0.45" specular="0.05 0.05 0.05"/>
+  </visual>
+  <worldbody>
+    <body name="base" pos="0 0 0.55"><freejoint/><inertial pos="-0.03924 0.00000 0.19311" mass="4.7580" fullinertia="0.0454489 0.0408800 0.0212252 0.0000000 -0.0048444 0.0000000"/><geom type="box" pos="-0.03 0 0.084" size="0.062 0.054 0.033" rgba="0.16 0.17 0.20 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="cylinder" fromto="-0.06 0.065 0.052 -0.06 0.065 0.117" size="0.035" rgba="0.16 0.17 0.20 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="cylinder" fromto="-0.06 -0.065 0.052 -0.06 -0.065 0.117" size="0.035" rgba="0.16 0.17 0.20 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="ellipsoid" pos="0 0 0.215" size="0.082 0.108 0.14" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="ellipsoid" pos="0.045 0 0.225" size="0.048 0.075 0.085" rgba="0.90 0.42 0.22 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="l_hip_yaw" pos="-0.06 0.065 0"><joint name="l_hip_yaw" axis="0 0 1" range="-40 40"/><inertial pos="-0.01236 0.00000 0.01129" mass="0.6110" fullinertia="0.0004231 0.0004535 0.0003244 0.0000000 -0.0000301 0.0000000"/><geom type="cylinder" fromto="-0.047 0 0 0.014 0 0" size="0.032" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="cylinder" fromto="0 0 0.02 0 0 0.055" size="0.028" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="l_hip_roll" pos="0.06 0 0"><joint name="l_hip_roll" axis="1 0 0" range="-25 40"/><inertial pos="-0.00245 0.00000 0.00000" mass="0.4550" fullinertia="0.0002156 0.0002147 0.0002263 0.0000000 0.0000000 0.0000000"/><body name="l_thigh" pos="0 0 0"><joint name="l_hip_pitch" axis="0 1 0" range="-125 28"/><inertial pos="0.00381 0.00127 -0.16476" mass="0.6280" fullinertia="0.0025115 0.0025109 0.0003332 -0.0000041 -0.0001311 -0.0000437"/><geom type="cylinder" fromto="0 -0.032 0 0 0.032 0" size="0.031" rgba="0.90 0.42 0.22 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="capsule" fromto="0 0 -0.03 0 0 -0.175" size="0.027" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="l_shin" pos="0 0 -0.205"><joint name="l_knee" axis="0 1 0" range="0 140"/><inertial pos="0.00219 0.00000 -0.10535" mass="0.8220" fullinertia="0.0024958 0.0025120 0.0003897 0.0000000 -0.0001557 0.0000000"/><geom type="cylinder" fromto="0 -0.032 0 0 0.032 0" size="0.031" rgba="0.33 0.36 0.42 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="capsule" fromto="0 0 -0.05 0 0 -0.14" size="0.029" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="capsule" fromto="0 0 -0.14 0 0 -0.27" size="0.017" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="l_foot" pos="0 0 -0.29"><joint name="l_ankle" axis="0 1 0" range="-48 32"/><joint name="l_ankle_roll" axis="1 0 0" range="-22 22"/><inertial pos="0.01951 0.00000 -0.03122" mass="0.2050" fullinertia="0.0001543 0.0003909 0.0004124 0.0000000 0.0000351 0.0000000"/><geom type="box" pos="0.025 0 -0.042" size="0.08 0.042 0.013" rgba="0.08 0.08 0.09 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="box" pos="0.02 0 -0.022" size="0.05 0.03 0.018" rgba="0.90 0.42 0.22 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<site name="l_toe_outer" pos="0.105 0.04 -0.055"/>
+<site name="l_toe_inner" pos="0.105 -0.04 -0.055"/>
+<site name="l_heel_outer" pos="-0.055 0.04 -0.055"/>
+<site name="l_heel_inner" pos="-0.055 -0.04 -0.055"/></body></body></body></body></body><body name="r_hip_yaw" pos="-0.06 -0.065 0"><joint name="r_hip_yaw" axis="0 0 1" range="-40 40"/><inertial pos="-0.01236 0.00000 0.01129" mass="0.6110" fullinertia="0.0004231 0.0004535 0.0003244 0.0000000 -0.0000301 0.0000000"/><geom type="cylinder" fromto="-0.047 0 0 0.014 0 0" size="0.032" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="cylinder" fromto="0 0 0.02 0 0 0.055" size="0.028" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="r_hip_roll" pos="0.06 0 0"><joint name="r_hip_roll" axis="1 0 0" range="-40 25"/><inertial pos="-0.00245 0.00000 0.00000" mass="0.4550" fullinertia="0.0002156 0.0002147 0.0002263 0.0000000 0.0000000 0.0000000"/><body name="r_thigh" pos="0 0 0"><joint name="r_hip_pitch" axis="0 1 0" range="-125 28"/><inertial pos="0.00381 -0.00127 -0.16476" mass="0.6280" fullinertia="0.0025115 0.0025109 0.0003332 0.0000041 -0.0001311 0.0000437"/><geom type="cylinder" fromto="0 -0.032 0 0 0.032 0" size="0.031" rgba="0.90 0.42 0.22 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="capsule" fromto="0 0 -0.03 0 0 -0.175" size="0.027" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="r_shin" pos="0 0 -0.205"><joint name="r_knee" axis="0 1 0" range="0 140"/><inertial pos="0.00219 0.00000 -0.10535" mass="0.8220" fullinertia="0.0024958 0.0025120 0.0003897 0.0000000 -0.0001557 0.0000000"/><geom type="cylinder" fromto="0 -0.032 0 0 0.032 0" size="0.031" rgba="0.33 0.36 0.42 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="capsule" fromto="0 0 -0.05 0 0 -0.14" size="0.029" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="capsule" fromto="0 0 -0.14 0 0 -0.27" size="0.017" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="r_foot" pos="0 0 -0.29"><joint name="r_ankle" axis="0 1 0" range="-48 32"/><joint name="r_ankle_roll" axis="1 0 0" range="-22 22"/><inertial pos="0.01951 0.00000 -0.03122" mass="0.2050" fullinertia="0.0001543 0.0003909 0.0004124 0.0000000 0.0000351 0.0000000"/><geom type="box" pos="0.025 0 -0.042" size="0.08 0.042 0.013" rgba="0.08 0.08 0.09 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="box" pos="0.02 0 -0.022" size="0.05 0.03 0.018" rgba="0.90 0.42 0.22 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<site name="r_toe_outer" pos="0.105 -0.04 -0.055"/>
+<site name="r_toe_inner" pos="0.105 0.04 -0.055"/>
+<site name="r_heel_outer" pos="-0.055 -0.04 -0.055"/>
+<site name="r_heel_inner" pos="-0.055 0.04 -0.055"/></body></body></body></body></body><body name="l_shoulder" pos="0 0.115 0.31"><joint name="l_shoulder_pitch" axis="0 1 0" range="-150 60"/><inertial pos="-0.00816 0.04039 0.00000" mass="0.3800" fullinertia="0.0001813 0.0001550 0.0001907 0.0000143 0.0000000 0.0000000"/><body name="l_shoulder_roll" pos="0 0.045 0"><joint name="l_shoulder_roll" axis="1 0 0" range="-20 110"/><inertial pos="0.00000 0.01000 -0.01000" mass="0.1040" fullinertia="0.0000451 0.0000624 0.0000451 0.0000000 0.0000000 0.0000000"/><geom type="sphere" pos="0 0 0" size="0.04" rgba="0.90 0.42 0.22 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="l_upper_arm" pos="0 0 0"><joint name="l_shoulder_yaw" axis="0 0 1" range="-90 90"/><inertial pos="0.00000 0.00000 -0.15485" mass="0.7470" fullinertia="0.0041390 0.0041157 0.0003135 0.0000000 0.0000000 0.0000000"/><geom type="capsule" fromto="0 0 -0.04 0 0 -0.18" size="0.027" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="l_forearm" pos="0 0 -0.22"><joint name="l_elbow" axis="0 1 0" range="-125 0"/><inertial pos="0.00000 0.00262 -0.08310" mass="0.2310" fullinertia="0.0005532 0.0005418 0.0000635 0.0000000 0.0000000 -0.0000134"/><geom type="cylinder" fromto="0 -0.027 0 0 0.027 0" size="0.029" rgba="0.33 0.36 0.42 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="capsule" fromto="0 0 -0.03 0 0 -0.15" size="0.021" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="l_hand" pos="0 0 -0.18"><joint name="l_wrist" axis="0 0 1" range="-90 90"/><inertial pos="0.00000 0.00000 -0.05500" mass="0.1850" fullinertia="0.0001804 0.0001407 0.0000713 0.0000000 0.0000000 0.0000000"/><geom type="box" pos="0 0 -0.04" size="0.016 0.036 0.038" rgba="0.16 0.17 0.20 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="box" pos="0 0.026 -0.11" size="0.01 0.007 0.036" rgba="0.90 0.42 0.22 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="box" pos="0 -0.026 -0.11" size="0.01 0.007 0.036" rgba="0.90 0.42 0.22 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<site name="l_grip" pos="0 0 -0.12"/></body></body></body></body></body><body name="r_shoulder" pos="0 -0.115 0.31"><joint name="r_shoulder_pitch" axis="0 1 0" range="-150 60"/><inertial pos="-0.00816 -0.04039 0.00000" mass="0.3800" fullinertia="0.0001813 0.0001550 0.0001907 -0.0000143 0.0000000 0.0000000"/><body name="r_shoulder_roll" pos="0 -0.045 0"><joint name="r_shoulder_roll" axis="1 0 0" range="-110 20"/><inertial pos="0.00000 -0.01000 -0.01000" mass="0.1040" fullinertia="0.0000451 0.0000624 0.0000451 0.0000000 0.0000000 0.0000000"/><geom type="sphere" pos="0 0 0" size="0.04" rgba="0.90 0.42 0.22 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="r_upper_arm" pos="0 0 0"><joint name="r_shoulder_yaw" axis="0 0 1" range="-90 90"/><inertial pos="0.00000 0.00000 -0.15485" mass="0.7470" fullinertia="0.0041390 0.0041157 0.0003135 0.0000000 0.0000000 0.0000000"/><geom type="capsule" fromto="0 0 -0.04 0 0 -0.18" size="0.027" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="r_forearm" pos="0 0 -0.22"><joint name="r_elbow" axis="0 1 0" range="-125 0"/><inertial pos="0.00000 -0.00262 -0.08310" mass="0.2310" fullinertia="0.0005532 0.0005418 0.0000635 0.0000000 0.0000000 0.0000134"/><geom type="cylinder" fromto="0 -0.027 0 0 0.027 0" size="0.029" rgba="0.33 0.36 0.42 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="capsule" fromto="0 0 -0.03 0 0 -0.15" size="0.021" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/><body name="r_hand" pos="0 0 -0.18"><joint name="r_wrist" axis="0 0 1" range="-90 90"/><inertial pos="0.00000 0.00000 -0.05500" mass="0.1850" fullinertia="0.0001804 0.0001407 0.0000713 0.0000000 0.0000000 0.0000000"/><geom type="box" pos="0 0 -0.04" size="0.016 0.036 0.038" rgba="0.16 0.17 0.20 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="box" pos="0 0.026 -0.11" size="0.01 0.007 0.036" rgba="0.90 0.42 0.22 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="box" pos="0 -0.026 -0.11" size="0.01 0.007 0.036" rgba="0.90 0.42 0.22 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<site name="r_grip" pos="0 0 -0.12"/></body></body></body></body></body><body name="head" pos="0 0 0.36"><joint name="neck_yaw" axis="0 0 1" range="-80 80"/><inertial pos="0.01000 0.00000 0.09000" mass="0.2100" fullinertia="0.0007000 0.0007910 0.0005950 0.0000000 0.0000000 0.0000000"/><geom type="cylinder" fromto="0 0 -0.02 0 0 0.02" size="0.03" rgba="0.16 0.17 0.20 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="ellipsoid" pos="0 0 0.115" size="0.085 0.08 0.098" rgba="0.93 0.93 0.95 1" contype="0" conaffinity="0" group="1" mass="0"/>
+<geom type="ellipsoid" pos="0.04 0 0.12" size="0.056 0.064 0.062" rgba="0.16 0.17 0.20 1" contype="0" conaffinity="0" group="1" mass="0"/></body></body>
+  </worldbody>
+  <actuator>
+    <motor name="l_ankle" joint="l_ankle" ctrlrange="-18 18"/>
+    <motor name="l_ankle_roll" joint="l_ankle_roll" ctrlrange="-17.5 17.5"/>
+    <motor name="l_knee" joint="l_knee" ctrlrange="-30 30"/>
+    <motor name="l_hip_pitch" joint="l_hip_pitch" ctrlrange="-30 30"/>
+    <motor name="l_hip_roll" joint="l_hip_roll" ctrlrange="-30 30"/>
+    <motor name="l_hip_yaw" joint="l_hip_yaw" ctrlrange="-14 14"/>
+    <motor name="r_ankle" joint="r_ankle" ctrlrange="-18 18"/>
+    <motor name="r_ankle_roll" joint="r_ankle_roll" ctrlrange="-17.5 17.5"/>
+    <motor name="r_knee" joint="r_knee" ctrlrange="-30 30"/>
+    <motor name="r_hip_pitch" joint="r_hip_pitch" ctrlrange="-30 30"/>
+    <motor name="r_hip_roll" joint="r_hip_roll" ctrlrange="-30 30"/>
+    <motor name="r_hip_yaw" joint="r_hip_yaw" ctrlrange="-14 14"/>
+    <motor name="l_wrist" joint="l_wrist" ctrlrange="-2.9 2.9"/>
+    <motor name="l_elbow" joint="l_elbow" ctrlrange="-16 16"/>
+    <motor name="l_shoulder_yaw" joint="l_shoulder_yaw" ctrlrange="-6 6"/>
+    <motor name="l_shoulder_roll" joint="l_shoulder_roll" ctrlrange="-14 14"/>
+    <motor name="l_shoulder_pitch" joint="l_shoulder_pitch" ctrlrange="-20 20"/>
+    <motor name="r_wrist" joint="r_wrist" ctrlrange="-2.9 2.9"/>
+    <motor name="r_elbow" joint="r_elbow" ctrlrange="-16 16"/>
+    <motor name="r_shoulder_yaw" joint="r_shoulder_yaw" ctrlrange="-6 6"/>
+    <motor name="r_shoulder_roll" joint="r_shoulder_roll" ctrlrange="-14 14"/>
+    <motor name="r_shoulder_pitch" joint="r_shoulder_pitch" ctrlrange="-20 20"/>
+    <motor name="neck_yaw" joint="neck_yaw" ctrlrange="-2.9 2.9"/>
+  </actuator>
+</mujoco>

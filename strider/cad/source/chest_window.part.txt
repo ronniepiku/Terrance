@@ -1,0 +1,27 @@
+partdown 3
+part "Chest window" {
+  material "PETG"
+  color "#14161b"
+  made by print(walls: 3, infill: 0)
+
+  // The dark window in the chest's hem, in front of Strider's depth camera. On Centaur it is a plain cover.
+  // It is cut from the chest's own shape, so it lies flush. The origin is midway between the shoulders.
+  param bottom = 193 mm in 185..215 mm "Shoulder line to the flat underside"
+
+  // Five outlines from the waist to the neck.
+  sketch waist on xy(-bottom) { rough = path([-46 mm, -52 mm], line([34 mm, -55 mm]), arc([34 mm, 55 mm], through: [52 mm, 0]), line([-46 mm, 52 mm]), arc([-46 mm, -52 mm], through: [-54 mm, 0]))
+    outline = round(rough, 16 mm) }
+  sketch ribs on xy(-130 mm) { rough = path([-52 mm, -68 mm], line([24 mm, -76 mm]), arc([24 mm, 76 mm], through: [64 mm, 0]), line([-52 mm, 68 mm]), arc([-52 mm, -68 mm], through: [-60 mm, 0]))
+    outline = round(rough, 20 mm) }
+  sketch breast on xy(-50 mm) { rough = path([-52 mm, -84 mm], line([22 mm, -94 mm]), arc([22 mm, 94 mm], through: [70 mm, 0]), line([-52 mm, 84 mm]), arc([-52 mm, -84 mm], through: [-61 mm, 0]))
+    outline = round(rough, 24 mm) }
+  sketch shoulders on xy(4 mm) { rough = path([-46 mm, -86 mm], line([18 mm, -92 mm]), arc([18 mm, 92 mm], through: [60 mm, 0]), line([-46 mm, 86 mm]), arc([-46 mm, -86 mm], through: [-54 mm, 0]))
+    outline = round(rough, 24 mm) }
+  sketch neck on xy(48 mm) { rough = path([-28 mm, -36 mm], line([8 mm, -38 mm]), arc([8 mm, 38 mm], through: [34 mm, 0]), line([-28 mm, 36 mm]), arc([-28 mm, -36 mm], through: [-33 mm, 0]))
+    outline = round(rough, 14 mm) }
+  body = loft([waist, ribs, breast, shoulders, neck])
+  // Keep a slice of 2 mm along the 45 degree slope.
+  sketch slice_plan on xz { slice = path([12.8 mm, -bottom - 8 mm], line([88.8 mm, -bottom + 68 mm]), line([88.8 mm - 2.9 mm, -bottom + 68 mm]), line([12.8 mm - 2.9 mm, -bottom - 8 mm]), line([12.8 mm, -bottom - 8 mm])) }
+  slice = cut(slice_plan, outside: true, both: true, depth: 300 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

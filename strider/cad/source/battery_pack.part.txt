@@ -1,0 +1,17 @@
+partdown 3
+part "Battery pack" {
+  // Twelve 18650 cells in two layers of six, with their protection board on top.
+  material "Cells" (density: 1960 kg/m3)
+  mass 700 g
+  color "#2b2e35"
+  // The origin is the middle of the end with the pull tab.
+  sketch plan on xy { outline = rect(41 mm, 59.5 mm, corner: 9 mm) }
+  body = extrude(plan, 146 mm)
+  soft_end = fillet(edges(body.end, body.sides), 4 mm)
+  sketch lid_plan on xy { lid = rect(42 mm, 61 mm, corner: 11 mm) }
+  lid = extrude(lid_plan, 5 mm, down: true)
+  soft_lid = fillet(edges(lid.end, lid.sides), 3 mm)
+  sketch grip_plan on xy(-1.5 mm) { grip = slot(from: [0, -14 mm], to: [0, 14 mm], width: 12 mm) }
+  grip = cut(grip_plan, depth: 4 mm)
+  frame end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

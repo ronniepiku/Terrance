@@ -1,0 +1,27 @@
+partdown 3
+part "Neck post" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#3a3f49"
+  made by print(walls: 4, infill: 100)
+
+  // Stands on the horn of the turning servo, and holds the horn and the idler of the nodding servo between its cheeks.
+  // The origin is on the turning axis, on the horn. Four M3 screws go in from above, through the post.
+  param rise = 52 mm in 48..60 mm "Horn to nodding axis"
+  param gap_l = 19.8 mm in 19..21 mm "Axis to the left cheek, where the horn is"
+  param gap_r = 19.8 mm in 19..21 mm "Axis to the right cheek, where the idler is"
+  sketch base_plan on xy { base = circle(d: 24 mm) }
+  base = extrude(base_plan, rise - 19 mm)
+  sketch deck_plan on xy(rise - 22.4 mm) { deck = slot(from: [0, -15.6 mm], to: [0, 15.6 mm], width: 15 mm) + circle(d: 24 mm) }
+  deck = extrude(deck_plan, 3.4 mm)
+  sketch cheek_plan on xz { cheek = circle(d: 21 mm, center: [0, rise]) + polygon([[-6 mm, rise - 22 mm], [6 mm, rise - 22 mm], [10.4 mm, rise], [-10.4 mm, rise]]) }
+  left_cheek = extrude(cheek_plan, 3.2 mm, from: -gap_l - 3.2 mm)
+  right_cheek = extrude(cheek_plan, 3.2 mm, from: gap_r)
+  sketch bore_plan on xy(100 mm) { bore = circle(d: 19.6 mm) }
+  bore = cut(bore_plan, depth: 96.4 mm)
+  sketch base_hole_plan on xy(20 mm) { holes = repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 14 mm, count: 4)) + circle(d: 7 mm) }
+  base_holes = cut(base_hole_plan)
+  sketch cheek_hole_plan on xz { holes = repeat(circle(d: 3.2 mm), at: ring(center: [0, rise], d: 14 mm, count: 4)) + circle(d: 7 mm, center: [0, rise]) }
+  cheek_holes = cut(cheek_hole_plan)
+  frame horn = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nod = place(origin: [0, 0, rise], z: [0, 1, 0], x: [1, 0, 0])
+}

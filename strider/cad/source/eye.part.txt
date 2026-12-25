@@ -1,0 +1,12 @@
+partdown 3
+part "Eye" {
+  material "PETG"
+  color "#9fe3ff"
+  made by print
+  // Soft light behind the visor. It can blink, look aside and show what the robot is about to do.
+  param w = 15 mm in 8..22 mm "Width"
+  param h = 24 mm in 8..30 mm "Height"
+  sketch plan on yz { glow = ellipse(w, h) }
+  glow = extrude(plan, 2.4 mm)
+  frame back = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

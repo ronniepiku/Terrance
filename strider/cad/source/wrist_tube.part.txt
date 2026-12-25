@@ -1,0 +1,19 @@
+partdown 3
+part "Wrist tube" {
+  material "Aluminium 6082" (density: 2700 kg/m3, modulus: 70 GPa, poisson: 0.33, yield: 240 MPa)
+  color "#aeb4bd"
+  made by "cut to length"
+
+  // A 10 x 1 mm tube, cut to length. It turns the hand and carries the hand's cables. The origin is the wrist.
+  param up = 94.6 mm in 80..120 mm "Wrist to the end at the servo"
+  param into_hand = 12 mm in 6..13 mm "Length inside the palm"
+  sketch plan on xy(-into_hand) { ring = circle(d: 10 mm) - circle(d: 8 mm) }
+  body = extrude(plan, up + into_hand)
+  // The cables leave the tube here, halfway up the forearm, and lie in a loose turn round it.
+  sketch slot_plan on yz { slot = slot(from: [0, 40 mm], to: [0, 52 mm], width: 5 mm) }
+  cable_slot = cut(slot_plan, depth: 10 mm)
+  sketch cross_plan on yz { holes = circle(d: 3.1 mm, center: [0, -6.8 mm]) + circle(d: 3.1 mm, center: [0, up - 5 mm]) }
+  cross_holes = cut(cross_plan)
+  frame servo_end = place(origin: [0, 0, up + 4.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame wrist = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
