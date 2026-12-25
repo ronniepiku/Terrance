@@ -1,47 +1,47 @@
 part,quantity,how,material,grams_each,grams_total,print_plates,walls,infill,supports,step_file,dxf_file,source_file,notes
-pelvis,1,"print, PA12-CF",PA12-CF,339.0,339.0,5,4,100%,yes,step/printed_pa12-cf/pelvis.step,,source/pelvis.part.txt,
-hip_yaw_link,2,"print, PA12-CF",PA12-CF,129.0,258.0,6,4,100%,yes,step/printed_pa12-cf/hip_yaw_link.step,,source/hip_yaw_link.part.txt,
-hip_roll_link,2,"print, PA12-CF",PA12-CF,81.0,162.0,8,4,100%,yes,step/printed_pa12-cf/hip_roll_link.step,,source/hip_roll_link.part.txt,
-motor_spacer,4,"print, PA12-CF",PA12-CF,4.0,16.0,5 8,4,100%,no,step/printed_pa12-cf/motor_spacer.step,,source/motor_spacer.part.txt,
-thigh_left,1,"print, PA12-CF",PA12-CF,206.0,206.0,3,6,100%,yes,step/printed_pa12-cf/thigh_left.step,,source/thigh.part.txt,mirror image of thigh_right
-thigh_right,1,"print, PA12-CF",PA12-CF,206.0,206.0,4,6,100%,yes,step/printed_pa12-cf/thigh_right.step,,source/thigh.part.txt,mirror image of thigh_left
-shin_left,1,"print, PA12-CF",PA12-CF,208.0,208.0,1,6,100%,yes,step/printed_pa12-cf/shin_left.step,,source/shin.part.txt,mirror image of shin_right
-shin_right,1,"print, PA12-CF",PA12-CF,208.0,208.0,2,6,100%,yes,step/printed_pa12-cf/shin_right.step,,source/shin.part.txt,mirror image of shin_left
+pelvis,1,"print, PA12-CF",PA12-CF,340.0,340.0,5,4,100%,yes,step/printed_pa12-cf/pelvis.step,,source/pelvis.part.txt,
+hip_yaw_link,2,"print, PA12-CF",PA12-CF,138.0,276.0,6,4,100%,yes,step/printed_pa12-cf/hip_yaw_link.step,,source/hip_yaw_link.part.txt,
+hip_roll_link_left,1,"print, PA12-CF",PA12-CF,96.0,96.0,6,4,100%,yes,step/printed_pa12-cf/hip_roll_link_left.step,,source/hip_roll_link.part.txt,mirror image of hip_roll_link_right
+hip_roll_link_right,1,"print, PA12-CF",PA12-CF,96.0,96.0,6,4,100%,yes,step/printed_pa12-cf/hip_roll_link_right.step,,source/hip_roll_link.part.txt,mirror image of hip_roll_link_left
+thigh_left,1,"print, PA12-CF",PA12-CF,219.0,219.0,3,6,100%,yes,step/printed_pa12-cf/thigh_left.step,,source/thigh.part.txt,mirror image of thigh_right
+thigh_right,1,"print, PA12-CF",PA12-CF,219.0,219.0,4,6,100%,yes,step/printed_pa12-cf/thigh_right.step,,source/thigh.part.txt,mirror image of thigh_left
+shin_left,1,"print, PA12-CF",PA12-CF,218.0,218.0,1,6,100%,yes,step/printed_pa12-cf/shin_left.step,,source/shin.part.txt,mirror image of shin_right
+shin_right,1,"print, PA12-CF",PA12-CF,218.0,218.0,2,6,100%,yes,step/printed_pa12-cf/shin_right.step,,source/shin.part.txt,mirror image of shin_left
 foot,2,"print, PA12-CF",PA12-CF,92.0,184.0,5 6,8,15%,no,step/printed_pa12-cf/foot.step,,source/foot.part.txt,
-shoulder_link_left,1,"print, PA12-CF",PA12-CF,61.0,61.0,8,5,60%,yes,step/printed_pa12-cf/shoulder_link_left.step,,source/shoulder_link.part.txt,mirror image of shoulder_link_right
-shoulder_link_right,1,"print, PA12-CF",PA12-CF,61.0,61.0,8,5,60%,yes,step/printed_pa12-cf/shoulder_link_right.step,,source/shoulder_link.part.txt,mirror image of shoulder_link_left
-shoulder_cup,2,"print, PA12-CF",PA12-CF,98.0,196.0,8,5,60%,yes,step/printed_pa12-cf/shoulder_cup.step,,source/shoulder_cup.part.txt,
-upper_arm_left,1,"print, PA12-CF",PA12-CF,115.0,115.0,7,5,100%,yes,step/printed_pa12-cf/upper_arm_left.step,,source/upper_arm.part.txt,mirror image of upper_arm_right
-upper_arm_right,1,"print, PA12-CF",PA12-CF,115.0,115.0,7,5,100%,yes,step/printed_pa12-cf/upper_arm_right.step,,source/upper_arm.part.txt,mirror image of upper_arm_left
-forearm_left,1,"print, PA12-CF",PA12-CF,139.0,139.0,6,5,100%,yes,step/printed_pa12-cf/forearm_left.step,,source/forearm.part.txt,mirror image of forearm_right
+shoulder_link_left,1,"print, PA12-CF",PA12-CF,66.0,66.0,8,5,60%,yes,step/printed_pa12-cf/shoulder_link_left.step,,source/shoulder_link.part.txt,mirror image of shoulder_link_right
+shoulder_link_right,1,"print, PA12-CF",PA12-CF,66.0,66.0,8,5,60%,yes,step/printed_pa12-cf/shoulder_link_right.step,,source/shoulder_link.part.txt,mirror image of shoulder_link_left
+shoulder_cup,2,"print, PA12-CF",PA12-CF,101.0,202.0,8 9,6,60%,yes,step/printed_pa12-cf/shoulder_cup.step,,source/shoulder_cup.part.txt,
+upper_arm_left,1,"print, PA12-CF",PA12-CF,119.0,119.0,7,5,100%,yes,step/printed_pa12-cf/upper_arm_left.step,,source/upper_arm.part.txt,mirror image of upper_arm_right
+upper_arm_right,1,"print, PA12-CF",PA12-CF,119.0,119.0,8,5,100%,yes,step/printed_pa12-cf/upper_arm_right.step,,source/upper_arm.part.txt,mirror image of upper_arm_left
+forearm_left,1,"print, PA12-CF",PA12-CF,139.0,139.0,7,5,100%,yes,step/printed_pa12-cf/forearm_left.step,,source/forearm.part.txt,mirror image of forearm_right
 forearm_right,1,"print, PA12-CF",PA12-CF,139.0,139.0,7,5,100%,yes,step/printed_pa12-cf/forearm_right.step,,source/forearm.part.txt,mirror image of forearm_left
-wrist_coupler,2,"print, PA12-CF",PA12-CF,5.0,10.0,6,6,100%,no,step/printed_pa12-cf/wrist_coupler.step,,source/wrist_coupler.part.txt,
-palm,2,"print, PA12-CF",PA12-CF,64.0,128.0,8,5,100%,yes,step/printed_pa12-cf/palm.step,,source/palm.part.txt,
-grip_link_19mm,2,"print, PA12-CF",PA12-CF,1.0,2.0,7 8,5,100%,no,step/printed_pa12-cf/grip_link_19mm.step,,source/grip_link.part.txt,19 mm between the pins
-grip_link_25mm,2,"print, PA12-CF",PA12-CF,1.0,2.0,7 8,5,100%,no,step/printed_pa12-cf/grip_link_25mm.step,,source/grip_link.part.txt,25 mm between the pins
-finger_left_hand,2,"print, PA12-CF",PA12-CF,13.0,26.0,9,4,25%,yes,step/printed_pa12-cf/finger_left_hand.step,,source/finger.part.txt,both fingers of the left hand; mirror image of finger_right_hand
-finger_right_hand,2,"print, PA12-CF",PA12-CF,13.0,26.0,9,4,25%,yes,step/printed_pa12-cf/finger_right_hand.step,,source/finger.part.txt,both fingers of the right hand; mirror image of finger_left_hand
-neck_post,1,"print, PA12-CF",PA12-CF,11.0,11.0,5,4,100%,yes,step/printed_pa12-cf/neck_post.step,,source/neck_post.part.txt,
-chest,1,"print, PETG",PETG,358.0,358.0,13,5,10%,yes,step/printed_petg/chest.step,,source/chest.part.txt,
+wrist_coupler,2,"print, PA12-CF",PA12-CF,4.0,8.0,6,6,100%,no,step/printed_pa12-cf/wrist_coupler.step,,source/wrist_coupler.part.txt,
+palm,2,"print, PA12-CF",PA12-CF,66.0,132.0,8 9,5,100%,yes,step/printed_pa12-cf/palm.step,,source/palm.part.txt,
+grip_link_19mm,2,"print, PA12-CF",PA12-CF,1.0,2.0,6 7 8,5,100%,no,step/printed_pa12-cf/grip_link_19mm.step,,source/grip_link.part.txt,19 mm between the pins
+grip_link_25mm,2,"print, PA12-CF",PA12-CF,1.0,2.0,6 7 8,5,100%,no,step/printed_pa12-cf/grip_link_25mm.step,,source/grip_link.part.txt,25 mm between the pins
+finger_left_hand,2,"print, PA12-CF",PA12-CF,13.0,26.0,8,4,25%,yes,step/printed_pa12-cf/finger_left_hand.step,,source/finger.part.txt,both fingers of the left hand; mirror image of finger_right_hand
+finger_right_hand,2,"print, PA12-CF",PA12-CF,13.0,26.0,5,4,25%,yes,step/printed_pa12-cf/finger_right_hand.step,,source/finger.part.txt,both fingers of the right hand; mirror image of finger_left_hand
+neck_post,1,"print, PA12-CF",PA12-CF,10.0,10.0,5,4,100%,yes,step/printed_pa12-cf/neck_post.step,,source/neck_post.part.txt,
+chest,1,"print, PETG",PETG,386.0,386.0,13,5,10%,yes,step/printed_petg/chest.step,,source/chest.part.txt,
 chest_window,1,"print, PETG",PETG,12.0,12.0,13,3,0%,no,step/printed_petg/chest_window.step,,source/chest_window.part.txt,
 battery_case,1,"print, PETG",PETG,120.0,120.0,14,3,10%,no,step/printed_petg/battery_case.step,,source/battery_case.part.txt,
 electronics_tray,1,"print, PETG",PETG,43.0,43.0,12,3,100%,no,step/printed_petg/electronics_tray.step,,source/electronics_tray.part.txt,
-forearm_hatch,2,"print, PETG",PETG,8.0,16.0,12 13,4,100%,yes,step/printed_petg/forearm_hatch.step,,source/forearm_hatch.part.txt,
-head_shell,1,"print, PETG",PETG,153.0,153.0,12,3,0%,yes,step/printed_petg/head_shell.step,,source/head_shell.part.txt,
+forearm_hatch,2,"print, PETG",PETG,6.0,12.0,12 13,4,100%,yes,step/printed_petg/forearm_hatch.step,,source/forearm_hatch.part.txt,
+head_shell,1,"print, PETG",PETG,152.0,152.0,12,3,0%,yes,step/printed_petg/head_shell.step,,source/head_shell.part.txt,
 visor,1,"print, PETG",PETG,12.0,12.0,13,2,0%,yes,step/printed_petg/visor.step,,source/visor.part.txt,
 eye,2,"print, PETG",PETG,1.0,2.0,12 13,your profile,your profile,no,step/printed_petg/eye.step,,source/eye.part.txt,
 status_light,1,"print, PETG",PETG,2.0,2.0,12,your profile,your profile,no,step/printed_petg/status_light.step,,source/status_light.part.txt,
 battery_cap,1,"print, TPU",TPU,22.0,22.0,10,3,100%,no,step/printed_tpu/battery_cap.step,,source/battery_cap.part.txt,
-neck,1,"print, TPU",TPU 85A,10.0,10.0,10,2,0%,no,step/printed_tpu/neck.step,,source/neck.part.txt,
+neck,1,"print, TPU",TPU 85A,9.0,9.0,10,2,0%,no,step/printed_tpu/neck.step,,source/neck.part.txt,
 finger_pad,4,"print, TPU",TPU 95A,7.0,28.0,10 11,3,40%,yes,step/printed_tpu/finger_pad.step,,source/finger_pad.part.txt,
 palm_cap,2,"print, TPU",TPU 95A,4.0,8.0,10 11,4,100%,no,step/printed_tpu/palm_cap.step,,source/palm_cap.part.txt,
 sole,2,"print, TPU",TPU 85A,46.0,92.0,10,3,20%,no,step/printed_tpu/sole.step,,source/sole.part.txt,glued to the foot
-thigh_plate,2,cut from plate,"Carbon fibre plate, 2.5 mm",26.7,53.4,,,,,step/cut_plates/thigh_plate.step,dxf/thigh_plate.dxf,source/thigh_plate.part.txt,turn it over for the right leg
-shin_plate,2,cut from plate,"Carbon fibre plate, 2.5 mm",36.4,72.8,,,,,step/cut_plates/shin_plate.step,dxf/shin_plate.dxf,source/shin_plate.part.txt,turn it over for the right leg
-crank,4,cut from plate,"6061-T6, 4 mm",11.7,47.0,,,,,step/cut_plates/crank.step,dxf/crank.dxf,source/crank.part.txt,ankle motors
+thigh_plate,2,cut from plate,"Carbon fibre plate, 2.5 mm",27.2,54.4,,,,,step/cut_plates/thigh_plate.step,dxf/thigh_plate.dxf,source/thigh_plate.part.txt,turn it over for the right leg
+shin_plate,2,cut from plate,"Carbon fibre plate, 2.5 mm",36.9,73.8,,,,,step/cut_plates/shin_plate.step,dxf/shin_plate.dxf,source/shin_plate.part.txt,turn it over for the right leg
+crank,4,cut from plate,"6061-T6, 5 mm",12.9,51.7,,,,,step/cut_plates/crank.step,dxf/crank.dxf,source/crank.part.txt,ankle motors; countersink the six 4.3 mm holes for M4 heads
 grip_crank,2,cut from plate,"Aluminium 5083, 3 mm",2.2,4.4,,,,,step/cut_plates/grip_crank.step,dxf/grip_crank.dxf,source/grip_crank.part.txt,gripper servos
 ankle_cross,2,by hand,6061-T6,32.5,64.9,,,,,step/made_by_hand/ankle_cross.step,,source/ankle_cross.part.txt,"24 mm square bar, saw and drill; can also be printed"
-wrist_tube,2,by hand,Aluminium 6082,7.8,15.7,,,,,step/made_by_hand/wrist_tube.step,,source/wrist_tube.part.txt,"aluminium tube, cut to length"
+wrist_tube,2,by hand,Aluminium 6082,7.4,14.9,,,,,step/made_by_hand/wrist_tube.step,,source/wrist_tube.part.txt,"aluminium tube, cut to length"
 push_rod_upper,2,by hand,Carbon tube and steel ends,15.0,30.1,,,,,step/made_by_hand/push_rod_upper.step,,source/rod.part.txt,6 mm carbon tube with two M4 rod ends
 push_rod_lower,2,by hand,Carbon tube and steel ends,12.2,24.4,,,,,step/made_by_hand/push_rod_lower.step,,source/rod.part.txt,6 mm carbon tube with two M4 rod ends
 motor_j4340p,6,buy,,381,2286,,,,,step/bought_simplified/motor_j4340p.step,,source/motor_j4340p.part.txt,"hip roll, shoulder pitch, elbow"

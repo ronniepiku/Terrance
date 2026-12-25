@@ -21,8 +21,8 @@ assembly "Strider 3" {
   use pack_l = part("battery_pack.part")
   use pack_r = part("battery_pack.part")
 
-  joint yaw_seat_l = fixed(pelvis.yaw_motor_l, yaw_motor_l.middle, same_way: true)
-  joint yaw_seat_r = fixed(pelvis.yaw_motor_r, yaw_motor_r.middle, same_way: true)
+  joint yaw_seat_l = fixed(pelvis.yaw_motor_l, yaw_motor_l.middle, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.7071, 0.7071, 0]))
+  joint yaw_seat_r = fixed(pelvis.yaw_motor_r, yaw_motor_r.middle, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.7071, -0.7071, 0]))
   joint yaw_l = revolute(pelvis.hip_l, leg_l.yaw_link.yaw, same_way: true, limit: -40..40 deg)
   joint yaw_r = revolute(pelvis.hip_r, leg_r.yaw_link.yaw, same_way: true, limit: -40..40 deg)
   joint waist = fixed(pelvis.chest, upper.chest.base)

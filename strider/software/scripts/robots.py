@@ -43,13 +43,13 @@ class Arms:
         }
     )
     # Masses in kg. Printed parts are the CAD's masses as printed, plus screws, bearings and cables.
-    shoulder_link: float = 0.070
-    shoulder_cup: float = 0.104
-    upper_arm: float = 0.124
+    shoulder_link: float = 0.075
+    shoulder_cup: float = 0.107
+    upper_arm: float = 0.128
     forearm: float = 0.176  # with the wrist's tube, coupler and two bearings
     hand: float = 0.185  # with its gripper servo, linkage and camera
     head: float = 0.210  # shell, visor, neck post, lights, cameras and microphones
-    chest: float = 0.444  # with its stop button
+    chest: float = 0.471  # with its stop button
     computer: float = 0.370  # Jetson on its tray, speaker, amplifier and the cables of both arms
 
 
@@ -81,14 +81,14 @@ class StriderSpec:
     )
     pack: float = 0.70  # one of two battery packs, kg
     battery_case: float = 0.152  # with its soft cap
-    pelvis: float = 0.350
+    pelvis: float = 0.351
     power: float = 0.45  # fuses, ideal diodes, brake chopper, CAN, safety controller and the cables of both legs
     camera: float = 0.10
-    yaw_link: float = 0.230  # with the big double row bearing of the yaw axis
-    roll_link: float = 0.093
-    thigh_structure: float = 0.266  # shell, carbon plate, bearing, spacer and screws
-    shin_structure: float = 0.276
-    ankle_linkage: float = 0.062  # cranks and rods
+    yaw_link: float = 0.239  # with the big double row bearing of the yaw axis
+    roll_link: float = 0.104
+    thigh_structure: float = 0.2755  # shell, carbon plate, bearing and screws
+    shin_structure: float = 0.2865
+    ankle_linkage: float = 0.0644  # cranks and rods
     ankle_cross: float = 0.045  # with its two screws and plain bearings
     foot: float = 0.160
 

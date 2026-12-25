@@ -6,7 +6,7 @@ part "Palm" {
 
   // The origin is the wrist, where the forearm ends. The grip servo stands inside and looks at the fingers.
   // It goes in from the finger end, with its crank and links already on.
-  param width = 73 mm in 72..84 mm "Width"
+  param width = 77 mm in 76..84 mm "Width"
   param wall = 3.2 mm in 2.4..4.5 mm "Thickness of the front and the back"
   param roof = 12.4 mm in 9..14 mm "Thickness under the wrist"
   let height = roof + 65 mm
@@ -25,10 +25,10 @@ part "Palm" {
   neck = extrude(neck_plan, 4.6 mm)
 
   // One room for servo, crank and links.
-  sketch room_plan on xy(-roof) { room = rect(inside, 45.8 mm, center: [0, aside - 11 mm], corner: 2.3 mm) + rect(inside, width - 5.4 mm, corner: 8 mm) }
+  sketch room_plan on xy(-roof) { room = rect(inside, 45.8 mm, center: [0, aside - 12.5 mm], corner: 2.3 mm) + rect(inside, width - 5.4 mm, corner: 8 mm) }
   room = cut(room_plan, depth: height)
   // why: this rib and the far wall hold the servo's long case, so that its torque doesn't rest on four small screws.
-  sketch rib_plan on xz(-aside - 11.9 mm) { rib = rect(inside + 1 mm, 33 mm, center: [0, -roof - 15.5 mm]) }
+  sketch rib_plan on xz(-aside - 10.5 mm) { rib = rect(inside + 1 mm, 33 mm, center: [0, -roof - 15.5 mm]) }
   rib = extrude(rib_plan, 2.8 mm, down: true)
   // The fingers swing out through the lower corners.
   // why: the slots end in an arch, because the front and the back would tear away from the sides at a square corner.
@@ -40,11 +40,19 @@ part "Palm" {
   pins = cut(pin_plan)
   sketch tube_plan on xy(5 mm) { tube = circle(d: 10.1 mm) }
   tube_hole = cut(tube_plan, depth: 20 mm)
-  // An M3 screw across the tube takes the turning. Four M2.5 screws hold the servo's back.
-  sketch cross_plan on yz { cross = circle(d: 3.2 mm, center: [0, -6.8 mm]) }
+  // An M3 screw across the tube takes the turning.
+  sketch cross_plan on yz { cross = circle(d: 3.2 mm, center: [0, -5.6 mm]) }
   cross_hole = cut(cross_plan)
-  sketch screw_plan on xy(1 mm) { screws = repeat(circle(d: 2.7 mm), at: [[10 mm, aside - 31.2 mm], [-10 mm, aside - 31.2 mm], [10 mm, aside + 9.2 mm], [-10 mm, aside + 9.2 mm]]) }
+  // The servo's two plugs stand in this pocket. Their wires reach the tube through the channel.
+  sketch plug_plan on xy(-3.6 mm) { plugs = rect(19.6 mm, 6.2 mm, center: [0, aside - 14.3 mm], corner: 2 mm) }
+  plug_pocket = cut(plug_plan, depth: roof)
+  sketch channel_plan on xy(-8.8 mm) { channel = rect(8 mm, 10 mm, center: [0, -5 mm]) }
+  channel = cut(channel_plan, depth: roof - 5 mm)
+  // Four M2 x 10 screws hold the servo's back, with a 3 mm spacer on each between the roof and the case.
+  sketch screw_plan on xy(1 mm) { screws = repeat(circle(d: 2.3 mm), at: [[10.25 mm, aside - 8.3 mm], [-10.25 mm, aside - 8.3 mm], [10.25 mm, aside - 32.8 mm], [-10.25 mm, aside - 32.8 mm]]) }
   screws = cut(screw_plan, depth: 20 mm)
+  sketch head_plan on xy(1 mm) { heads = repeat(circle(d: 4.6 mm), at: [[10.25 mm, aside - 8.3 mm], [-10.25 mm, aside - 8.3 mm], [10.25 mm, aside - 32.8 mm], [-10.25 mm, aside - 32.8 mm]]) }
+  heads = cut(head_plan, depth: roof - 2.5 mm)
   // Two screws hold the soft cap between the fingers.
   sketch cap_plan on yz { cap_screws = circle(d: 2.7 mm, center: [8 mm, -height + 4 mm]) + circle(d: 2.7 mm, center: [-8 mm, -height + 4 mm]) }
   cap_screws = cut(cap_plan)

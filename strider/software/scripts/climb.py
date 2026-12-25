@@ -15,7 +15,7 @@ backwards, facing uphill.
 import multiprocessing as mp
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import NamedTuple
 
 import mujoco
@@ -539,21 +539,26 @@ class Climber:
 @dataclass(frozen=True)
 class BipedGait:
     lane: float = 0.075  # each foot's distance from the centre line
-    level: float = 0.488  # hips above the supporting ankle: both feet level
-    low: float = 0.324  # landing on it
-    high: float = 0.489  # leaving it
-    lean_low: float = 26.0  # degrees
-    lean_high: float = 0.5
-    heel_lift: float = 29.0
+    level: float = 0.482  # hips above the supporting ankle: both feet level
+    low: float = 0.344  # landing on it
+    high: float = 0.492  # leaving it
+    lean_low: float = 29.0  # degrees
+    lean_high: float = 1.5
+    heel_lift: float = 36.0
     shift: float = 1.5  # seconds
     swing: float = 1.4
     clearance: float = 0.05
-    inset: float = 0.01  # share of the spare tread depth left behind the heel, the rest is room for the shin
-    pressure: float = 0.045  # the weight sits this far ahead of the ankle
+    inset: float = 0.0  # share of the spare tread depth left behind the heel, the rest is room for the shin
+    pressure: float = 0.031  # the weight sits this far ahead of the ankle
     inside: float = 0.008  # and this far to the inside of it
     turned: float = 0.8  # share of the next tread's turn that the hips have made when the foot lands on it
     shoulder: float = -0.12  # shoulder pitch and elbow with the load in front, radians
     elbow: float = -2.09
+
+    def carrying(self, load):
+        """More than 2 kg in the hands pulls hard at the hips: lean less, and keep the weight further forward."""
+        extra = max(0.0, load - 2.0)
+        return replace(self, lean_low=self.lean_low - 1.5 * extra, pressure=self.pressure + 0.0045 * extra)
 
 
 class Biped(Climber):
@@ -564,8 +569,9 @@ class Biped(Climber):
     RISEN = 0.65  # early, so that the moving leg has room to fold
     BALANCE = 30.0, 11.0
 
-    def __init__(self, spec=StriderSpec(), gait=BipedGait(), *arguments, **options):
-        super().__init__(spec, gait, *arguments, **options)
+    def __init__(self, spec=StriderSpec(), gait=BipedGait(), *arguments, load=2.0, **options):
+        gait = gait.carrying(load)
+        super().__init__(spec, gait, *arguments, load=load, **options)
         self.lean_low, self.lean_high, self.heel_lift = np.radians([gait.lean_low, gait.lean_high, gait.heel_lift])
         roll, pitch = (self.drives.get(f"l_ankle{part}") for part in ("_roll", ""))
         self.roll_ratio = roll.peak / pitch.peak if roll else None

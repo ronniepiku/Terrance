@@ -1225,10 +1225,10 @@ def Xform "centaur" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.0012862575, 0, 0.2158691)
-        float3 physics:diagonalInertia = (0.007775469, 0.011076012, 0.017383842)
-        float physics:mass = 1.841
-        quatf physics:principalAxes = (0.7125536, 0, -0.70161766, -0)
+        point3f physics:centerOfMass = (-0.0012243041, 0, 0.21563973)
+        float3 physics:diagonalInertia = (0.007856131, 0.011195702, 0.01753807)
+        float physics:mass = 1.868
+        quatf physics:principalAxes = (0.71244675, -1.5461499e-16, -0.7017262, 1.9900854e-16)
         double3 xformOp:translate = (0.097, 0, 0.063)
         uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -1281,10 +1281,10 @@ def Xform "centaur" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.008157895, 0.04039474, 0)
-        float3 physics:diagonalInertia = (0.00014876742, 0.00018755482, 0.0001907255)
-        float physics:mass = 0.38
-        quatf physics:principalAxes = (0.5468221, -0, 0, 0.83724886)
+        point3f physics:centerOfMass = (-0.008051948, 0.04012987, 0)
+        float3 physics:diagonalInertia = (0.00015010322, 0.00019126684, 0.00019444)
+        float physics:mass = 0.385
+        quatf physics:principalAxes = (0.5476243, -0, 0, 0.83672434)
         double3 xformOp:translate = (0.097, 0.115, 0.333)
         uniform token[] xformOpOrder = ["xformOp:translate"]
     }
@@ -1294,8 +1294,8 @@ def Xform "centaur" (
     )
     {
         point3f physics:centerOfMass = (0, 0.01, -0.01)
-        float3 physics:diagonalInertia = (0.000045066667, 0.000045066667, 0.0000624)
-        float physics:mass = 0.104
+        float3 physics:diagonalInertia = (0.000046366666, 0.000046366666, 0.0000642)
+        float physics:mass = 0.107
         quatf physics:principalAxes = (-0, 0, 0.70710677, 0.70710677)
         double3 xformOp:translate = (0.097, 0.16, 0.333)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -1316,9 +1316,9 @@ def Xform "centaur" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0, 0, -0.15484606)
-        float3 physics:diagonalInertia = (0.0003134872, 0.0041156807, 0.004139034)
-        float physics:mass = 0.747
+        point3f physics:centerOfMass = (0, 0, -0.15471372)
+        float3 physics:diagonalInertia = (0.00029722118, 0.004112907, 0.0041362606)
+        float physics:mass = 0.751
         quatf physics:principalAxes = (0.70710677, 0, 0.70710677, -0)
         double3 xformOp:translate = (0.097, 0.16, 0.333)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -1452,10 +1452,10 @@ def Xform "centaur" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.008157895, -0.04039474, 0)
-        float3 physics:diagonalInertia = (0.00014876742, 0.00018755482, 0.0001907255)
-        float physics:mass = 0.38
-        quatf physics:principalAxes = (0.83724886, 0, 0, 0.5468221)
+        point3f physics:centerOfMass = (-0.008051948, -0.04012987, 0)
+        float3 physics:diagonalInertia = (0.00015010322, 0.00019126684, 0.00019444)
+        float physics:mass = 0.385
+        quatf physics:principalAxes = (0.83672434, 0, 0, 0.5476243)
         double3 xformOp:translate = (0.097, -0.115, 0.333)
         uniform token[] xformOpOrder = ["xformOp:translate"]
     }
@@ -1465,8 +1465,8 @@ def Xform "centaur" (
     )
     {
         point3f physics:centerOfMass = (0, -0.01, -0.01)
-        float3 physics:diagonalInertia = (0.000045066667, 0.000045066667, 0.0000624)
-        float physics:mass = 0.104
+        float3 physics:diagonalInertia = (0.000046366666, 0.000046366666, 0.0000642)
+        float physics:mass = 0.107
         quatf physics:principalAxes = (-0, 0, 0.70710677, 0.70710677)
         double3 xformOp:translate = (0.097, -0.16, 0.333)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -1487,9 +1487,9 @@ def Xform "centaur" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0, 0, -0.15484606)
-        float3 physics:diagonalInertia = (0.0003134872, 0.0041156807, 0.004139034)
-        float physics:mass = 0.747
+        point3f physics:centerOfMass = (0, 0, -0.15471372)
+        float3 physics:diagonalInertia = (0.00029722118, 0.004112907, 0.0041362606)
+        float physics:mass = 0.751
         quatf physics:principalAxes = (0.70710677, 0, 0.70710677, -0)
         double3 xformOp:translate = (0.097, -0.16, 0.333)
         uniform token[] xformOpOrder = ["xformOp:translate"]

@@ -4,9 +4,9 @@ part "Neck" {
   color "#2b2e35"
   made by print(walls: 2, infill: 0)
 
-  // A soft gaiter round the two neck servos keeps fingers and dust out.
+  // A soft gaiter round the neck post keeps fingers and dust out. The head's cables come up inside it.
   param height = 30 mm in 20..50 mm "Height"
-  sketch half on xz { ripple = path([15 mm, 0], line([23 mm, 0]), arc([23 mm, height / 3], through: [26 mm, height / 6]), arc([23 mm, 2 * height / 3], through: [26 mm, height / 2]), arc([23 mm, height], through: [26 mm, 5 * height / 6]), line([15 mm, height])) }
+  sketch half on xz { ripple = path([19.5 mm, 0], line([23 mm, 0]), arc([23 mm, height / 3], through: [26 mm, height / 6]), arc([23 mm, 2 * height / 3], through: [26 mm, height / 2]), arc([23 mm, height], through: [26 mm, 5 * height / 6]), line([19.5 mm, height])) }
   gaiter = revolve(half, axis: y)
   frame bottom = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame top = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])

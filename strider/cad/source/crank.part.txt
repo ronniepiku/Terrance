@@ -6,12 +6,14 @@ part "Ankle crank" {
   or made by laser
 
   // A disc on an ankle motor's output, flush in the calf. It pushes and pulls one rod.
+  // Three pins of the motor stand in it and carry the turning force. Six M4 x 8 countersunk screws hold it.
+  // Small M4 washers, 8 x 0.5 mm, go between motor and crank, so that it clears the motor's housing.
   param arm = 24 mm in 18..30 mm "Lever arm"
-  param thick = 4 mm in 3..5 mm "Thickness"
+  param thick = 5 mm in 4..6 mm "Thickness"
   sketch plan on xz {
-    hub = circle(d: 38 mm)
+    hub = circle(d: 36 mm)
     tip = slot(from: [0, 0], to: [-arm, 0], width: 24 mm, end_width: 11 mm)
-    outline = round(hub + tip, 8 mm) - circle(d: 12 mm) - circle(d: 4 mm, center: [-arm, 0]) - repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 28 mm, count: 6, start: 30 deg))
+    outline = round(hub + tip, 8 mm) - circle(d: 9 mm) - circle(d: 4 mm, center: [-arm, 0]) - repeat(circle(d: 4.3 mm), at: ring(center: [0, 0], d: 24 mm, count: 6, start: 30 deg)) - repeat(circle(d: 4.1 mm), at: ring(center: [0, 0], d: 17.7 mm, count: 3))
   }
   plate = extrude(plan, thick, down: true)
   frame hub = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])

@@ -28,13 +28,13 @@ part "Pelvis" {
   soft_rim = fillet(edges(body.end, body.sides), 3 mm)
 
   // The middle is hollow and open below, for the power board and the cables of both legs.
-  sketch room_plan on xy(high - 4 mm) {
+  sketch room_plan on xy(high - 4.5 mm) {
     left = circle(d: od, center: [-yaw_x, half_hips])
     right = circle(d: od, center: [-yaw_x, -half_hips])
     bridge = rect(121 mm - 2 * wall, 108 mm - 2 * wall, center: [-28.5 mm, 0], corner: 11 mm)
     room = round(bridge - left - right, 7 mm)
   }
-  room = cut(room_plan, depth: high - low - 7.2 mm)
+  room = cut(room_plan, depth: high - low - 7.7 mm)
   // The floor between the sockets stays closed but for one opening, where the cables and the power board go in.
   // why: a leg pushes the lower rims of the sockets apart, and an open box would let them go.
   sketch door_plan on xy(low + 10 mm) { door = rect(60 mm, 44 mm, center: [6 mm, 0], corner: 16 mm) + rect(16 mm, 24 mm, center: [-62 mm, 0], corner: 6 mm) }
@@ -60,6 +60,12 @@ part "Pelvis" {
   bores = cut(bore_plan, depth: 90 mm)
   sketch vent_plan on xy(high + 5 mm) { vents = circle(d: 22 mm, center: [-yaw_x, half_hips]) + circle(d: 22 mm, center: [-yaw_x, -half_hips]) + rect(50 mm, 44 mm, center: [-4 mm, 0], corner: 10 mm) }
   vents = cut(vent_plan, depth: 30 mm)
+  // Four M3 x 6 screws hold each yaw motor from above. They stand clear of the chest's hem.
+  sketch motor_screw_plan on xy(high + 5 mm) { holes = repeat(circle(d: 3.4 mm), at: ring(center: [-yaw_x, half_hips], d: 38 mm, count: 4)) + repeat(circle(d: 3.4 mm), at: ring(center: [-yaw_x, -half_hips], d: 38 mm, count: 4)) }
+  motor_screws = cut(motor_screw_plan, depth: 30 mm)
+  // The yaw motors' plugs stand in the middle room, next to the power board.
+  sketch plug_plan on xy(high - 5 mm) { plugs = polygon([[-yaw_x + 11.31 mm, half_hips - 24.04 mm], [-yaw_x + 24.75 mm, half_hips - 37.48 mm], [-yaw_x + 37.48 mm, half_hips - 24.75 mm], [-yaw_x + 24.04 mm, half_hips - 11.31 mm]]) + polygon([[-yaw_x + 11.31 mm, -half_hips + 24.04 mm], [-yaw_x + 24.75 mm, -half_hips + 37.48 mm], [-yaw_x + 37.48 mm, -half_hips + 24.75 mm], [-yaw_x + 24.04 mm, -half_hips + 11.31 mm]]) }
+  plug_ways = cut(plug_plan, depth: 11 mm)
 
   // The depth camera lies across the collar's front corners, behind the chest's sloping window.
   sketch camera_plan on xz { room = polygon([[27 mm, high + 8 mm], [-8 mm, high + 43 mm], [27 mm, high + 43 mm]]) }

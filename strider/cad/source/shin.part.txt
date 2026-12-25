@@ -6,7 +6,8 @@ part "Shin" {
 
   // One shell, printed with the inner side down. The shin plate closes it and carries the knee motor's torque.
   param length = 290 mm in 240..310 mm "Knee axis to ankle axis"
-  param motor_d = 52 mm "Diameter of an ankle motor"
+  param motor_d = 46 mm "Diameter of an ankle motor"
+  param calf = 30 mm in 28..33 mm "Half the depth of the calf"
   param wall = 2.7 mm in 1.6..4 mm "Wall of the shell"
   param cheek = 6.4 mm in 4..8 mm "Thickness of the inner cheek at the knee"
   param half = 27 mm in 25..32 mm "Inner side of the calf, from the leg's centre plane"
@@ -15,7 +16,6 @@ part "Shin" {
   param plate = 2.5 mm in 1.5..3 mm "Thickness of the carbon plate"
   let upper = [4 mm, -high]
   let lower = [4 mm, -low]
-  let calf = motor_d / 2 + 4 mm
   let outside = 29.2 mm + plate
   let inside = 32.5 mm + cheek
 
@@ -43,10 +43,15 @@ part "Shin" {
   cheek_pad = extrude(cheek_plan, cheek - 1.8 mm)
 
   // Seats for the ankle motors: the upper one goes in from outside and the lower one from inside.
-  sketch seats_plan on xz(-26.7 mm) { seats = circle(d: motor_d + 5 mm, center: upper) + circle(d: motor_d + 5 mm, center: lower) }
+  sketch seats_plan on xz(-26.7 mm) { seats = circle(d: motor_d + 5 mm, center: upper) + circle(d: motor_d + 5.8 mm, center: lower) }
   seats = extrude(seats_plan, 26.7 mm + half)
+  // Ribs tie the two seats to the shell and to each other. In front they leave room for the cables.
+  sketch rib_plan on xz(-26.7 mm) { ribs = rect(29.4 mm, 4 mm, center: [-10.7 mm, -high]) + rect(29.4 mm, 4 mm, center: [-10.7 mm, -low]) + rect(4 mm, 30 mm, center: [4 mm, -high - 29 mm]) }
+  ribs = extrude(rib_plan, 26.7 mm + half)
+  sketch front_rib_plan on xz(-26.7 mm) { front_ribs = rect(29.4 mm, 4 mm, center: [18.7 mm, -high]) + rect(29.4 mm, 4 mm, center: [18.7 mm, -low]) }
+  front_ribs = extrude(front_rib_plan, 18 mm)
   // why: a second skin behind the lower crank keeps the calf closed and stiff where the crank's room opens its inner wall.
-  sketch skin_plan on xz(19.9 mm) {
+  sketch skin_plan on xz(19.3 mm) {
     leg = path([27 mm, 0], spline([[4 mm + calf - 1.5 mm, -36 mm], [4 mm + calf, -high], [4 mm + calf, -low], [4 mm + calf - 11 mm, -low - 36 mm], [15 mm, -220 mm], [13 mm, -length]]), line([-13 mm, -length]), spline([[-12 mm, -230 mm], [-15 mm, -low - 40 mm], [4 mm - calf, -low], [4 mm - calf, -high - 1 mm], [-18.4 mm, -56 mm], [-12.7 mm, -42 mm], [-10.4 mm, -33 mm], [-11.4 mm, -27.4 mm], [-14.2 mm, -23.4 mm]]), line([0, 0]))
     skin = offset(leg, -1 mm) & rect(80 mm, 72 mm, center: [0, -low])
   }
@@ -111,23 +116,45 @@ part "Shin" {
   sketch rim_plan on xz(50 mm) { rim = circle(d: 28 mm) }
   bearing_rim = cut(rim_plan, depth: 20 mm)
 
-  // The motors' bores, with a floor of 3 mm behind each, open in its middle.
-  sketch upper_plan on xz(half - 3.4 mm) { bore = circle(d: motor_d + 0.4 mm, center: upper) }
+  // The motors' bores, with a floor of 5 mm behind each, open in its middle.
+  sketch upper_plan on xz(half - 5.5 mm) { bore = circle(d: motor_d + 0.4 mm, center: upper) }
   upper_seat = cut(upper_plan, depth: 60 mm)
   sketch lower_plan on xz(half + 12 mm) { bore = circle(d: motor_d + 0.4 mm, center: lower) }
-  lower_seat = cut(lower_plan, depth: half + 35.6 mm)
-  sketch vent_plan on xz { vents = circle(d: 36 mm, center: upper) + circle(d: 36 mm, center: lower) }
+  lower_seat = cut(lower_plan, depth: half + 33.5 mm)
+  sketch vent_plan on xz { vents = circle(d: 28 mm, center: upper) + circle(d: 28 mm, center: lower) }
   vents = cut(vent_plan, both: true, depth: 60 mm)
+  // Four M3 screws hold each motor's back. There are eight holes, because the left and the right leg need different ones:
+  // the parts are mirrored, but the motors aren't.
+  sketch floor_screw_plan on xz { holes = repeat(circle(d: 3.4 mm), at: ring(center: upper, d: 38.5 mm, count: 4, start: 9 deg)) + repeat(circle(d: 3.4 mm), at: ring(center: upper, d: 38.5 mm, count: 4, start: 25 deg)) + repeat(circle(d: 3.4 mm), at: ring(center: lower, d: 38.5 mm, count: 4, start: 47 deg)) + repeat(circle(d: 3.4 mm), at: ring(center: lower, d: 38.5 mm, count: 4, start: 63 deg)) }
+  floor_screws = cut(floor_screw_plan, both: true, depth: 60 mm)
+  // Key and screws of the upper motor pass through these slots in the inner wall. Their heads sit 1.8 mm deep in the floor.
+  sketch key_plan on xz(45 mm) { keys = slot(from: [23.01 mm, -high + 3.01 mm], to: [21.45 mm, -high + 8.14 mm], width: 6.6 mm) + slot(from: [0.99 mm, -high + 19.01 mm], to: [-4.14 mm, -high + 17.45 mm], width: 6.6 mm) + slot(from: [-15.01 mm, -high - 3.01 mm], to: [-13.45 mm, -high - 8.14 mm], width: 6.6 mm) + slot(from: [7.01 mm, -high - 19.01 mm], to: [12.14 mm, -high - 17.45 mm], width: 6.6 mm) }
+  key_slots = cut(key_plan, depth: 46.8 mm - half)
+  // Each motor's socket stands 0.6 mm out of its side. It slides along a shallow groove to the opening for its plug.
+  sketch upper_slot_plan on xz(17 mm) { slot = circle(d: motor_d + 2 mm, center: upper) & polygon([[21.75 mm, -high + 12.08 mm], [25.74 mm, -high + 19.59 mm], [8.08 mm, -high + 28.98 mm], [4.09 mm, -high + 21.47 mm]]) }
+  upper_slot = cut(upper_slot_plan, depth: 60 mm)
+  sketch upper_plug_plan on xz(16.6 mm) { plug = polygon([[20.87 mm, -high + 12.55 mm], [26.5 mm, -high + 23.15 mm], [10.61 mm, -high + 31.6 mm], [4.97 mm, -high + 21 mm]]) }
+  upper_plug_room = cut(upper_plug_plan, depth: 9.4 mm)
+  soft_upper_plug_room = fillet(edges(upper_plug_room.start + upper_plug_room.floor, upper_plug_room.walls, concave), 1.5 mm)
+  sketch lower_slot_plan on xz(half + 1 mm) { slot = circle(d: motor_d + 2 mm, center: lower) & polygon([[-2.55 mm, -low - 20.45 mm], [-1.25 mm, -low - 27.83 mm], [18.45 mm, -low - 24.36 mm], [17.15 mm, -low - 16.97 mm]]) }
+  lower_slot = cut(lower_slot_plan, depth: half + 18 mm)
+  sketch plug_plan on xz(-5.5 mm) { plug = polygon([[-1.56 mm, -low - 20.27 mm], [1.91 mm, -low - 39.97 mm], [19.64 mm, -low - 36.84 mm], [16.16 mm, -low - 17.15 mm]]) }
+  plug_room = cut(plug_plan, depth: 11 mm)
+  soft_plug_room = fillet(edges(plug_room.start + plug_room.floor, plug_room.walls, concave), 1.5 mm)
+  // The cables pass in front of both motors here.
+  sketch cable_notch_plan on xz(18 mm) { notches = rect(9 mm, 24 mm, center: [26.8 mm, -high], corner: 4 mm) + rect(9 mm, 24 mm, center: [26.8 mm, -low], corner: 4 mm) }
+  cable_notches = cut(cable_notch_plan, depth: 22 mm)
+  soft_notches = fillet(edges(cable_notches.start + cable_notches.floor, cable_notches.walls, concave), 2 mm)
   // The cranks swing at the back of the calf, up to 80 degrees each way.
-  sketch upper_swing on xz(-23.3 mm) { room = circle(d: 61 mm, center: upper) & rect(52 mm, 70 mm, center: [-14 mm, -high]) }
-  upper_room = cut(upper_swing, depth: 5.6 mm)
-  sketch upper_back on yz(-12 mm) { back = path([23.3 mm, -high - 12 mm], line([23.3 mm, -high + 12 mm]), line([31 mm, -high + 28 mm]), line([31 mm, -high - 28 mm])) }
+  sketch upper_swing on xz(-22.7 mm) { room = circle(d: 61 mm, center: upper) & rect(52 mm, 70 mm, center: [-14 mm, -high]) }
+  upper_room = cut(upper_swing, depth: 6.2 mm)
+  sketch upper_back on yz(-12 mm) { back = path([22.7 mm, -high - 12 mm], line([22.7 mm, -high + 12 mm]), line([31 mm, -high + 28 mm]), line([31 mm, -high - 28 mm])) }
   upper_back_room = cut(upper_back, depth: 40 mm)
   sketch lower_swing on xz(half + 1 mm) { room = circle(d: 61 mm, center: lower) & rect(52 mm, 70 mm, center: [-14 mm, -low]) }
-  lower_room = cut(lower_swing, depth: half - 22.3 mm)
+  lower_room = cut(lower_swing, depth: half - 21.7 mm)
   // why: the back opens only where its wall would get thin, and with sloping ends, so that no square corner cuts the calf.
   sketch lower_back on xz(half + 1 mm) { back = path([-48 mm, -low - 26 mm], line([-4 mm, -low - 26 mm]), line([-4 mm, -low + 26 mm]), line([-48 mm, -low + 26 mm])) }
-  back_room = cut(lower_back, depth: half - 22.3 mm, draft: 65 deg)
+  back_room = cut(lower_back, depth: half - 21.7 mm, draft: 65 deg)
   soft_room = fillet(edges(lower_room.floor, lower_room.walls, concave), 1.5 mm)
   soft_back = fillet(edges(back_room.floor, back_room.walls, concave), 4 mm)
 
@@ -152,6 +179,6 @@ part "Shin" {
   frame knee = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
   frame ankle = place(origin: [0, 0, -length], z: [0, 1, 0], x: [1, 0, 0])
   frame print_bed = place(origin: [0, -inside, -length / 2], z: [0, -1, 0], x: [1, 0, 0])
-  frame upper_motor = place(origin: [4 mm, 0, -high], z: [0, 1, 0], x: [1, 0, 0])
-  frame lower_motor = place(origin: [4 mm, 0, -low], z: [0, -1, 0], x: [1, 0, 0])
+  frame upper_motor = place(origin: [4 mm, -1 mm, -high], z: [0, 1, 0], x: [1, 0, 0])
+  frame lower_motor = place(origin: [4 mm, 1 mm, -low], z: [0, -1, 0], x: [1, 0, 0])
 }

@@ -1,18 +1,31 @@
 partdown 3
 part "RobStride 00 motor" {
-  // rough: outline only. Bolt circles and connectors have to come from the maker's drawing.
-  material "Motor mix" (density: 2380 kg/m3)
+  // Sizes from the maker's CAD file of 17 November 2026 and the manual of 13 July 2026. Its length is 51 mm, give or take 1 mm. Small parts are left out.
+  material "Motor mix" (density: 2375 kg/m3)
   mass 310 g
   color "#5b616b"
   bought
   designation "RobStride 00"
+
   param d = 57 mm "Diameter"
-  param length = 51 mm "Length without the output lip"
+  param length = 51 mm "Length of the body, without the output's lip"
+
+  // The body lies along Y, and the output faces +Y.
   sketch body_plan on xz(-25 mm) { disc = circle(d: d) }
   body = extrude(body_plan, length)
-  sketch output_plan on xz(-25 mm) { ring = circle(d: 40 mm) }
+  sketch output_plan on xz(-25 mm) { ring = circle(d: 35 mm) }
   output = extrude(output_plan, 1 mm, down: true)
-  soft_ends = fillet(edges(body.sides, body.start + body.end, convex), 1.5 mm)
-  bolts = hole(output.end, at: ring(center: [0, 0], d: 32 mm, count: 6), d: 2.5 mm, depth: 5 mm)
+  soft_ends = fillet(edges(body.sides, body.start + body.end, convex), 1 mm)
+  bolts = hole(output.end, at: ring(center: [0, 0], d: 27 mm, count: 6), d: 2.5 mm, depth: 5 mm)
+  // Three holes for steel pins lie midway between the output's screws.
+  pin_holes = hole(output.end, at: ring(center: [0, 0], d: 24.46 mm, count: 3, start: 30 deg), d: 3 mm, depth: 5 mm)
+  front_screws = hole(body.start, at: ring(center: [0, 0], d: 50 mm, count: 6, start: 30 deg), d: 2.5 mm, depth: 5 mm)
+  back_screws = hole(body.end, at: ring(center: [0, 0], d: 38 mm, count: 4, start: 45 deg), d: 2.5 mm, depth: 4 mm)
+  // Two sockets for power and data lie opposite each other in the side, near the back.
+  sketch socket_plan on yz(-d / 2 + 4 mm) { socket = rect(7 mm, 16 mm, center: [-19 mm, 0]) }
+  socket = cut(socket_plan, depth: 6 mm)
+  sketch other_socket_plan on yz(d / 2 + 2 mm) { socket = rect(7 mm, 16 mm, center: [-19 mm, 0]) }
+  other_socket = cut(other_socket_plan, depth: 6 mm)
+
   frame middle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
 }

@@ -46,20 +46,30 @@ part "Chest" {
   sketch back_screws on yz(-40 mm) { holes = repeat(circle(d: 3.4 mm), at: row(from: [-36 mm, -bottom + 18 mm], to: [36 mm, -bottom + 18 mm], count: 6)) }
   back_holes = cut(back_screws, depth: 30 mm)
 
-  // Rings clamp the shoulder motors, which go in from the sides. They lie end to end across the chest.
+  // Two cups hold the shoulder motors, which go in from the sides and stand 15 mm out to meet the arms.
   sketch ring_plan on xz(-98 mm) { ring = circle(d: motor_d + 9 mm) }
-  left_ring = extrude(ring_plan, 42 mm)
+  left_ring = extrude(ring_plan, 45.6 mm)
   right_ring = mirror(left_ring, across: xz)
   left_root = fillet(edges(left_ring, body, concave), 5.5 mm)
   right_root = fillet(edges(right_ring, body, concave), 5.5 mm)
-  sketch bore_plan on xz { bore = circle(d: motor_d + 0.4 mm) }
-  bores = cut(bore_plan)
+  sketch bore_plan on xz(-56.8 mm) { bore = circle(d: motor_d + 0.4 mm) }
+  left_bore = cut(bore_plan, depth: 80 mm)
+  right_bore = mirror(left_bore, across: xz)
+  // Four M3 screws through the floor hold the motor's back. Its thread is only 4 mm deep, so a longer screw would block.
+  sketch floor_plan_screws on xz { holes = circle(d: 26 mm) + repeat(circle(d: 3.4 mm), at: ring(center: [0, 0], d: 38 mm, count: 4, start: 45 deg)) }
+  floor_screws = cut(floor_plan_screws)
+  // The motors' plugs stand here, on the underside.
+  sketch plug_plan on xy(-20 mm) { plugs = rect(18 mm, 11 mm, center: [0, 62.3 mm], corner: 2 mm) + rect(18 mm, 11 mm, center: [0, -62.3 mm], corner: 2 mm) }
+  plug_ways = cut(plug_plan, depth: 20 mm)
 
-  // The servo that turns the head hangs under the top, with four screws in its corners. Its cables come up beside it.
-  neck_hole = hole(body.end, at: [4 mm, 0], d: 22.6 mm)
+  // The servo that turns the head hangs under the top on two rails, which leave room for its gear cover. Four M2 x 6 screws
+  // hold it, and the head's cables come up beside it. It lies across, so that its plugs stay clear of the stop button.
+  sketch rail_plan on xy(48.5 mm - wall) { rails = rect(5.2 mm, 33 mm, center: [14.25 mm, -21.8 mm]) + rect(5.2 mm, 33 mm, center: [-6.25 mm, -21.8 mm]) }
+  rails = extrude(rail_plan, 1.8 mm, down: true)
+  neck_hole = hole(body.end, at: [4 mm, 0], d: 22 mm)
   sketch neck_plan on xy(70 mm) {
-    neck_screws = repeat(circle(d: 2.7 mm), at: [[13.2 mm, 10 mm], [13.2 mm, -10 mm], [-27.2 mm, 10 mm], [-27.2 mm, -10 mm]])
-    cables = slot(from: [0, 16.6 mm], to: [8 mm, 16.6 mm], width: 4.6 mm) + slot(from: [0, -16.6 mm], to: [8 mm, -16.6 mm], width: 4.6 mm)
+    neck_screws = repeat(circle(d: 2.3 mm), at: [[14.25 mm, -8.3 mm], [-6.25 mm, -8.3 mm], [14.25 mm, -29 mm], [-6.25 mm, -29 mm]])
+    cables = slot(from: [0, 16.6 mm], to: [8 mm, 16.6 mm], width: 4.6 mm) + slot(from: [-12.6 mm, -4 mm], to: [-12.6 mm, 4 mm], width: 4.6 mm)
   }
   neck_openings = cut(neck_plan, depth: 30 mm)
 
@@ -97,5 +107,5 @@ part "Chest" {
   frame light = place(origin: [67 mm, 0, -62 mm], z: [1, 0, 0], x: [0, 1, 0])
   frame neck_top = place(origin: [4 mm, 0, 48 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame stop = place(origin: [-40.5 mm, 0, 0.5 mm], z: [-1, 0, 0], x: [0, 1, 0])
-  frame neck_servo = place(origin: [4 mm, 0, 48 mm - wall], z: [0, 0, 1], x: [0, -1, 0])
+  frame neck_servo = place(origin: [4 mm, 0, 47 mm - wall], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -59,12 +59,15 @@ part "Forearm" {
   corner = cut(corner_plan, depth: 55 mm)
   corner_root = fillet(edges(corner.floor, corner.walls, concave), 3 mm)
   // why: a wedge in the corner between cover and cuff, where the bending would otherwise peel the layers apart.
-  sketch wedge_plan on xy { wedge = polygon([[35.6 mm, 30 mm], [35.6 mm, 23.9 mm], [29.5 mm, 30 mm]]) }
+  sketch wedge_plan on xy { wedge = polygon([[35.6 mm, 30 mm], [35.6 mm, 23.6 mm], [29.2 mm, 30 mm]]) }
   wedge = revolve(wedge_plan, axis: y)
   trimmed_wedge = cut(side_view, outside: true)
-  sketch screw_plan on xz(-20 mm) { holes = repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 34 mm, count: 6)) }
+  // The cuff ends here, before it gets too thin to hold.
+  sketch cuff_end_plan on xz(30 mm) { cuff_end = rect(30 mm, 25 mm, center: [-35 mm, 25.5 mm]) }
+  cuff_end = cut(cuff_end_plan, depth: 59.2 mm)
+  sketch screw_plan on xz(-20 mm) { holes = repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 27 mm, count: 6)) }
   screws = cut(screw_plan, depth: 30 mm)
-  sketch head_plan on xz(-outside + 2.4 mm) { heads = repeat(circle(d: 6 mm), at: ring(center: [0, 0], d: 34 mm, count: 6)) }
+  sketch head_plan on xz(-outside + 2.4 mm) { heads = repeat(circle(d: 6 mm), at: ring(center: [0, 0], d: 27 mm, count: 6)) }
   heads = cut(head_plan, depth: 10 mm)
   sketch cable_plan on xy(-28 mm) { hole = slot(from: [-5 mm, 0], to: [5 mm, 0], width: 9 mm) }
   cable_way = cut(cable_plan, depth: 14 mm)
@@ -76,8 +79,11 @@ part "Forearm" {
   groove = cut(groove_plan, both: true, depth: 20.6 mm)
   sketch rebate_plan on yz { rebate = path([outside - 2.1 mm, -37 mm], line([outside - 2.1 mm, -77.4 mm]), spline([[outside - 3.3 mm, -87 mm], [28.6 mm, -102.6 mm]]), line([60 mm, -102.6 mm]), line([60 mm, -37 mm]), line([outside - 2.1 mm, -37 mm])) }
   rebate = cut(rebate_plan, both: true, depth: 32.4 mm)
-  sketch servo_plan on xy(-46 mm) { servo = rect(25.1 mm, 60 mm, center: [0, 18.2 mm]) }
-  servo_room = cut(servo_plan, depth: 33 mm)
+  sketch servo_plan on xy(-46 mm) { servo = rect(25.1 mm, 60 mm, center: [0, 19.65 mm]) }
+  servo_room = cut(servo_plan, depth: 32.6 mm)
+  // The servo's two plugs stand here.
+  sketch plug_plan on xy(-36.6 mm) { plugs = rect(21 mm, 7.6 mm, center: [0, 14.05 mm], corner: 2 mm) }
+  plug_room = cut(plug_plan, depth: 11 mm)
   sketch coupler_plan on xy(-78 mm) { coupler = circle(d: 23.4 mm) + rect(23.4 mm, 40 mm, center: [0, 20 mm]) }
   coupler_room = cut(coupler_plan, depth: 17.4 mm)
   sketch wire_plan on xy(-46 mm) { wires = rect(14 mm, 5 mm, center: [0, -15.7 mm], corner: 2 mm) }
