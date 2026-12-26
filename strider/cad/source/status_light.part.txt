@@ -1,0 +1,15 @@
+partdown 3
+part "Status light" {
+  material "PETG"
+  color "#23262d"
+  made by print
+
+  // A ring of light on the chest shows what the robot is about to do.
+  param d = 29.6 mm in 20..36 mm "Diameter"
+  sketch plan on xy { disc = circle(d: d) }
+  disc = extrude(plan, 3 mm)
+  sketch ring_plan on disc.top { ring = circle(d: 22 mm) - circle(d: 16 mm) }
+  ring = extrude(ring_plan, 0.8 mm)
+  color ring "#ff8a4c"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

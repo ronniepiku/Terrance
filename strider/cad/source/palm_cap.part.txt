@@ -1,0 +1,17 @@
+partdown 3
+part "Palm cap" {
+  material "TPU 95A" (density: 1210 kg/m3, modulus: 26 MPa, poisson: 0.48, yield: 20 MPa)
+  color "#e8682f"
+  made by print(walls: 4, infill: 100)
+
+  // A soft plug between the fingers. A small camera looks out through its middle. The origin is on its outer face.
+  sketch plan on xy { outline = rect(24.8 mm, 25 mm, corner: 2.5 mm) }
+  body = extrude(plan, 6.5 mm)
+  soft = fillet(edges(body.start, body.sides), 1.5 mm)
+  sketch room_plan on xy(6.5 mm) { room = rect(20 mm, 9 mm, corner: 1 mm) }
+  camera_room = cut(room_plan, depth: 4.5 mm)
+  lens = hole(body.start, at: [0, 0], d: 7.5 mm)
+  sketch screw_plan on yz { screws = circle(d: 2.2 mm, center: [8 mm, 4 mm]) + circle(d: 2.2 mm, center: [-8 mm, 4 mm]) }
+  screws = cut(screw_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

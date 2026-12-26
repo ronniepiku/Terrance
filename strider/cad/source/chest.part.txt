@@ -1,0 +1,111 @@
+partdown 3
+part "Chest" {
+  material "PETG"
+  color "#eceef2"
+  made by print(walls: 5, infill: 10)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The origin is midway between the shoulders. The same chest fits both robots.
+  param wall = 1.8 mm in 1.5..3 mm "Wall"
+  param motor_d = 57 mm "Diameter of a shoulder motor"
+  param bottom = 193 mm in 185..215 mm "Shoulder line to the flat underside"
+
+  // A straight hem slides over the collar of either body. Above it, five outlines lead from the waist to the neck.
+  sketch hem_outline on xy(-bottom) { rough = path([-46 mm, -52 mm], line([34 mm, -55 mm]), arc([34 mm, 55 mm], through: [52 mm, 0]), line([-46 mm, 52 mm]), arc([-46 mm, -52 mm], through: [-54 mm, 0]))
+    outline = round(rough, 16 mm) }
+  straight = extrude(hem_outline, 28 mm)
+  sketch waist on xy(-bottom + 28 mm) { rough = path([-46 mm, -52 mm], line([34 mm, -55 mm]), arc([34 mm, 55 mm], through: [52 mm, 0]), line([-46 mm, 52 mm]), arc([-46 mm, -52 mm], through: [-54 mm, 0]))
+    outline = round(rough, 16 mm) }
+  sketch ribs on xy(-120 mm) { rough = path([-52 mm, -68 mm], line([24 mm, -76 mm]), arc([24 mm, 76 mm], through: [64 mm, 0]), line([-52 mm, 68 mm]), arc([-52 mm, -68 mm], through: [-60 mm, 0]))
+    outline = round(rough, 20 mm) }
+  sketch breast on xy(-50 mm) { rough = path([-52 mm, -84 mm], line([22 mm, -94 mm]), arc([22 mm, 94 mm], through: [70 mm, 0]), line([-52 mm, 84 mm]), arc([-52 mm, -84 mm], through: [-61 mm, 0]))
+    outline = round(rough, 24 mm) }
+  sketch shoulders on xy(4 mm) { rough = path([-46 mm, -86 mm], line([18 mm, -92 mm]), arc([18 mm, 92 mm], through: [60 mm, 0]), line([-46 mm, 86 mm]), arc([-46 mm, -86 mm], through: [-54 mm, 0]))
+    outline = round(rough, 24 mm) }
+  sketch neck on xy(48 mm) { rough = path([-28 mm, -36 mm], line([8 mm, -38 mm]), arc([8 mm, 38 mm], through: [34 mm, 0]), line([-28 mm, 36 mm]), arc([-28 mm, -36 mm], through: [-33 mm, 0]))
+    outline = round(rough, 14 mm) }
+  body = loft([waist, ribs, breast, shoulders, neck])
+  // The front of the hem slopes at 45 degrees. The depth camera looks out here, down at the next steps.
+  sketch hem_plan on xz { hem = path([9.8 mm, -bottom - 8 mm], line([90 mm, -bottom - 8 mm]), line([90 mm, -bottom + 72.2 mm]), line([9.8 mm, -bottom - 8 mm])) }
+  hem = cut(hem_plan)
+  // why: a wall behind the window makes the lower chest a closed box, which carries both arms' pull to the collar.
+  hollow = shell(open: straight.start, wall: wall)
+  // why: the screws in the hem carry both arms' pull, so the hem is twice as thick as the rest. Higher up the wall swallows the band.
+  sketch band_plan on xy(-bottom) { band = (offset(round(path([-46 mm, -52 mm], line([34 mm, -55 mm]), arc([34 mm, 55 mm], through: [52 mm, 0]), line([-46 mm, 52 mm]), arc([-46 mm, -52 mm], through: [-54 mm, 0])), 16 mm), 2.6 mm) - round(path([-46 mm, -52 mm], line([34 mm, -55 mm]), arc([34 mm, 55 mm], through: [52 mm, 0]), line([-46 mm, 52 mm]), arc([-46 mm, -52 mm], through: [-54 mm, 0])), 16 mm)) & rect(97 mm, 130 mm, center: [-10.5 mm, 0]) }
+  band = extrude(band_plan, 44 mm)
+  // The band stops at the sloping window too.
+  band_front = cut(hem_plan)
+  // The depth camera, 90 x 25 x 30 mm, sits behind this opening. A dark window covers it from outside.
+  sketch camera_plan on xy(-bottom + 48 mm) { view = round(rect(13 mm, 78 mm, center: [36 mm, 0]) & offset(round(path([-46 mm, -52 mm], line([34 mm, -55 mm]), arc([34 mm, 55 mm], through: [52 mm, 0]), line([-46 mm, 52 mm]), arc([-46 mm, -52 mm], through: [-54 mm, 0])), 16 mm), -7 mm), 5 mm) }
+  camera_view = cut(camera_plan, depth: 60 mm)
+
+
+  // Twelve M3 screws go through the hem into the collar.
+  sketch side_screws on xz { holes = repeat(circle(d: 3.4 mm), at: [[2 mm, -bottom + 18 mm], [-14 mm, -bottom + 18 mm], [-30 mm, -bottom + 18 mm]]) }
+  side_holes = cut(side_screws)
+  sketch back_screws on yz(-40 mm) { holes = repeat(circle(d: 3.4 mm), at: row(from: [-36 mm, -bottom + 18 mm], to: [36 mm, -bottom + 18 mm], count: 6)) }
+  back_holes = cut(back_screws, depth: 30 mm)
+
+  // Two cups hold the shoulder motors, which go in from the sides and stand 15 mm out to meet the arms.
+  sketch ring_plan on xz(-98 mm) { ring = circle(d: motor_d + 9 mm) }
+  left_ring = extrude(ring_plan, 45.6 mm)
+  right_ring = mirror(left_ring, across: xz)
+  left_root = fillet(edges(left_ring, body, concave), 5.5 mm)
+  right_root = fillet(edges(right_ring, body, concave), 5.5 mm)
+  sketch bore_plan on xz(-56.8 mm) { bore = circle(d: motor_d + 0.4 mm) }
+  left_bore = cut(bore_plan, depth: 80 mm)
+  right_bore = mirror(left_bore, across: xz)
+  // Four M3 screws through the floor hold the motor's back. Its thread is only 4 mm deep, so a longer screw would block.
+  sketch floor_plan_screws on xz { holes = circle(d: 26 mm) + repeat(circle(d: 3.4 mm), at: ring(center: [0, 0], d: 38 mm, count: 4, start: 45 deg)) }
+  floor_screws = cut(floor_plan_screws)
+  // The motors' plugs stand here, on the underside.
+  sketch plug_plan on xy(-20 mm) { plugs = rect(18 mm, 11 mm, center: [0, 62.3 mm], corner: 2 mm) + rect(18 mm, 11 mm, center: [0, -62.3 mm], corner: 2 mm) }
+  plug_ways = cut(plug_plan, depth: 20 mm)
+
+  // The servo that turns the head hangs under the top on two rails, which leave room for its gear cover. Four M2 x 6 screws
+  // hold it, and the head's cables come up beside it. It lies across, so that its plugs stay clear of the stop button.
+  sketch rail_plan on xy(48.5 mm - wall) { rails = rect(5.2 mm, 33 mm, center: [14.25 mm, -21.8 mm]) + rect(5.2 mm, 33 mm, center: [-6.25 mm, -21.8 mm]) }
+  rails = extrude(rail_plan, 1.8 mm, down: true)
+  neck_hole = hole(body.end, at: [4 mm, 0], d: 22 mm)
+  sketch neck_plan on xy(70 mm) {
+    neck_screws = repeat(circle(d: 2.3 mm), at: [[14.25 mm, -8.3 mm], [-6.25 mm, -8.3 mm], [14.25 mm, -29 mm], [-6.25 mm, -29 mm]])
+    cables = slot(from: [0, 16.6 mm], to: [8 mm, 16.6 mm], width: 4.6 mm) + slot(from: [-12.6 mm, -4 mm], to: [-12.6 mm, 4 mm], width: 4.6 mm)
+  }
+  neck_openings = cut(neck_plan, depth: 30 mm)
+
+  // Warm air leaves at the back, and the speaker talks through the front.
+  // Two screws hold the electronics tray. Vents above them let the computer's warm air out, clear of Strider's battery case.
+  sketch tray_plan on yz(-20 mm) { holes = repeat(circle(d: 3.4 mm), at: [[-30 mm, -25 mm], [30 mm, -25 mm]]) }
+  tray_holes = cut(tray_plan, depth: 60 mm)
+  sketch vent_plan on yz(-20 mm) { vents = repeat(slot(from: [-9 mm, 0], to: [9 mm, 0], width: 3 mm), at: grid(center: [0, -3 mm], count: [2, 6], step: [62 mm, 6 mm])) }
+  vents = cut(vent_plan, depth: 60 mm)
+
+  // The stop button sits between the vents. Its socket is deep, so that a fall doesn't press it and the batteries slide past it.
+  sketch socket_plan on yz(-37.5 mm) { tube = circle(d: 37 mm, center: [0, 0.5 mm]) }
+  socket = extrude(socket_plan, 20.5 mm, down: true)
+  // The socket's rim follows the curve of the back, 0.6 mm proud.
+  sketch rim_plan on xz { beyond = polygon([[-49.3 mm, 20.5 mm], [-50.7 mm, 16 mm], [-52.8 mm, 10 mm], [-54.6 mm, 4 mm], [-56.1 mm, -2 mm], [-57.4 mm, -8 mm], [-58.4 mm, -14 mm], [-59.2 mm, -19.5 mm], [-66 mm, -19.5 mm], [-66 mm, 20.5 mm]]) }
+  rim = cut(rim_plan)
+  sketch recess_plan on yz(-40.5 mm) { recess = circle(d: 32 mm, center: [0, 0.5 mm]) }
+  recess = cut(recess_plan, depth: 40 mm)
+  sketch button_plan on yz(-30 mm) { bore = circle(d: 16.2 mm, center: [0, 0.5 mm]) }
+  button_hole = cut(button_plan, depth: 40 mm)
+  sketch speaker_plan on yz(90 mm) { dots = repeat(circle(d: 3 mm), at: spread(ellipse(46 mm, 18 mm, center: [0, -128 mm]), step: 5.5 mm, margin: 1.5 mm, stagger: true)) }
+  speaker = cut(speaker_plan, depth: 60 mm)
+
+  // A flat round recess for the status light.
+  sketch light_plan on yz(90 mm) { recess = circle(d: 30 mm, center: [0, -62 mm]) }
+  light_seat = cut(light_plan, depth: 23 mm)
+  sketch floor_plan on yz(67 mm) { plate = circle(d: 42 mm, center: [0, -62 mm]) }
+  light_floor = extrude(floor_plan, 3 mm, down: true)
+
+  frame shoulder_l = place(origin: [0, 113.5 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame shoulder_r = place(origin: [0, -113.5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, -bottom], z: [0, 0, -1], x: [1, 0, 0])
+  frame camera = place(origin: [21.9 mm, 0, -bottom + 32.3 mm], z: [0.7071, 0, -0.7071], x: [0, 1, 0])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame light = place(origin: [67 mm, 0, -62 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame neck_top = place(origin: [4 mm, 0, 48 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame stop = place(origin: [-40.5 mm, 0, 0.5 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame neck_servo = place(origin: [4 mm, 0, 47 mm - wall], z: [0, 0, 1], x: [1, 0, 0])
+}

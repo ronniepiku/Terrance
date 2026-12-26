@@ -1,0 +1,65 @@
+partdown 3
+part "Hip roll link" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#3a3f49"
+  made by print(walls: 4, infill: 100)
+
+  // The origin is the hip's centre. The roll motor turns the block, and the pitch motor sits in the ring.
+  // Both robots use it: twice on Strider and four times on Centaur.
+  param motor_d = 57 mm "Diameter of the pitch motor"
+  param wall = 3.2 mm in 2.4..5 mm "Wall round the motor"
+  param floor = 3.6 mm in 3..5 mm "Floor behind the motor"
+  param blend = 6 mm in 2..8 mm "Rounding where the ring meets the block"
+  let r = motor_d / 2 + 0.2 mm + wall
+
+  sketch ring_plan on xz(-28 mm) { ring = circle(d: 2 * r) }
+  ring = extrude(ring_plan, 56.4 mm + floor)
+  // why: the block reaches as far as the bore, so that it holds the ring at its top and bottom too.
+  sketch block_plan on yz(-46 mm) { block = circle(d: 54 mm) }
+  block = extrude(block_plan, 37 mm)
+  soft_joint = fillet(edges(block.sides, ring.sides, concave), blend)
+  soft_ring = fillet(edges(ring.end, ring.sides, convex), 2 mm)
+
+  // A thick collar for the opening above the motor's socket. It starts 4 mm above the ring's end, where the thigh's rounded corner passes, and its front side clears the thigh at 125 degrees.
+  sketch collar_plan on xz(28 mm) { collar = polygon([[-0.41 mm, 26.97 mm], [-6.74 mm, 38.89 mm], [-29.08 mm, 27.01 mm], [-22.75 mm, 15.09 mm]]) }
+  collar = extrude(collar_plan, 20 mm, down: true)
+
+  // The motor goes in from the outside. The floor behind it carries its screws, and a stub for the thigh's bearing.
+  // why: the thigh is held on both sides, so that a sideways blow doesn't bend a plate.
+  sketch bore_plan on xz(24.3 mm) { bore = circle(d: motor_d + 0.4 mm) }
+  bore = cut(bore_plan, depth: 60 mm)
+  // The floor is thick where the screws are, because they carry the motor's whole torque. Its middle is lighter.
+  sketch relief_plan on xz(27.5 mm) { relief = circle(d: 29 mm) }
+  relief = cut(relief_plan, depth: 10 mm)
+  sketch stub_plan on xz(28.4 mm + floor) { stub = circle(d: 25 mm) - circle(d: 16 mm) }
+  stub = extrude(stub_plan, 5.6 mm)
+  sketch vent_plan on xz { vent = circle(d: 16 mm) }
+  vent = cut(vent_plan, both: true, depth: 60 mm)
+  // The block is hollow between its screws.
+  sketch hollow_plan on yz(-20 mm) { hollow = circle(d: 16 mm) }
+  hollow = cut(hollow_plan, depth: 40 mm)
+  // The screws into the roll motor have their heads in the bore. A key reaches them through six holes in front.
+  sketch screw_plan on yz(10 mm) { holes = repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 27 mm, count: 6)) }
+  roll_screws = cut(screw_plan, depth: 60 mm)
+  sketch head_plan on yz(40 mm) { heads = repeat(circle(d: 6.2 mm), at: ring(center: [0, 0], d: 27 mm, count: 6)) }
+  heads = cut(head_plan, depth: 78 mm)
+  // Three 4 mm steel pins share the turning force with the screws.
+  sketch pin_plan on yz(-39 mm) { pins = repeat(circle(d: 4 mm), at: ring(center: [0, 0], d: 24 mm, count: 3, start: 30 deg)) }
+  pin_holes = cut(pin_plan, depth: 20 mm)
+  // Four M3 screws through the floor hold the motor's back. Its thread is only 4 mm deep, so a longer screw would block.
+  sketch floor_screw_plan on xz(40 mm) { holes = repeat(circle(d: 3.4 mm), at: ring(center: [0, 0], d: 38 mm, count: 4, start: 73 deg)) }
+  floor_screws = cut(floor_screw_plan, depth: 20 mm)
+  // Countersunk M3 x 10, sunk 1.4 mm deep, so that they clear the bearing's side and end in the motor's thread.
+  sketch floor_sink_plan on xz(32 mm) { sinks = repeat(circle(d: 9.4 mm), at: ring(center: [0, 0], d: 38 mm, count: 4, start: 73 deg)) }
+  floor_sinks = cut(floor_sink_plan, depth: 3 mm, draft: 45 deg)
+  // The pitch motor's plug goes in here, behind the top, where the thigh never comes.
+  sketch plug_plan on xz(24.3 mm) { plug = polygon([[-2.82 mm, 23.42 mm], [-12.21 mm, 41.07 mm], [-27.22 mm, 33.09 mm], [-17.83 mm, 15.43 mm]]) }
+  plug_way = cut(plug_plan, depth: 8.3 mm)
+  soft_plug_way = fillet(edges(plug_way.start + plug_way.floor, plug_way.walls, concave), 2 mm)
+
+  frame roll = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame roll_face = place(origin: [-46 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pitch_motor = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame pitch_turned = place(origin: [0, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  frame print_bed = place(ring.start, at: [0, 0])
+}

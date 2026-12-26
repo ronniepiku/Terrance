@@ -1,0 +1,17 @@
+partdown 3
+part "Grip link" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#c9ced6"
+  made by print(walls: 5, infill: 100)
+
+  // Runs from a pin on the crank, at the origin, to the ball on a finger.
+  param length = 22 mm in 18..26 mm "Pin to ball"
+  sketch plan on xy(-2 mm) { outline = circle(d: 7.8 mm) + circle(d: 9 mm, center: [length, 0]) + rect(length, 5.6 mm, center: [length / 2, 0]) }
+  body = extrude(plan, 4 mm)
+  pin_hole = hole(body.end, at: [0, 0], d: 3.2 mm)
+  // The ball snaps in from below.
+  way_in = hole(body.start, at: [length, 0], d: 4.6 mm)
+  sketch seat_plan on xy { ball = circle(d: 4.8 mm, center: [length, 0]) }
+  seat = cut(seat_plan, both: true, depth: 2.6 mm)
+  frame pin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

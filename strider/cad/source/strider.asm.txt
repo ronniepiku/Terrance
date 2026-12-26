@@ -1,0 +1,35 @@
+partdown 3
+assembly "Strider 3" {
+  // The biped. Its origin is midway between the hips.
+  param reach = -20 deg in -150..60 deg "Both shoulders, forward"
+  param bend = -70 deg in -125..0 deg "Both elbows"
+  param stride = 0 deg in -40..40 deg "Left leg forward, right leg back"
+  param crouch = 14 deg in 0..60 deg "Crouch"
+  param look = 0 deg in -45..45 deg "Head, left and right"
+  param packs_out = 0 mm in 0..160 mm "Batteries, lifted out"
+
+  use pelvis = part("pelvis.part")
+  use yaw_motor_l = part("motor_rs00.part")
+  use yaw_motor_r = part("motor_rs00.part")
+  use leg_l = assembly("leg.asm", pitch_at: -crouch - stride, knee_at: 2 * crouch, ankle_at: -crouch + stride)
+  use leg_r = assembly("leg.asm", mirror: xz, pitch_at: -crouch + stride, knee_at: 2 * crouch, ankle_at: -crouch - stride)
+  use upper = assembly("upper.asm", reach: reach, bend: bend, look: look)
+  use window = part("chest_window.part")
+  use camera = part("depth_camera.part")
+  use case = part("battery_case.part")
+  use cap = part("battery_cap.part")
+  use pack_l = part("battery_pack.part")
+  use pack_r = part("battery_pack.part")
+
+  joint yaw_seat_l = fixed(pelvis.yaw_motor_l, yaw_motor_l.middle, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.7071, 0.7071, 0]))
+  joint yaw_seat_r = fixed(pelvis.yaw_motor_r, yaw_motor_r.middle, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.7071, -0.7071, 0]))
+  joint yaw_l = revolute(pelvis.hip_l, leg_l.yaw_link.yaw, same_way: true, limit: -40..40 deg)
+  joint yaw_r = revolute(pelvis.hip_r, leg_r.yaw_link.yaw, same_way: true, limit: -40..40 deg)
+  joint waist = fixed(pelvis.chest, upper.chest.base)
+  joint window_seat = fixed(upper.chest.middle, window.middle, same_way: true)
+  joint camera_seat = fixed(upper.chest.camera, camera.middle, same_way: true)
+  joint case_seat = fixed(pelvis.middle, case.middle, same_way: true, offset_a: place(origin: [-62 mm, 0, 198.6 mm], z: [0, 0, 1]))
+  joint cap_seat = prismatic(case.top, cap.rim, same_way: true, limit: 0..220 mm, at: 1.3 * packs_out)
+  joint pack_l_slide = prismatic(case.bay_l, pack_l.end, same_way: true, limit: -160..0 mm, at: -packs_out)
+  joint pack_r_slide = prismatic(case.bay_r, pack_r.end, same_way: true, limit: -160..0 mm, at: -packs_out)
+}

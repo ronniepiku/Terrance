@@ -1,0 +1,27 @@
+partdown 3
+part "Electronics tray" {
+  material "PETG"
+  color "#2b2e35"
+  made by print(walls: 3, infill: 100)
+
+  // Holds the computer inside the chest. The slots take cable ties or M3 screws for the smaller boards.
+  // It slides in from below, and two M3 screws through the chest's back hold it. The origin is midway between the shoulders.
+  param face = -43.6 mm in -46..-42 mm "Front of the tray, behind the shoulders' axis"
+  param low = -148 mm in -150..-140 mm "Lower end, below the shoulders' axis"
+  let high = -19 mm
+  let screws = -25 mm
+  sketch plate_plan on yz(face) { plate = rect(88 mm, high - low, center: [0, (high + low) / 2], corner: 6 mm) }
+  plate = extrude(plate_plan, 2.4 mm, down: true)
+  // Two ribs follow the chest's back, so that the tray can't rattle.
+  sketch rib_plan on xz { rib = path([face - 1 mm, low + 3 mm], line([-52.2 mm, low + 3 mm]), spline([[-54.8 mm, -130 mm], [-56.6 mm, -110 mm], [-57.5 mm, -90 mm], [-57.5 mm, -60 mm], [-56.8 mm, -40 mm], [-55.6 mm, high - 3 mm]]), line([face - 1 mm, high - 3 mm]), line([face - 1 mm, low + 3 mm])) }
+  right_rib = extrude(rib_plan, 3 mm, from: 28.5 mm)
+  left_rib = mirror(right_rib, across: xz)
+  sketch boss_plan on yz(-55.8 mm) { bosses = circle(d: 9 mm, center: [30 mm, screws]) + circle(d: 9 mm, center: [-30 mm, screws]) }
+  bosses = extrude(boss_plan, 11.6 mm)
+  sketch insert_plan on yz(face + 1 mm) { inserts = circle(d: 4 mm, center: [30 mm, screws]) + circle(d: 4 mm, center: [-30 mm, screws]) }
+  inserts = cut(insert_plan, depth: 16 mm)
+  sketch slot_plan on yz(face) { slots = repeat(slot(from: [-6 mm, 0], to: [6 mm, 0], width: 3.2 mm), at: grid(center: [0, -91 mm], count: [3, 6], step: [27 mm, 16 mm])) }
+  slots = cut(slot_plan, depth: 5 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame computer = place(origin: [face, 0, -91 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

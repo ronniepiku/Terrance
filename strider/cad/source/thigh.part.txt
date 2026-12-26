@@ -1,0 +1,142 @@
+partdown 3
+part "Thigh" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#eceef2"
+  made by print(walls: 6, infill: 100)
+
+  // One shell, printed with the inner side down. A carbon plate closes it and carries the hip motor's torque.
+  param length = 205 mm in 180..310 mm "Hip axis to knee axis"
+  param motor_d = 57 mm "Motor diameter"
+  param wall = 2.7 mm in 1.6..4 mm "Wall of the shell"
+  param cheek = 7.2 mm in 4..8 mm "Thickness of the inner cheek at the hip"
+  param waist = 43 mm in 38..50 mm "Depth of the slim middle"
+  param slim = 25 mm in 20..30 mm "Inner side of the middle, from the leg's centre plane"
+  param plate = 2.5 mm in 1.5..3 mm "Thickness of the carbon plate"
+  let outside = 29.2 mm + plate
+  let inside = 32.5 mm + cheek
+  let front = 32.5 mm
+
+  // Seen from the side: a disc at the hip, a ring round the knee motor and a middle that bows forward.
+  // why: the hollow behind it and the straight back above the knee let the knee fold to 140 degrees, which steep stairs need.
+  sketch side_view on xz(-outside) {
+    hip_disc = circle(d: 56 mm)
+    knee_ring = circle(d: motor_d + 7 mm, center: [0, -length])
+    middle = path([27 mm, 0], spline([[front, -45 mm], [front + 2 mm, -100 mm], [front + 1 mm, -length + 45 mm], [front - 0.5 mm, -length]]), line([-10 mm, -length]), line([-30.6 mm, -length + 17.6 mm]), spline([[-27 mm, -length + 22.7 mm], [-22.7 mm, -length + 27 mm], [-17.7 mm, -length + 30.6 mm], [-14.2 mm, -length + 32.9 mm], [-12.2 mm, -length + 36.8 mm], [-11.2 mm, -length + 43 mm], [-10.8 mm, -length + 52 mm], [front - waist + 1 mm, -length + 80 mm], [front - waist, -85 mm], [-22 mm, -35 mm], [-27.5 mm, 0]]))
+    outline = hip_disc + middle + knee_ring
+  }
+  body = extrude(side_view, outside + inside)
+
+  // Seen from the front: straight outside, where the plate lies, and slim inside.
+  sketch front_view on yz {
+    outline = path([outside, 40 mm], line([outside, -138 mm]), spline([[outside - 0.6 mm, -143 mm], [28.9 mm, -154 mm], [28.4 mm, -160 mm]]), line([28.4 mm, -length - 40 mm]), line([-32 mm, -length - 40 mm]), line([-32 mm, -length + 47 mm]), spline([[-slim - 2.6 mm, -146 mm], [-slim, -120 mm], [-slim - 2.6 mm, -94 mm], [-inside + 3.8 mm, -65 mm], [-inside, -41 mm]]), line([-inside, 40 mm]))
+  }
+  tapered = cut(front_view, outside: true)
+  soft_edges = fillet(edges(body.end + tapered.walls.near([10 mm, -22 mm, -110 mm]), body.sides, convex), 4 mm)
+  hollow = shell(open: body.start, wall: wall)
+
+  // The inner cheek carries a 6705 bearing that rides on the stub of the roll link.
+  sketch cheek_plan on xz(32.3 mm) {
+    middle = path([27 mm, 0], spline([[front, -45 mm], [front + 2 mm, -100 mm], [front + 1 mm, -length + 45 mm], [front - 0.5 mm, -length]]), line([-10 mm, -length]), line([-30.6 mm, -length + 17.6 mm]), spline([[-27 mm, -length + 22.7 mm], [-22.7 mm, -length + 27 mm], [-17.7 mm, -length + 30.6 mm], [-14.2 mm, -length + 32.9 mm], [-12.2 mm, -length + 36.8 mm], [-11.2 mm, -length + 43 mm], [-10.8 mm, -length + 52 mm], [front - waist + 1 mm, -length + 80 mm], [front - waist, -85 mm], [-22 mm, -35 mm], [-27.5 mm, 0]]))
+    cheek = circle(d: 54.6 mm) + (offset(middle, -0.7 mm) & rect(80 mm, 72 mm, center: [0, -36 mm]))
+  }
+  cheek_pad = extrude(cheek_plan, cheek - 1.6 mm)
+
+  // The knee motor slides in from outside. The floor behind it carries its screws.
+  sketch knee_plan on xz(-28.4 mm) { knee = circle(d: motor_d + 7 mm, center: [0, -length]) }
+  knee = extrude(knee_plan, 60.4 mm)
+
+  // Eight M3 screws hold the plate.
+  let screws = [[27 mm, -47 mm], [28.5 mm, -74 mm], [28.5 mm, -100 mm], [27.5 mm, -124 mm], [12 mm, -128 mm], [-3 mm, -124 mm], [-2 mm, -100 mm], [-5.5 mm, -76 mm], [-13 mm, -50 mm]]
+  // why: each screw stands on a post that runs along the wall down to the inner side, so that no single spot takes it all.
+  sketch post_plan_1 on xz(-29.2 mm) { posts = repeat(circle(d: 8.6 mm), at: [[27 mm, -47 mm], [-13 mm, -50 mm]]) }
+  posts_1 = extrude(post_plan_1, 62.2 mm)
+  sketch web_plan_1 on xz(-29.2 mm) { webs = repeat(rect(5 mm, 5 mm, center: [2.5 mm, 0]), at: [[27 mm, -47 mm]]) + repeat(rect(5 mm, 5 mm, center: [-2.5 mm, 0]), at: [[-13 mm, -50 mm]]) }
+  webs_1 = extrude(web_plan_1, 58.2 mm)
+  sketch post_plan_2 on xz(-29.2 mm) { posts = repeat(circle(d: 8.6 mm), at: [[28.5 mm, -74 mm], [-5.5 mm, -76 mm]]) }
+  posts_2 = extrude(post_plan_2, 58.7 mm)
+  sketch web_plan_2 on xz(-29.2 mm) { webs = repeat(rect(5 mm, 5 mm, center: [2.5 mm, 0]), at: [[28.5 mm, -74 mm]]) + repeat(rect(5 mm, 5 mm, center: [-2.5 mm, 0]), at: [[-5.5 mm, -76 mm]]) }
+  webs_2 = extrude(web_plan_2, 54.7 mm)
+  sketch post_plan_3 on xz(-29.2 mm) { posts = repeat(circle(d: 8.6 mm), at: [[28.5 mm, -100 mm], [27.5 mm, -124 mm], [-3 mm, -124 mm], [-2 mm, -100 mm]]) }
+  posts_3 = extrude(post_plan_3, 53 mm)
+  sketch web_plan_3 on xz(-29.2 mm) { webs = repeat(rect(5 mm, 5 mm, center: [2.5 mm, 0]), at: [[28.5 mm, -100 mm], [27.5 mm, -124 mm]]) + repeat(rect(5 mm, 5 mm, center: [-2.5 mm, 0]), at: [[-3 mm, -124 mm], [-2 mm, -100 mm]]) }
+  webs_3 = extrude(web_plan_3, 49 mm)
+  sketch tip_plan on xz(-29.2 mm) { tip = circle(d: 9 mm, center: [12 mm, -128 mm]) }
+  tip = extrude(tip_plan, 11 mm)
+  // why: the post nearest to the hip carries most, so it stands on a wide foot.
+  sketch post_foot_plan on xz(20 mm) { post_foot = circle(d: 15 mm, center: [-12 mm, -51 mm]) }
+  post_foot = extrude(post_foot_plan, 14 mm)
+  // The rim is thicker than the wall, so that every screw loads the whole edge.
+  sketch rim_plan_a on xz(-29.2 mm) {
+    middle = path([27 mm, 0], spline([[front, -45 mm], [front + 2 mm, -100 mm], [front + 1 mm, -length + 45 mm], [front - 0.5 mm, -length]]), line([-10 mm, -length]), line([-30.6 mm, -length + 17.6 mm]), spline([[-27 mm, -length + 22.7 mm], [-22.7 mm, -length + 27 mm], [-17.7 mm, -length + 30.6 mm], [-14.2 mm, -length + 32.9 mm], [-12.2 mm, -length + 36.8 mm], [-11.2 mm, -length + 43 mm], [-10.8 mm, -length + 52 mm], [front - waist + 1 mm, -length + 80 mm], [front - waist, -85 mm], [-22 mm, -35 mm], [-27.5 mm, 0]]))
+    lower_end = path([-60 mm, 60 mm], line([60 mm, 60 mm]), line([60 mm, -124 mm]), spline([[33 mm, -126 mm], [27 mm, -133 mm], [12 mm, -135 mm], [-3 mm, -133.5 mm], [-10 mm, -126 mm], [-60 mm, -124 mm]]))
+    rim = offset(middle & lower_end, -1 mm) - offset(middle & lower_end, -5.5 mm)
+  }
+  rim = extrude(rim_plan_a, 5 mm)
+  // The plate's lower end overlaps the closed part of the shell, which hands its load over there.
+  sketch landing_plan on xz(-29.2 mm) {
+    middle = path([27 mm, 0], spline([[front, -45 mm], [front + 2 mm, -100 mm], [front + 1 mm, -length + 45 mm], [front - 0.5 mm, -length]]), line([-10 mm, -length]), line([-30.6 mm, -length + 17.6 mm]), spline([[-27 mm, -length + 22.7 mm], [-22.7 mm, -length + 27 mm], [-17.7 mm, -length + 30.6 mm], [-14.2 mm, -length + 32.9 mm], [-12.2 mm, -length + 36.8 mm], [-11.2 mm, -length + 43 mm], [-10.8 mm, -length + 52 mm], [front - waist + 1 mm, -length + 80 mm], [front - waist, -85 mm], [-22 mm, -35 mm], [-27.5 mm, 0]]))
+    landing = offset(middle, -1 mm) & rect(80 mm, 30 mm, center: [0, -127 mm])
+  }
+  landing = extrude(landing_plan, 3 mm)
+  // Two walls across close the box: one round the hip motor's room, and one above the knee. Cables pass a hole.
+  sketch round_plan on xz(-29.2 mm) { round = offset((circle(d: 68 mm) + path([0, -10 mm], line([0, -32.3 mm]), line([-45 mm, -56.2 mm]), line([-45 mm, -10 mm]))), 2.5 mm) & rect(70 mm, 70 mm, center: [0, -35 mm]) }
+  round_wall = extrude(round_plan, 62.5 mm)
+  sketch lower_plan on xy(-length + 66 mm) { lower = rect(38 mm, 46 mm, center: [13 mm, 5.2 mm]) }
+  lower_wall = extrude(lower_plan, 3 mm)
+  // why: the box is at its slimmest just above the knee. This rib fills the corner that would tear open first. Its sides slope, so that it has no sharp end.
+  sketch rib_plan on xz(33 mm) { rib = polygon([[-40 mm, -length + 8 mm], [18 mm, -length + 8 mm], [18 mm, -length + 38 mm], [6 mm, -length + 82 mm], [-40 mm, -length + 82 mm]]) }
+  rib = extrude(rib_plan, 27 mm, down: true, draft: 25 deg)
+  sketch cable_plan on xy(-30 mm) { cable = slot(from: [12 mm, -6 mm], to: [12 mm, 6 mm], width: 13 mm) }
+  cable_way = cut(cable_plan, depth: 20 mm)
+  sketch cable_plan_low on xy(-length + 71 mm) { cable = slot(from: [12 mm, -6 mm], to: [12 mm, 6 mm], width: 13 mm) }
+  cable_way_low = cut(cable_plan_low, depth: 12 mm)
+  trimmed = cut(side_view, outside: true)
+  trimmed_too = cut(front_view, outside: true)
+  // why: the rounded root of the shin's cheek passes here when the knee folds.
+  sketch ease_plan on xz(32.5 mm) { ease = (circle(d: 100 mm, center: [0, -length]) - circle(d: 66.4 mm, center: [0, -length])) & rect(34 mm, 42 mm, center: [-29 mm, -length + 16 mm]) }
+  ease = cut(ease_plan, depth: 2.6 mm)
+  sketch stub_plan on xz(32 mm) { stub = circle(d: 25 mm, center: [0, -length]) }
+  stub = extrude(stub_plan, 5.6 mm)
+
+  // Room for the hip motor's ring, which turns between the cheek and the plate.
+  // why: the corner behind it lets the leg swing 28 degrees towards the hip link, for a long stride.
+  sketch pocket_plan on xz(32.5 mm) { pocket = (circle(d: 68 mm) + path([0, -10 mm], line([0, -32.3 mm]), line([-45 mm, -56.2 mm]), line([-45 mm, -10 mm]))) }
+  hip_pocket = cut(pocket_plan, depth: 90 mm)
+  // why: a sharp corner here is where the cheek would tear off first.
+  cheek_root = fillet(edges(hip_pocket.start, hip_pocket.walls, concave), 4 mm)
+  sketch bearing_plan on xz(36.4 mm) { seat = circle(d: 32.1 mm) }
+  bearing_seat = cut(bearing_plan, depth: 20 mm)
+  sketch rim_plan on xz(50 mm) { rim = circle(d: 28 mm) }
+  bearing_rim = cut(rim_plan, depth: 20 mm)
+  sketch seat_plan on xz(24.3 mm) { bore = circle(d: motor_d + 0.4 mm, center: [0, -length]) }
+  knee_seat = cut(seat_plan, depth: 70 mm)
+  // The floor is thick where the screws are, because they carry the motor's whole torque. Its middle is lighter.
+  sketch relief_plan on xz(27.5 mm) { relief = circle(d: 29 mm, center: [0, -length]) }
+  relief = cut(relief_plan, depth: 10 mm)
+  sketch vent_plan on xz { vent = circle(d: 16 mm, center: [0, -length]) }
+  vent = cut(vent_plan, both: true, depth: 90 mm)
+  // Four M3 screws through the floor hold the motor's back. Its thread is only 4 mm deep, so a longer screw would block.
+  sketch floor_screw_plan on xz(40 mm) { holes = repeat(circle(d: 3.4 mm), at: ring(center: [0, -length], d: 38 mm, count: 4, start: 25 deg)) }
+  floor_screws = cut(floor_screw_plan, depth: 20 mm)
+  // Countersunk M3 x 10, sunk 1.4 mm deep, so that they clear the bearing's side and end in the motor's thread.
+  sketch floor_sink_plan on xz(32 mm) { sinks = repeat(circle(d: 9.4 mm), at: ring(center: [0, -length], d: 38 mm, count: 4, start: 25 deg)) }
+  floor_sinks = cut(floor_sink_plan, depth: 3 mm, draft: 45 deg)
+  // The knee motor's plug stands here, inside the box above the knee.
+  sketch plug_plan on xz(24.3 mm) { plug = polygon([[16.67 mm, -length + 19.47 mm], [23.16 mm, -length + 37.33 mm], [6.25 mm, -length + 43.48 mm], [-0.25 mm, -length + 25.63 mm]]) }
+  plug_way = cut(plug_plan, depth: 7.8 mm)
+  soft_plug_way = fillet(edges(plug_way.start, plug_way.walls, concave), 2 mm)
+
+  // The plate lies flush in its recess.
+  sketch recess_plan on xz(-29.2 mm) {
+    middle = path([27 mm, 0], spline([[front, -45 mm], [front + 2 mm, -100 mm], [front + 1 mm, -length + 45 mm], [front - 0.5 mm, -length]]), line([-10 mm, -length]), line([-30.6 mm, -length + 17.6 mm]), spline([[-27 mm, -length + 22.7 mm], [-22.7 mm, -length + 27 mm], [-17.7 mm, -length + 30.6 mm], [-14.2 mm, -length + 32.9 mm], [-12.2 mm, -length + 36.8 mm], [-11.2 mm, -length + 43 mm], [-10.8 mm, -length + 52 mm], [front - waist + 1 mm, -length + 80 mm], [front - waist, -85 mm], [-22 mm, -35 mm], [-27.5 mm, 0]]))
+    lower_end = path([-60 mm, 60 mm], line([60 mm, 60 mm]), line([60 mm, -124 mm]), spline([[33 mm, -126 mm], [27 mm, -133 mm], [12 mm, -135 mm], [-3 mm, -133.5 mm], [-10 mm, -126 mm], [-60 mm, -124 mm]]))
+    recess = offset(middle & lower_end, -1 mm)
+  }
+  recess = cut(recess_plan, depth: 10 mm)
+  sketch screw_plan on xz(-20.2 mm) { taps = repeat(circle(d: 2.6 mm), at: screws) }
+  plate_screws = cut(screw_plan, depth: 14 mm)
+
+  frame hip = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame knee_axis = place(origin: [0, 0, -length], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -inside, -length / 2], z: [0, -1, 0], x: [1, 0, 0])
+}

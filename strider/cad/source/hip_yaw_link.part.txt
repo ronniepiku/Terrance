@@ -1,0 +1,70 @@
+partdown 3
+part "Hip yaw link" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#eceef2"
+  made by print(walls: 4, infill: 100)
+
+  // The origin is the hip's centre, where the roll and pitch axes meet. The yaw axis runs behind it.
+  // why: above the roll motor the load goes straight up through a short thick neck, and not along an arm.
+  param motor_d = 57 mm "Diameter of the roll motor"
+  param wall = 4.4 mm in 2.4..6 mm "Wall round the motor"
+  param yaw_x = 60 mm in 50..75 mm "Yaw axis behind the hip"
+  param shoulder = 50 mm in 48..56 mm "Hip centre to the underside of the yaw bearing"
+  param hollow = 33 mm in 20..48 mm "Inside of the neck"
+  let od = motor_d + 0.4 mm + 2 * wall
+
+  // A tube round the roll motor, and a neck that grows out of its whole length into the rim of the bearing.
+  sketch housing_plan on yz(-108.5 mm) { outline = circle(d: od) }
+  housing = extrude(housing_plan, 63.5 mm)
+  soft_back = fillet(edges(housing.start, housing.sides), 5 mm)
+  // why: the neck's sides leave the tube where it is widest, so that there is no inside corner for a crack to start.
+  sketch foot_plan on xy(-1 mm) { foot = rect(60 mm, od - 0.3 mm, center: [-75 mm, 0], corner: 7 mm) }
+  sketch neck_plan on xy(shoulder) { neck = circle(d: 57 mm, center: [-yaw_x, 0]) }
+  neck = loft([foot_plan, neck_plan])
+
+  // A thick collar for the opening above the roll motor's socket. It also fills the corner behind the neck.
+  sketch collar_plan on xy(20 mm) { collar = rect(24 mm, 34 mm, center: [-96.5 mm, 0], corner: 5 mm) }
+  collar = extrude(collar_plan, 18 mm)
+  // The hub carries a double row 3810 bearing, and the yaw motor's screws end in it. All cables of the leg pass its middle.
+  // why: that bearing takes the bending of a stumble, 65 N m, which the small motor can't.
+  sketch hub_plan on xy(shoulder) { hub = circle(d: 50 mm, center: [-yaw_x, 0]) }
+  hub = extrude(hub_plan, 11.8 mm)
+  // A chamber above the motor. The leg's cables turn in it and leave through a window at the back.
+  sketch chamber_plan on xy(shoulder + 2 mm) { chamber = circle(d: hollow, center: [-yaw_x, 0]) }
+  chamber = cut(chamber_plan, depth: 17 mm)
+  sketch window_plan on yz(-yaw_x - 10 mm) { window = rect(14 mm, 10 mm, center: [0, shoulder - 9 mm], corner: 4.9 mm) }
+  window = cut(window_plan, depth: 60 mm)
+  sketch cable_plan on xy(shoulder + 13 mm) { hole = circle(d: 20 mm, center: [-yaw_x, 0]) }
+  cable_hole = cut(cable_plan, depth: 20 mm)
+
+  // The motor slides in from the front. Its screws go through the floor behind it.
+  sketch bore_plan on yz(-40 mm) { bore = circle(d: motor_d + 0.4 mm) }
+  bore = cut(bore_plan, depth: 62.7 mm)
+  // The roll link turns in front of the housing, under the neck.
+  sketch clear_plan on yz { clear = circle(d: 67 mm) }
+  clear = cut(clear_plan, depth: 45 mm)
+  // Shallow reliefs in the middle and along the sides, one along each side, so that the motor seats on four pads and slides in easily.
+  sketch relief_plan on yz(-66 mm) { relief = circle(d: motor_d + 1.2 mm) }
+  relief = cut(relief_plan, depth: 18 mm)
+  sketch side_relief_plan on yz(-40 mm) { relief = circle(d: motor_d + 1.2 mm) & rect(80 mm, 22 mm) }
+  side_relief = cut(side_relief_plan, depth: 61 mm)
+  sketch vent_plan on yz(-90 mm) { vent = circle(d: 24 mm) }
+  vent = cut(vent_plan, depth: 30 mm)
+  // why: five screws and not six. The sixth would need its key hole where the load of a stumble goes from the tube into the neck.
+  yaw_screws = hole(hub.end, at: [[-yaw_x + 6.75 mm, 11.69 mm], [-yaw_x + 6.75 mm, -11.69 mm], [-yaw_x - 6.75 mm, 11.69 mm], [-yaw_x - 6.75 mm, -11.69 mm], [-yaw_x - 13.5 mm, 0]], d: 3.2 mm, depth: 10 mm)
+  // A long key reaches the yaw motor's screws through these holes, before the roll motor goes in.
+  sketch key_plan on xy(shoulder - 14 mm) { keys = repeat(circle(d: 6.4 mm), at: [[-yaw_x + 6.75 mm, 11.69 mm], [-yaw_x + 6.75 mm, -11.69 mm], [-yaw_x - 6.75 mm, 11.69 mm], [-yaw_x - 6.75 mm, -11.69 mm], [-yaw_x - 13.5 mm, 0]]) }
+  key_holes = cut(key_plan, depth: 14 mm)
+  // Four M3 x 10 screws with washers hold the motor's back. Its thread is only 4 mm deep, so a longer screw would block.
+  sketch floor_screw_plan on yz(-90 mm) { holes = repeat(circle(d: 3.4 mm), at: ring(center: [0, 0], d: 38 mm, count: 4, start: 45 deg)) }
+  floor_screws = cut(floor_screw_plan, depth: 30 mm)
+  // The roll motor's plug goes in here, from above.
+  sketch plug_plan on xy(60 mm) { plug = rect(9 mm, 17 mm, center: [-98.2 mm, 0], corner: 3 mm) }
+  plug_way = cut(plug_plan, depth: 36 mm)
+
+  frame yaw = place(origin: [-yaw_x, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame roll_motor = place(origin: [-75.2 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame roll = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // why: printed on its side, so that no layer line crosses the way of the load. It needs supports in the bore.
+  frame print_bed = place(origin: [-75 mm, -od / 2, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

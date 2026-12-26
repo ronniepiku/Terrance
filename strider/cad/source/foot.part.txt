@@ -1,0 +1,59 @@
+partdown 3
+part "Foot" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#eceef2"
+  made by print(walls: 8, infill: 15)
+
+  // The origin is the ankle's centre.
+  param height = 55 mm in 45..65 mm "Ankle axis above the ground"
+  param toe = 105 mm in 90..120 mm "Sole ahead of the ankle"
+  param heel = 55 mm in 45..65 mm "Sole behind the ankle"
+  param width = 84 mm in 70..95 mm "Width of the sole"
+  param sole_t = 8 mm in 6..10 mm "Thickness of the rubber sole"
+  param horn = 36 mm in 28..42 mm "Lever arm of the push rods"
+  let floor_z = -height + sole_t
+  let deck = -23 mm
+
+  // Seen from above, a shoe.
+  sketch plan on xy(floor_z) {
+    outline = path([toe - 32 mm, -width / 2 + 1 mm], arc([toe - 32 mm, width / 2 - 1 mm], through: [toe - 1 mm, 0]), line([-heel + 28 mm, width / 2 - 6 mm]), arc([-heel + 28 mm, -width / 2 + 6 mm], through: [-heel + 1 mm, 0]))
+  }
+  body = extrude(plan, 60 mm)
+
+  // Seen from the side, a wedge that is thin at the toes.
+  sketch side_view on xz {
+    outline = path([toe, floor_z], line([toe, floor_z + 8 mm]), line([52 mm, floor_z + 13 mm]), line([26 mm, deck]), line([-26 mm, deck]), line([-heel, floor_z + 10 mm]), line([-heel, floor_z]))
+  }
+  wedge = cut(side_view, outside: true)
+  soft_bends = fillet(edges(wedge.walls, wedge.walls), 14 mm)
+  soft_top = fillet(edges(body.sides, wedge.walls + soft_bends, convex), 4 mm)
+
+  // Two lugs hold the ankle's cross from the front and from the back.
+  sketch lug_plan on yz(-23.8 mm) { lug = path([-14 mm, -34 mm], line([14 mm, -34 mm]), line([11 mm, 0]), arc([-11 mm, 0], through: [0, 11 mm])) }
+  back_lug = extrude(lug_plan, 9.6 mm)
+  sketch front_plan on yz(14.2 mm) { lug = path([-14 mm, -34 mm], line([14 mm, -34 mm]), line([11 mm, 0]), arc([-11 mm, 0], through: [0, 11 mm])) }
+  front_lug = extrude(front_plan, 9.6 mm)
+  // The shin's fork passes close to these edges when the foot tilts.
+  back_edges = chamfer(edges(back_lug.end, back_lug.sides), 1 mm)
+  front_edges = chamfer(edges(front_lug.start, front_lug.sides), 1 mm)
+  back_root = fillet(edges(back_lug, concave), 5 mm)
+  front_root = fillet(edges(front_lug, concave), 5 mm)
+  // Shoulder screws, 8 mm thick and 12 mm long, turn in plain bearings of 10 mm.
+  sketch roll_plan on yz { pin = circle(d: 10 mm) }
+  roll_holes = cut(roll_plan, both: true, depth: 60 mm)
+
+  // Two horns behind the ankle take the push rods.
+  // why: they point 8 degrees up, so that the ankle gets more travel upwards, which stairs need, than downwards.
+  let stud_x = -horn * cos(8 deg)
+  let stud_z = horn * sin(8 deg)
+  sketch horn_plan on xz(-26.5 mm) { horn = path([stud_x - 8.9 mm, -40 mm], line([stud_x + 16 mm, -40 mm]), line([stud_x + 7.9 mm, stud_z]), arc([stud_x - 7.9 mm, stud_z], through: [stud_x, stud_z + 7.9 mm])) }
+  horns = extrude(horn_plan, 53 mm)
+  sketch gap_plan on yz(-28 mm) { gap = rect(37 mm, 60 mm, center: [0, deck + 30 mm]) }
+  horn_gap = cut(gap_plan, depth: 25 mm)
+  sketch stud_plan on xz { stud = circle(d: 4 mm, center: [stud_x, stud_z]) }
+  stud_holes = cut(stud_plan, both: true, depth: 60 mm)
+
+  frame sole = place(origin: [0, 0, floor_z], z: [0, 0, -1], x: [1, 0, 0])
+  frame ankle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame roll = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

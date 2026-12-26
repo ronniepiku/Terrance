@@ -1,0 +1,17 @@
+partdown 3
+part "Push rod" {
+  material "Carbon tube and steel ends" (density: 2300 kg/m3, modulus: 70 GPa, poisson: 0.3, yield: 300 MPa)
+  color "#23262d"
+  bought
+  designation "6 mm carbon tube with two M4 rod ends"
+
+  // The origin is the upper ball. The rod hangs along -Z.
+  param length = 226 mm in 120..260 mm "Between the balls"
+  sketch tube_plan on xy(-12 mm) { tube = circle(d: 6 mm) - circle(d: 3 mm) }
+  tube = extrude(tube_plan, length - 24 mm, down: true)
+  sketch end_plan on xz(-3.5 mm) { ends = circle(d: 13 mm) + circle(d: 13 mm, center: [0, -length]) + rect(7 mm, 12 mm, center: [0, -10 mm]) + rect(7 mm, 12 mm, center: [0, -length + 10 mm]) }
+  ends = extrude(end_plan, 7 mm)
+  sketch ball_plan on xz { holes = circle(d: 4 mm) + circle(d: 4 mm, center: [0, -length]) }
+  holes = cut(ball_plan)
+  frame top = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

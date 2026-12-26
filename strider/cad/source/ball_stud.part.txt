@@ -1,0 +1,12 @@
+partdown 3
+part "Ball stud, M3" {
+  // rough: outline only.
+  material "Steel"
+  color "#8d949e"
+  bought
+  designation "Ball stud, 4.8 mm ball, M3 thread"
+  // The origin is the ball's centre. The thread points along -Z.
+  sketch half on xz { ball = path([0, 2.4 mm], arc([1.4 mm, -1.95 mm], through: [2.4 mm, 0]), line([1.4 mm, -3.6 mm]), line([2.75 mm, -3.6 mm]), line([2.75 mm, -5 mm]), line([1.25 mm, -5 mm]), line([1.25 mm, -10 mm]), line([0, -10 mm]), line([0, 2.4 mm])) }
+  body = revolve(half, axis: y)
+  frame ball = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,45 @@
+partdown 3
+assembly "Upper body" {
+  // Chest, arms, neck and head. Both robots carry the same one. Its origin is midway between the shoulders.
+  param reach = -35 deg in -150..60 deg "Both shoulders, forward"
+  param out = 8 deg in -20..110 deg "Both shoulders, outward"
+  param bend = -75 deg in -125..0 deg "Both elbows"
+  param grip = 8 deg in 0..50 deg "Both hands, open"
+  param look = 0 deg in -80..80 deg "Head, left and right"
+  param nod = 0 deg in -25..30 deg "Head, up and down"
+
+  use chest = part("chest.part")
+  use light = part("status_light.part")
+  use stop = part("stop_button.part")
+  use tray = part("electronics_tray.part")
+  use computer = part("computer.part")
+  use motor_l = part("motor_j4340p.part")
+  use motor_r = part("motor_j4340p.part")
+  use arm_l = assembly("arm.asm", roll_at: out, elbow_at: bend, open_at: grip)
+  use arm_r = assembly("arm.asm", mirror: xz, roll_at: out, elbow_at: bend, open_at: grip)
+  use turn_servo = part("servo_sts3215.part")
+  use nod_servo = part("servo_sts3215.part")
+  use post = part("neck_post.part")
+  use neck = part("neck.part")
+  use head = part("head_shell.part")
+  use visor = part("visor.part")
+  use eye_l = part("eye.part")
+  use eye_r = part("eye.part")
+
+  joint light_seat = fixed(chest.light, light.back, same_way: true)
+  joint stop_seat = fixed(chest.stop, stop.seat, same_way: true)
+  joint tray_seat = fixed(chest.middle, tray.middle, same_way: true)
+  joint computer_seat = fixed(tray.computer, computer.seat, same_way: true)
+  joint seat_l = fixed(chest.shoulder_l, motor_l.middle, same_way: true, offset_a: place(origin: [0, 0, -29.2 mm], z: [0, 0, 1], x: [0.0000, 1.0000, 0]))
+  joint seat_r = fixed(chest.shoulder_r, motor_r.middle, same_way: true, offset_a: place(origin: [0, 0, -29.2 mm], z: [0, 0, 1], x: [0.0000, 1.0000, 0]))
+  joint pitch_l = revolute(chest.shoulder_l, arm_l.link.pitch, same_way: true, limit: -150..60 deg, at: reach)
+  joint pitch_r = revolute(chest.shoulder_r, arm_r.link.pitch, same_way: true, limit: -60..150 deg, at: -reach)
+  joint neck_seat = fixed(chest.neck_top, neck.bottom, same_way: true)
+  joint turn_servo_seat = fixed(chest.neck_servo, turn_servo.axis_top, same_way: true)
+  joint turn = revolute(turn_servo.output, post.horn, same_way: true, limit: -80..80 deg, at: look)
+  joint nodding = revolute(post.nod, head.nod, same_way: true, limit: -25..30 deg, at: nod)
+  joint nod_servo_seat = fixed(head.servo, nod_servo.axis_top, same_way: true)
+  joint visor_seat = fixed(head.middle, visor.middle, same_way: true)
+  joint eye_l_seat = fixed(visor.eye_l, eye_l.back, same_way: true)
+  joint eye_r_seat = fixed(visor.eye_r, eye_r.back, same_way: true)
+}

@@ -1,0 +1,30 @@
+partdown 3
+part "Battery case" {
+  material "PETG"
+  color "#eceef2"
+  made by print(walls: 3, infill: 10)
+
+  // Two separate packs drop in from above and rest on the floor. A soft cap snaps over the rim and holds them in a fall.
+  // The origin is the middle of the case's flat front.
+  param width = 130 mm in 124..150 mm "Width"
+  param height = 152 mm in 145..165 mm "Height"
+  param depth = 46 mm in 44..54 mm "Depth"
+  param wall = 1.6 mm in 1.2..2.4 mm "Wall"
+  sketch plan on xy(-height / 2) { outline = rect(depth, width, center: [-depth / 2, 0], corner: 14 mm) }
+  body = extrude(plan, height)
+  sketch rim_plan on xy(height / 2) { rim = offset(rect(depth, width, center: [-depth / 2, 0], corner: 14 mm), 1.2 mm) & rect(120 mm, 220 mm, center: [-68 mm, 0]) }
+  rim = extrude(rim_plan, 5.5 mm, down: true)
+  rim_slope = chamfer(edges(rim.end, rim.sides, convex), 1.1 mm)
+  soft_base = fillet(edges(body.start, body.sides), 6 mm)
+  hollow = shell(open: body.end, wall: wall)
+  sketch rib_plan on xy(-height / 2 + 1 mm) { rib = rect(depth - 2 * wall + 0.4 mm, wall, center: [-depth / 2, 0]) }
+  rib = extrude(rib_plan, height - 16 mm)
+  // A finger pushes a pack up through the hole below it. The holes also let water and warm air out.
+  sketch hole_plan on xy(-height / 2 + 6 mm) { holes = circle(d: 22 mm, center: [-depth / 2, 31.8 mm]) + circle(d: 22 mm, center: [-depth / 2, -31.8 mm]) }
+  push_holes = cut(hole_plan, depth: 12 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, height / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame bay_l = place(origin: [-depth / 2, 31.8 mm, height / 2 - 4.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bay_r = place(origin: [-depth / 2, -31.8 mm, height / 2 - 4.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

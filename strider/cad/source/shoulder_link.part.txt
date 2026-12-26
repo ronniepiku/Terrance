@@ -1,0 +1,51 @@
+partdown 3
+part "Shoulder link" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#3a3f49"
+  made by print(walls: 5, infill: 60)
+
+  // The origin is the shoulder's centre. The chest's motor turns the disc on its inside, and the ring holds the roll motor.
+  param motor_d = 57 mm "Diameter of the roll motor"
+  param wall = 3.4 mm in 3..5 mm "Wall round the motor"
+  param inside = 45.5 mm in 42..50 mm "Shoulder centre to the face on the chest's motor"
+
+  sketch ring_plan on yz(-39.6 mm) { ring = circle(d: motor_d + 2 * wall) }
+  ring = extrude(ring_plan, 54.6 mm)
+  sketch disc_plan on xz(inside) { disc = circle(d: 50 mm, center: [-4 mm, 0]) + circle(d: 46 mm) }
+  disc = extrude(disc_plan, inside - 22 mm, down: true)
+  soft_joint = fillet(edges(disc.sides, ring.sides, concave), 4 mm)
+  soft_ring = fillet(edges(ring.start, ring.sides, convex), 4 mm)
+  // A thick collar for the opening above the roll motor's socket.
+  sketch collar_plan on xy(20 mm) { collar = rect(21 mm, 30 mm, center: [-28.2 mm, 0], corner: 6 mm) }
+  collar = extrude(collar_plan, 14.6 mm)
+
+  // The roll motor goes in from the front. A floor at the back carries its screws.
+  sketch bore_plan on yz(20 mm) { bore = circle(d: motor_d + 0.4 mm) }
+  bore = cut(bore_plan, depth: 55.2 mm)
+  // The cup in front turns here.
+  sketch cup_plan on yz(40 mm) { room = circle(d: 66 mm) }
+  cup_room = cut(cup_plan, depth: 25 mm)
+  // The cup's skirt passes here when the arm swings in front of the chest.
+  sketch flat_plan on yz(40 mm) { flat = rect(26 mm, 60 mm, center: [-25.4 mm, -26 mm], corner: 3 mm) }
+  flat = cut(flat_plan, depth: 24.2 mm)
+  sketch vent_plan on yz(-20 mm) { vent = circle(d: 26 mm) }
+  vent = cut(vent_plan, depth: 30 mm)
+  // Four M3 screws through the floor hold the motor's back. Its thread is only 4 mm deep, so a longer screw would block.
+  sketch floor_screw_plan on yz(-20 mm) { holes = repeat(circle(d: 3.4 mm), at: ring(center: [0, 0], d: 38 mm, count: 4, start: 45 deg)) }
+  floor_screws = cut(floor_screw_plan, depth: 30 mm)
+  // The roll motor's plug goes in here, from above.
+  sketch plug_plan on xy(40 mm) { plug = rect(9 mm, 18 mm, center: [-28.2 mm, 0], corner: 3 mm) }
+  plug_way = cut(plug_plan, depth: 20 mm)
+  sketch screw_plan on xz(inside + 5 mm) { holes = repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 27 mm, count: 6, start: 30 deg)) }
+  screws = cut(screw_plan, depth: 24 mm)
+  // The screws go in from the room of the roll motor.
+  sketch head_plan on xz(inside - 7 mm) { heads = repeat(circle(d: 6.2 mm), at: ring(center: [0, 0], d: 27 mm, count: 6, start: 30 deg)) }
+  heads = cut(head_plan, depth: 16 mm)
+  sketch cable_plan on xz(inside + 5 mm) { hole = circle(d: 12 mm) }
+  cable_way = cut(cable_plan, depth: 26 mm)
+
+  frame pitch = place(origin: [0, -inside, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame roll = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, -inside, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame roll_motor = place(origin: [-9.2 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

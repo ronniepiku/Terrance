@@ -1,0 +1,218 @@
+{
+ "fl_knee": {
+  "motor": "J4340",
+  "stall_torque": 40.0,
+  "torque_limit": 30,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "fl_hip_pitch": {
+  "motor": "J4340",
+  "stall_torque": 40.0,
+  "torque_limit": 20,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "fl_hip_roll": {
+  "motor": "RS00",
+  "stall_torque": 14.0,
+  "torque_limit": 14.0,
+  "rated_torque": 5.0,
+  "no_load_speed": 29.688,
+  "rotor_inertia": 0.0015,
+  "drag": 0.3
+ },
+ "fr_knee": {
+  "motor": "J4340",
+  "stall_torque": 40.0,
+  "torque_limit": 30,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "fr_hip_pitch": {
+  "motor": "J4340",
+  "stall_torque": 40.0,
+  "torque_limit": 20,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "fr_hip_roll": {
+  "motor": "RS00",
+  "stall_torque": 14.0,
+  "torque_limit": 14.0,
+  "rated_torque": 5.0,
+  "no_load_speed": 29.688,
+  "rotor_inertia": 0.0015,
+  "drag": 0.3
+ },
+ "rl_knee": {
+  "motor": "J4340",
+  "stall_torque": 40.0,
+  "torque_limit": 30,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "rl_hip_pitch": {
+  "motor": "J4340",
+  "stall_torque": 40.0,
+  "torque_limit": 20,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "rl_hip_roll": {
+  "motor": "RS00",
+  "stall_torque": 14.0,
+  "torque_limit": 14.0,
+  "rated_torque": 5.0,
+  "no_load_speed": 29.688,
+  "rotor_inertia": 0.0015,
+  "drag": 0.3
+ },
+ "rr_knee": {
+  "motor": "J4340",
+  "stall_torque": 40.0,
+  "torque_limit": 30,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "rr_hip_pitch": {
+  "motor": "J4340",
+  "stall_torque": 40.0,
+  "torque_limit": 20,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "rr_hip_roll": {
+  "motor": "RS00",
+  "stall_torque": 14.0,
+  "torque_limit": 14.0,
+  "rated_torque": 5.0,
+  "no_load_speed": 29.688,
+  "rotor_inertia": 0.0015,
+  "drag": 0.3
+ },
+ "waist": {
+  "motor": "J4340",
+  "stall_torque": 40.0,
+  "torque_limit": 30,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "l_wrist": {
+  "motor": "STS3215",
+  "stall_torque": 2.9,
+  "torque_limit": 2.9,
+  "rated_torque": 1.0,
+  "no_load_speed": 4.241,
+  "rotor_inertia": 0.006,
+  "drag": 0.25
+ },
+ "l_elbow": {
+  "motor": "J4340P",
+  "stall_torque": 40.0,
+  "torque_limit": 16,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "l_shoulder_yaw": {
+  "motor": "EL05",
+  "stall_torque": 6.0,
+  "torque_limit": 6.0,
+  "rated_torque": 1.8,
+  "no_load_speed": 40.527,
+  "rotor_inertia": 0.001,
+  "drag": 0.12
+ },
+ "l_shoulder_roll": {
+  "motor": "RS00",
+  "stall_torque": 14.0,
+  "torque_limit": 14.0,
+  "rated_torque": 5.0,
+  "no_load_speed": 29.688,
+  "rotor_inertia": 0.0015,
+  "drag": 0.3
+ },
+ "l_shoulder_pitch": {
+  "motor": "J4340P",
+  "stall_torque": 40.0,
+  "torque_limit": 20,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "r_wrist": {
+  "motor": "STS3215",
+  "stall_torque": 2.9,
+  "torque_limit": 2.9,
+  "rated_torque": 1.0,
+  "no_load_speed": 4.241,
+  "rotor_inertia": 0.006,
+  "drag": 0.25
+ },
+ "r_elbow": {
+  "motor": "J4340P",
+  "stall_torque": 40.0,
+  "torque_limit": 16,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "r_shoulder_yaw": {
+  "motor": "EL05",
+  "stall_torque": 6.0,
+  "torque_limit": 6.0,
+  "rated_torque": 1.8,
+  "no_load_speed": 40.527,
+  "rotor_inertia": 0.001,
+  "drag": 0.12
+ },
+ "r_shoulder_roll": {
+  "motor": "RS00",
+  "stall_torque": 14.0,
+  "torque_limit": 14.0,
+  "rated_torque": 5.0,
+  "no_load_speed": 29.688,
+  "rotor_inertia": 0.0015,
+  "drag": 0.3
+ },
+ "r_shoulder_pitch": {
+  "motor": "J4340P",
+  "stall_torque": 40.0,
+  "torque_limit": 20,
+  "rated_torque": 12.0,
+  "no_load_speed": 10.556,
+  "rotor_inertia": 0.025,
+  "drag": 0.8
+ },
+ "neck_yaw": {
+  "motor": "STS3215",
+  "stall_torque": 2.9,
+  "torque_limit": 2.9,
+  "rated_torque": 1.0,
+  "no_load_speed": 4.241,
+  "rotor_inertia": 0.006,
+  "drag": 0.25
+ }
+}

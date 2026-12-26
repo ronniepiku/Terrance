@@ -1,0 +1,107 @@
+partdown 3
+part "Forearm" {
+  material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
+  color "#eceef2"
+  made by print(walls: 5, infill: 100)
+
+  // The origin is the elbow. The cover sits on the elbow motor. The wrist servo stands right behind it, close to the
+  // body, and turns the hand through a tube in two bearings.
+  param length = 180 mm in 170..220 mm "Elbow to wrist"
+  param cover = 8.3 mm in 5.5..9 mm "Thickness of the elbow cover"
+  param wall = 2.2 mm in 1.6..3 mm "Wall of the shell"
+  let outside = 29.2 mm + cover
+
+  // Seen from the side: a disc on the elbow that flows into a slim forearm.
+  sketch side_view on xz(-outside) {
+    disc = circle(d: 62 mm)
+    arm = path([-24 mm, -20 mm], line([24 mm, -20 mm]), spline([[23.5 mm, -60 mm], [20.5 mm, -110 mm], [18.5 mm, -160 mm], [18 mm, -length - 40 mm]]), line([-18 mm, -length - 40 mm]), spline([[-18.5 mm, -160 mm], [-20.5 mm, -110 mm], [-23.5 mm, -60 mm], [-24 mm, -20 mm]]))
+    // The cuff closes the back of the elbow and takes the sideways bending off the cover. The upper arm folds to the front.
+    cuff = path([0, 31 mm], spline([[-15 mm, 29 mm], [-28 mm, 21 mm], [-36.5 mm, 9 mm], [-38.6 mm, -4 mm], [-36 mm, -16 mm], [-29.5 mm, -27 mm], [-22 mm, -38 mm]]), line([0, -38 mm]), line([0, 31 mm]))
+    outline = round(disc + arm + cuff, 14 mm)
+  }
+  body = extrude(side_view, outside + 24 mm)
+  // Seen from the front: straight outside over the elbow, then slim down to the wrist.
+  sketch front_view on yz {
+    outline = path([outside, 40 mm], line([outside, -77.4 mm]), spline([[outside - 1.2 mm, -87.4 mm], [30.6 mm, -103.4 mm], [21.8 mm, -128 mm], [18.4 mm, -153 mm], [17.4 mm, -length]]), line([-17.4 mm, -length]), spline([[-18.2 mm, -150 mm], [-19.8 mm, -110 mm], [-22 mm, -70 mm], [-23 mm, -40 mm]]), line([-23 mm, 40 mm]), line([outside, 40 mm]))
+  }
+  tapered = cut(front_view, outside: true)
+  soft_edges = fillet(edges(body.start + tapered.walls, body.sides, convex), 5 mm)
+  hollow = shell(open: tapered.walls.near([0, 0, -length]), wall: wall)
+
+  // The cover is solid, and a wall round the elbow's room closes the tube.
+  sketch cover_plan on xz(-29.2 mm + 1 mm) { cover_disc = circle(d: 79 mm) & (circle(d: 62 mm) + rect(48 mm, 62 mm, center: [0, -31 mm]) + rect(40 mm, 80 mm, center: [-20 mm, 0])) }
+  cover_pad = extrude(cover_plan, cover + 1 mm, down: true)
+  sketch round_plan on xz(-29.2 mm) { round = circle(d: 79 mm) & (rect(80 mm, 50 mm, center: [0, -25 mm]) + rect(30 mm, 20 mm, center: [-35 mm, 0])) }
+  round_wall = extrude(round_plan, 53 mm)
+  // why: the upper arm lies here when the elbow is folded to carry something, so the corner is cut back and closed again.
+  sketch corner_wall_plan on xz(-28 mm) { corner_wall = path([12 mm, -29 mm], line([28 mm, -38.6 mm]), line([28 mm, -42.2 mm]), line([10 mm, -33 mm])) }
+  corner_wall = extrude(corner_wall_plan, 51.5 mm)
+  // Two shelves hold the wrist servo by its long sides. The lower one is also its floor.
+  sketch shelf_plan on xy(-47.4 mm) { shelf = rect(46.4 mm, 58.8 mm, center: [0, 7.3 mm], corner: 5 mm) }
+  upper_shelf = extrude(shelf_plan, 3 mm, down: true)
+  sketch floor_plan on xy(-75.4 mm) { floor = rect(44.4 mm, 57.6 mm, center: [0, 7.6 mm], corner: 5 mm) }
+  floor = extrude(floor_plan, 6.4 mm, down: true)
+  // The upper bearing sits in this plate, the lower one in the end.
+  sketch plate_plan on xy(-95.4 mm) { plate = rect(41.6 mm, 50 mm, center: [0, 5 mm], corner: 5 mm) }
+  bearing_plate = extrude(plate_plan, 7.6 mm, down: true)
+  sketch end_plan on xy(-length) { end = rect(36.2 mm, 34.6 mm, corner: 5 mm) }
+  end_block = extrude(end_plan, 9 mm)
+  // why: a thick rim replaces the wall that the servo's hatch takes away.
+  sketch rim_plan on yz { rim = path([60 mm, -34 mm], line([60 mm, -118 mm]), line([21.8 mm, -118 mm]), line([25.2 mm, -101.6 mm]), line([31 mm, -87 mm]), line([32 mm, -75 mm]), line([32 mm, -34 mm]), line([60 mm, -34 mm])) }
+  rim = extrude(rim_plan, 35.4 mm, both: true)
+  trimmed = cut(side_view, outside: true)
+  trimmed_too = cut(front_view, outside: true)
+
+  // Room for the upper arm's ring.
+  sketch room_plan on xz(33 mm) { room = circle(d: 70 mm) }
+  elbow_room = cut(room_plan, depth: 62.2 mm)
+  sketch corner_plan on xz(33 mm) { corner = path([12 mm, -27.3 mm], line([28 mm, -38.6 mm]), line([28 mm, -10 mm]), line([12 mm, -10 mm])) }
+  corner = cut(corner_plan, depth: 55 mm)
+  corner_root = fillet(edges(corner.floor, corner.walls, concave), 3 mm)
+  // why: a wedge in the corner between cover and cuff, where the bending would otherwise peel the layers apart.
+  sketch wedge_plan on xy { wedge = polygon([[35.6 mm, 30 mm], [35.6 mm, 23.6 mm], [29.2 mm, 30 mm]]) }
+  wedge = revolve(wedge_plan, axis: y)
+  trimmed_wedge = cut(side_view, outside: true)
+  // The cuff ends here, before it gets too thin to hold.
+  sketch cuff_end_plan on xz(30 mm) { cuff_end = rect(30 mm, 25 mm, center: [-35 mm, 25.5 mm]) }
+  cuff_end = cut(cuff_end_plan, depth: 59.2 mm)
+  sketch screw_plan on xz(-20 mm) { holes = repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 27 mm, count: 6)) }
+  screws = cut(screw_plan, depth: 30 mm)
+  sketch head_plan on xz(-outside + 2.4 mm) { heads = repeat(circle(d: 6 mm), at: ring(center: [0, 0], d: 27 mm, count: 6)) }
+  heads = cut(head_plan, depth: 10 mm)
+  sketch cable_plan on xy(-28 mm) { hole = slot(from: [-5 mm, 0], to: [5 mm, 0], width: 9 mm) }
+  cable_way = cut(cable_plan, depth: 14 mm)
+
+  // The servo and its coupler go in through the hatch on the outside. The hatch's tongue goes into the groove at the top.
+  sketch hatch_plan on xz(-29 mm) { hatch = rect(26.4 mm, 55.5 mm, center: [0, -67.6 mm], corner: 2 mm) }
+  hatch = cut(hatch_plan, depth: 60 mm)
+  sketch groove_plan on yz { groove = rect(2.6 mm, 6 mm, center: [30.9 mm, -39.8 mm]) }
+  groove = cut(groove_plan, both: true, depth: 20.6 mm)
+  sketch rebate_plan on yz { rebate = path([outside - 2.1 mm, -37 mm], line([outside - 2.1 mm, -77.4 mm]), spline([[outside - 3.3 mm, -87 mm], [28.6 mm, -102.6 mm]]), line([60 mm, -102.6 mm]), line([60 mm, -37 mm]), line([outside - 2.1 mm, -37 mm])) }
+  rebate = cut(rebate_plan, both: true, depth: 32.4 mm)
+  sketch servo_plan on xy(-46 mm) { servo = rect(25.1 mm, 60 mm, center: [0, 19.65 mm]) }
+  servo_room = cut(servo_plan, depth: 32.6 mm)
+  // The servo's two plugs stand here.
+  sketch plug_plan on xy(-36.6 mm) { plugs = rect(21 mm, 7.6 mm, center: [0, 14.05 mm], corner: 2 mm) }
+  plug_room = cut(plug_plan, depth: 11 mm)
+  sketch coupler_plan on xy(-78 mm) { coupler = circle(d: 23.4 mm) + rect(23.4 mm, 40 mm, center: [0, 20 mm]) }
+  coupler_room = cut(coupler_plan, depth: 17.4 mm)
+  sketch wire_plan on xy(-46 mm) { wires = rect(14 mm, 5 mm, center: [0, -15.7 mm], corner: 2 mm) }
+  wires = cut(wire_plan, depth: 60 mm)
+  upper_bearing = hole(bearing_plate.start, at: [0, 0], d: 19 mm, depth: 5 mm)
+  upper_step = hole(bearing_plate.start, at: [0, 0], d: 15 mm)
+  sketch lower_bearing_plan on xy(-length + 5 mm) { bearing = circle(d: 26 mm) }
+  lower_bearing = cut(lower_bearing_plan, depth: 10 mm)
+  sketch lower_step_plan on xy(-length + 12 mm) { step = circle(d: 21 mm) }
+  lower_step = cut(lower_step_plan, depth: 10 mm)
+  sketch hatch_screw_plan on xz(-14 mm) { hatch_screws = circle(d: 2.2 mm, center: [11 mm, -99.2 mm]) + circle(d: 2.2 mm, center: [-11 mm, -99.2 mm]) }
+  hatch_screws = cut(hatch_screw_plan, depth: 30 mm)
+
+  frame elbow = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, outside, -100 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame servo = place(origin: [0, 0, -78.7 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame horn = place(origin: [0, 0, -81.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing_u = place(origin: [0, 0, -97.9 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing_l = place(origin: [0, 0, -length + 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame wrist = place(origin: [0, 0, -length], z: [0, 0, -1], x: [1, 0, 0])
+}

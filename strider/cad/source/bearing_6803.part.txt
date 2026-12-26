@@ -1,0 +1,13 @@
+partdown 3
+part "Thin bearing 6803-2RS" {
+  // rough: outline only.
+  material "Steel"
+  mass 8 g
+  color "#aeb4bd"
+  bought
+  designation "6803-2RS, 17 x 26 x 5 mm"
+  // The origin is the middle of the bearing, on its axis.
+  sketch plan on xy(-2.5 mm) { rings = circle(d: 26 mm) - circle(d: 17 mm) }
+  body = extrude(plan, 5 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,50 @@
+partdown 3
+part "Head shell" {
+  material "PETG"
+  color "#eceef2"
+  made by print(walls: 3, infill: 0)
+
+  // The origin is the middle of the egg.
+  param r = 75 mm in 65..90 mm "Radius of the egg"
+  param wall = 1.6 mm in 1.2..2.4 mm "Wall"
+
+  sketch egg_plan on xz { half = path([0, r + 10 mm], arc([r, 10 mm], center: [0, 10 mm], way: cw), arc([r * 0.77, -r * 0.75], radius: r * 1.9, way: cw), arc([r * 0.42, -r * 1.06], radius: r * 0.55, way: cw), line([0, -r * 1.06])) }
+  egg = revolve(egg_plan, axis: y)
+  hollow = shell(open: egg.bottom, wall: wall)
+
+  // The opening for the dark window, which has the eyes and a camera behind it.
+  sketch window_plan on yz(90 mm) { window = rect(108 mm, 62 mm, center: [0, 10 mm], corner: 29 mm) }
+  window = cut(window_plan, depth: 90 mm)
+
+  // Room for the post when the head nods.
+  sketch way_plan on xy(-r * 1.06 + 8 mm) { way = circle(d: 61 mm) }
+  way = cut(way_plan, depth: 20 mm)
+
+  // Two webs across the head, joined by a short wall and a bar, make a socket for the nodding servo. It goes in from below,
+  // and four M2 x 6 screws hold its upper end.
+  let axis = -r * 1.06 + 22 mm
+  sketch web_plan on yz {
+    socket = rect(35.4 mm, 47.5 mm, center: [0, axis + 11.3 mm])
+    arms = path([-60.4 mm, -46 mm], line([60.4 mm, -46 mm]), line([65.8 mm, -31 mm]), line([-65.8 mm, -31 mm]), line([-60.4 mm, -46 mm]))
+    ways = rect(16 mm, 7 mm, center: [0, axis + 26 mm], corner: 3 mm)
+    web = round(socket + arms, 4 mm) - ways
+  }
+  front_web = extrude(web_plan, 1.8 mm, from: 12.6 mm)
+  back_web = extrude(web_plan, 1.8 mm, from: -14.4 mm)
+  sketch wall_plan on xy(axis + 35 mm) { wall_front = rect(27 mm, 2.9 mm, center: [0, 16.85 mm]) }
+  short_wall = extrude(wall_plan, 21 mm, down: true)
+  sketch bar_plan on xy(axis + 36 mm) { bar = rect(27 mm, 2.2 mm, center: [0, -17.5 mm]) }
+  bar = extrude(bar_plan, 5.6 mm, down: true)
+  // The servo's gear cover slides up in this groove.
+  sketch groove_plan on xy(axis + 36 mm) { groove = rect(14.6 mm, 2.6 mm, center: [0, 15.4 mm]) }
+  groove = cut(groove_plan, depth: 24 mm)
+  sketch left_screw_plan on xz(-14 mm) { left_screws = circle(d: 2.3 mm, center: [10.25 mm, axis + 29 mm]) + circle(d: 2.3 mm, center: [-10.25 mm, axis + 29 mm]) }
+  left_screws = cut(left_screw_plan, depth: 30 mm)
+  sketch right_screw_plan on xz(44 mm) { right_screws = circle(d: 2.3 mm, center: [10.25 mm, axis + 32.8 mm]) + circle(d: 2.3 mm, center: [-10.25 mm, axis + 32.8 mm]) }
+  right_screws = cut(right_screw_plan, depth: 30 mm)
+
+  frame nod = place(origin: [0, 0, axis], z: [0, 1, 0], x: [1, 0, 0])
+  frame servo = place(origin: [0, 15.7 mm, axis], z: [0, 1, 0], x: [1, 0, 0])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame neck = place(origin: [0, 0, -r * 1.06], z: [0, 0, -1], x: [1, 0, 0])
+}

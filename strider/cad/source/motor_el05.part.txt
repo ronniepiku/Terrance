@@ -1,0 +1,28 @@
+partdown 3
+part "RobStride EduLite 05 motor" {
+  // Sizes from the maker's CAD file and the manual of 13 July 2026. Its socket stands 0.6 mm out of the side, which isn't drawn.
+  material "Motor mix" (density: 3341 kg/m3)
+  mass 242 g
+  color "#5b616b"
+  bought
+  designation "RobStride EduLite 05"
+
+  param d = 46 mm "Diameter"
+  param length = 43.8 mm "Length of the body, without the output's lip"
+
+  // The body lies along Y, and the output faces +Y.
+  sketch body_plan on xz(-23.3 mm) { disc = circle(d: d) }
+  body = extrude(body_plan, length)
+  sketch output_plan on xz(-23.3 mm) { ring = circle(d: 30 mm) }
+  output = extrude(output_plan, 0.2 mm, down: true)
+  soft_ends = fillet(edges(body.sides, body.start + body.end, convex), 1 mm)
+  bolts = hole(output.end, at: ring(center: [0, 0], d: 24 mm, count: 6), d: 3.3 mm, depth: 3 mm)
+  // Three steel pins, 4 mm thick, stand 3 mm out of the output on a 17.7 mm circle. They turn with the crank, so they are left out here.
+  front_screws = hole(body.start, at: ring(center: [0, 0], d: 41.5 mm, count: 8, start: 22.5 deg), d: 2.5 mm, depth: 6 mm)
+  back_screws = hole(body.end, at: ring(center: [0, 0], d: 38.5 mm, count: 4, start: 53 deg), d: 2.5 mm, depth: 8 mm)
+  // One socket for power and data lies in the side, near the back.
+  sketch socket_plan on yz(-d / 2 + 4 mm) { socket = rect(7 mm, 18 mm, center: [-11 mm, 0]) }
+  socket = cut(socket_plan, depth: 6 mm)
+
+  frame middle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,42 @@
+partdown 3
+part "Feetech STS3215 servo" {
+  // rough: outline only, with its real seats and holes. Sizes from the model in github.com/TheRobotStudio/SO-ARM100.
+  material "Servo mix" (density: 1410 kg/m3)
+  mass 55 g
+  color "#2b2e35"
+  bought
+  designation "Feetech STS3215, 12 V, 30 kg-cm"
+  // The output faces +Z. The origin is on its axis, 2.5 mm below the horn's face, and the long end points to -Y.
+  sketch plan on xy(-1.8 mm) { case = rect(24.8 mm, 45.4 mm, center: [0, -12.5 mm], corner: 2 mm) }
+  case = extrude(plan, 28.8 mm, down: true)
+  // The raised ends of the case carry the screws. A gear cover stands out in front, and a box at the back.
+  sketch front_plan on xy(-0.3 mm) { front = rect(24.6 mm, 29.6 mm, center: [0, -20.1 mm], corner: 2 mm) }
+  front = extrude(front_plan, 2 mm, down: true)
+  sketch cover_plan on xy(0.8 mm) { cover = rect(14 mm, 26.3 mm, center: [0, -21.65 mm], corner: 2 mm) }
+  cover = extrude(cover_plan, 2 mm, down: true)
+  sketch back_plan on xy(-30 mm) { back = rect(24.6 mm, 29.6 mm, center: [0, -20.1 mm], corner: 2 mm) }
+  back = extrude(back_plan, 2.1 mm, down: true)
+  sketch box_plan on xy(-31 mm) { box = rect(18.4 mm, 13.4 mm, center: [0, -23.2 mm], corner: 1 mm) }
+  box = extrude(box_plan, 2.9 mm, down: true)
+  // Two plugs stand here. Their height is assumed.
+  sketch plug_plan on xy(-30.6 mm) { plugs = rect(7.6 mm, 4.9 mm, center: [5.2 mm, -14.05 mm]) + rect(7.6 mm, 4.9 mm, center: [-5.2 mm, -14.05 mm]) }
+  plugs = extrude(plug_plan, 9.5 mm, down: true)
+  // The horn, and the idler on the other side.
+  sketch neck_plan on xy(-1.9 mm) { neck = circle(d: 9 mm) }
+  neck = extrude(neck_plan, 2 mm)
+  sketch horn_plan on xy { horn = circle(d: 20 mm) }
+  horn = extrude(horn_plan, 2.5 mm)
+  sketch idler_plan on xy(-30.5 mm) { idler = circle(d: 20 mm) }
+  idler = extrude(idler_plan, 3.4 mm, down: true)
+  // M3 threads on a 14 mm circle in the horn and the idler, and holes for M2 screws in the case.
+  sketch horn_screw_plan on xy(2.5 mm) { horn_screws = repeat(circle(d: 2.5 mm), at: [[4.95 mm, 4.95 mm], [-4.95 mm, 4.95 mm], [-4.95 mm, -4.95 mm], [4.95 mm, -4.95 mm]]) }
+  horn_screws = cut(horn_screw_plan, depth: 2.5 mm)
+  sketch idler_screw_plan on xy(-31.8 mm) { idler_screws = repeat(circle(d: 2.5 mm), at: [[4.95 mm, 4.95 mm], [-4.95 mm, 4.95 mm], [-4.95 mm, -4.95 mm], [4.95 mm, -4.95 mm]]) }
+  idler_screws = cut(idler_screw_plan, depth: 5 mm)
+  sketch front_screw_plan on xy(2 mm) { front_screws = repeat(circle(d: 1.6 mm), at: [[10.25 mm, -8.3 mm], [-10.25 mm, -8.3 mm], [10.25 mm, -29 mm], [-10.25 mm, -29 mm]]) }
+  front_screws = cut(front_screw_plan, depth: 7 mm)
+  sketch back_screw_plan on xy(-27.5 mm) { back_screws = repeat(circle(d: 1.6 mm), at: [[10.25 mm, -8.3 mm], [-10.25 mm, -8.3 mm], [10.25 mm, -32.8 mm], [-10.25 mm, -32.8 mm]]) }
+  back_screws = cut(back_screw_plan, depth: 10 mm)
+  frame output = place(origin: [0, 0, 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame axis_top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
