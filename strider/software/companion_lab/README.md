@@ -49,8 +49,10 @@ isaaclab train --rl_library rsl_rl --task Companion-Strider-Stairs --num_envs 40
 ## Watch and score
 
 ```
-isaaclab play --rl_library rsl_rl --task Companion-Strider-Stairs --viz newton physics=newton_mjwarp
+isaaclab play --rl_library rsl_rl --task Companion-Strider-Exam-Steep-Up --num_envs 1 --viz newton physics=newton_mjwarp env.scene.terrain.terrain_generator.num_rows=1 env.scene.terrain.terrain_generator.num_cols=1
 ```
+
+The last two settings give one staircase in front of the camera. Without them the floor is a grid of tiles, and the camera can start where there is no robot, so you see an empty floor. Use them for watching, not for training. To watch a training run, add `--viz newton --max_visible_envs 64 "env.viewer.eye=[0.0,-30.0,22.0]"` to its command.
 
 This takes the newest stair policy by itself, and saves it as `policy.onnx` and `policy.pt` in the `exported` folder of its run, ready for the robot's computer. For an older one, add `--checkpoint` and the path of its `model_….pt` file under `logs/rsl_rl`.
 
