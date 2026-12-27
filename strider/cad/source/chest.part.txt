@@ -77,6 +77,15 @@ part "Chest" {
   // Two screws hold the electronics tray. Vents above them let the computer's warm air out, clear of Strider's battery case.
   sketch tray_plan on yz(-20 mm) { holes = repeat(circle(d: 3.4 mm), at: [[-30 mm, -25 mm], [30 mm, -25 mm]]) }
   tray_holes = cut(tray_plan, depth: 60 mm)
+  // Four pads take the battery case. An M3 heat-set insert, 5.7 mm long, goes into each from behind.
+  sketch high_pad_plan on yz(-59.6 mm) { pads = circle(d: 9 mm, center: [50 mm, -55 mm]) + circle(d: 9 mm, center: [-50 mm, -55 mm]) }
+  high_pads = extrude(high_pad_plan, 8 mm)
+  sketch low_pad_plan on yz(-55 mm) { pads = circle(d: 9 mm, center: [50 mm, -145 mm]) + circle(d: 9 mm, center: [-50 mm, -145 mm]) }
+  low_pads = extrude(low_pad_plan, 8 mm)
+  sketch high_insert_plan on yz(-53.1 mm) { inserts = circle(d: 4 mm, center: [50 mm, -55 mm]) + circle(d: 4 mm, center: [-50 mm, -55 mm]) }
+  high_inserts = cut(high_insert_plan, depth: 10 mm)
+  sketch low_insert_plan on yz(-48.5 mm) { inserts = circle(d: 4 mm, center: [50 mm, -145 mm]) + circle(d: 4 mm, center: [-50 mm, -145 mm]) }
+  low_inserts = cut(low_insert_plan, depth: 10 mm)
   sketch vent_plan on yz(-20 mm) { vents = repeat(slot(from: [-9 mm, 0], to: [9 mm, 0], width: 3 mm), at: grid(center: [0, -3 mm], count: [2, 6], step: [62 mm, 6 mm])) }
   vents = cut(vent_plan, depth: 60 mm)
 

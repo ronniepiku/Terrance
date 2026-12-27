@@ -2,7 +2,7 @@ partdown 3
 part "Battery case" {
   material "PETG"
   color "#0d0e11"
-  made by print(walls: 3, infill: 10)
+  made by print(walls: 5, infill: 10)
 
   // Two separate packs drop in from above and rest on the floor. A soft cap snaps over the rim and holds them in a fall.
   // The origin is the middle of the case's flat front.
@@ -19,6 +19,25 @@ part "Battery case" {
   hollow = shell(open: body.end, wall: wall)
   sketch rib_plan on xy(-height / 2 + 1 mm) { rib = rect(depth - 2 * wall + 0.4 mm, wall, center: [-depth / 2, 0]) }
   rib = extrude(rib_plan, height - 16 mm)
+  // Four M3 x 8 screws hold the case to the pads on the chest's back. Their heads sink below the packs.
+  // why: strips stiffen the front wall, because the screws pull on it when the robot falls. Print with 5 walls, so that the seats are solid.
+  let screw_low = -33.6 mm
+  let screw_high = 56.4 mm
+  sketch strip_plan on yz(-1.5 mm) { strips = rect(20 mm, 130 mm, center: [47 mm, 1 mm]) + rect(20 mm, 130 mm, center: [-47 mm, 1 mm]) }
+  strips = extrude(strip_plan, 3.4 mm)
+  sketch high_seat_plan on yz(-1.6 mm) { seats = circle(d: 13 mm, center: [50 mm, screw_high]) + circle(d: 13 mm, center: [-50 mm, screw_high]) }
+  high_seats = extrude(high_seat_plan, 4 mm)
+  sketch low_seat_plan on yz(-1.6 mm) { seats = circle(d: 13 mm, center: [50 mm, screw_low]) + circle(d: 13 mm, center: [-50 mm, screw_low]) }
+  low_seats = extrude(low_seat_plan, 8.6 mm)
+  sketch high_head_plan on yz(0 mm) { heads = circle(d: 6.2 mm, center: [50 mm, screw_high]) + circle(d: 6.2 mm, center: [-50 mm, screw_high]) }
+  high_heads = cut(high_head_plan, depth: 8 mm)
+  sketch low_head_plan on yz(4.6 mm) { heads = circle(d: 6.2 mm, center: [50 mm, screw_low]) + circle(d: 6.2 mm, center: [-50 mm, screw_low]) }
+  low_heads = cut(low_head_plan, depth: 12 mm)
+  sketch case_screw_plan on yz(20 mm) { holes = repeat(circle(d: 3.4 mm), at: [[50 mm, screw_low], [-50 mm, screw_low], [50 mm, screw_high], [-50 mm, screw_high]]) }
+  case_screws = cut(case_screw_plan, depth: 25 mm)
+  // A screwdriver reaches the screws through these holes in the back.
+  sketch driver_plan on yz(-40 mm) { ways = repeat(circle(d: 7 mm), at: [[50 mm, screw_low], [-50 mm, screw_low], [50 mm, screw_high], [-50 mm, screw_high]]) }
+  driver_ways = cut(driver_plan, depth: 20 mm)
   // A finger pushes a pack up through the hole below it. The holes also let water and warm air out.
   sketch hole_plan on xy(-height / 2 + 6 mm) { holes = circle(d: 22 mm, center: [-depth / 2, 31.8 mm]) + circle(d: 22 mm, center: [-depth / 2, -31.8 mm]) }
   push_holes = cut(hole_plan, depth: 12 mm)

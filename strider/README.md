@@ -1,6 +1,6 @@
 # Strider 3: CAD, software and training files
 
-Strider is a two-legged companion robot with two arms, 1.12 m tall and 13.8 kg. This folder holds everything needed to
+Strider is a two-legged companion robot with two arms, 1.12 m tall and 13.9 kg. This folder holds everything needed to
 change it, make it and train it. Nothing has been built yet, and every result comes from calculation and simulation.
 
 **Use this set and not the first one of 25 December, 10:05.** The motors and servos had wrong sizes and screw holes there.
@@ -16,12 +16,14 @@ See [Corrected since the first package](#corrected-since-the-first-package).
 | `cad/print/` | 14 plates for a printer with a 256 mm bed, sorted by material |
 | `cad/parts.csv` | Every part: how many, material, weight, files and print plate |
 | `cad/source/` | The design as it was written: one text file per part, with every size and what it is for |
+| `fea/` | The stress test: results, limits and the files as they were before it. [Guide](fea/README.md) |
 | `software/` | The training package, the MuJoCo model and the calculations. [Guide](software/README.md) |
 
 The GitHub repository holds everything but the files that are too large for it: `strider.FCStd`, `strider_whole.step` and
-the folders `cad/step/` and `cad/print/`. They are in the project's files, in `concepts/strider/`.
+the folders `cad/step/` and `cad/print/`, and the pictures, STEP files and backup in `fea/`. They are in the project's files, in `concepts/strider/`.
 
 The same robot in a browser, with sliders for its sizes and joints (private link): https://claude.ai/artifact/Kf6A6QEGd1aicAZcnFDYH8.
+It still shows the parts from before the stress test.
 Why every part is the way it is (private link): https://claude.ai/artifact/HZ1ws3AG9H4gno7HTaCeTh.
 
 ## Before you spend money
@@ -129,7 +131,7 @@ I also changed several at once in the whole robot, and every part was built agai
 - All motor diameters and all screw circles.
 
 A longer thigh or shin also needs new push rods, plates and cables, a new weight in the simulation and new training. The
-rods and plates in this file follow by themselves. The strength was estimated only for the sizes as drawn.
+rods and plates in this file follow by themselves. The stress test holds only for the sizes as drawn.
 
 These did not build:
 
@@ -205,8 +207,9 @@ AutoCAD](https://autodesk.com/support/technical/article/Importing-a-STEP-file-in
 - **Print** the files in `cad/print/`. Each one sets the walls, infill and supports of its parts, for slicers such as
   OrcaSlicer and PrusaSlicer. Check them against `cad/parts.csv` when you open it, and choose your own profile for the
   material. PA12-CF must be dry, and needs a hardened nozzle and an enclosed printer.
-- **Look at each printed leg part before you use it.** My strength estimates are for a good print. A badly bonded thigh
-  would break at 0.84 times the load that I checked it with, which is a hard step on one leg.
+- **Look at each printed leg part before you use it.** The [stress test](fea/README.md) is for a good print. If the layers
+  bond at only 40 % of the material's strength, the legs break in a stumble.
+- **Print the neck post standing on its front**, as it lies in plate 5. Upright, the layers part at the roots of its cheeks.
 - The soles and the neck are drawn for soft TPU (85A) and the other rubber parts for 95A, but plate 10 holds both. In
   the slicer, delete the ones that don't match the spool, and slice that plate twice. Plate 11 is all 95A.
 - **Cut** the files in `cad/dxf/`. Layer CUT is the outline and layer HOLES the holes. Left and right plates are the
@@ -269,7 +272,22 @@ longer screws there. The case has plain holes for self-tapping M2 screws, near t
 | Grip | Horn, on the grip crank | 4 × M3 × 5 | **Before** the servo goes into the palm |
 | | Case, in the palm | 4 × M2 × 10, each with a 3 mm spacer | The spacers go between the palm and the servo's back. The screws go in from the wrist side, **before** the hand goes onto the forearm |
 
-Plug in the servo's cable before you close its seat. It leaves the palm through the wrist tube.
+Plug in the servo's cable before you close its seat. It leaves the palm through the wrist tube. The tube has one 5 mm hole
+for it, so thread the wires first and crimp the plugs after that.
+
+The heads of the screws in the neck post's cheeks sit 2 mm deep in the plastic, so the same M3 × 6 screws still fit.
+
+## Which screws hold the battery case
+
+Four M3 × 8 screws hold the case to four pads on the chest's back, 50 mm to the left and right of the middle.
+
+1. Melt an M3 heat-set insert, at most 5.7 mm long, into the 4 mm hole of each pad. Do this before the chest is assembled.
+2. Take the battery packs out and hold the case against the pads.
+3. Put each screw through the 7 mm hole in the back of the case, with a long 2.5 mm hex key. The heads must be at most
+   6 mm wide. They end up below the inner face, clear of the packs.
+
+The screws hold the case and both packs, about 1.5 kg, at 20 times gravity with a safety factor of 1.96 or more. The inserts'
+own pull-out strength is not part of that number: pull one out of a test print first.
 
 ## When you change something
 
@@ -281,6 +299,22 @@ The other files don't follow by themselves. These are then out of date:
 | A flat plate | Export it with the macro and send the new DXF file to the cutting shop |
 | A length, or the weight of a part | Put it in the simulation, see [the software guide](software/README.md#when-you-change-the-robot), and train again |
 | A motor | The same, and check its driver limits in the report |
+
+## Changed after the stress test, 27 December 2026
+
+`fea/before/` holds the files as they were before.
+
+| Part | What is new |
+| --- | --- |
+| Neck post | Cheeks 5.2 mm thick and wider at their roots, a thicker deck, and another way to print it |
+| Head shell | The webs beside the nodding servo are 3.2 mm thick and reach further into the shell. Print it with 4 walls |
+| Neck | 27 mm tall in place of 30 mm |
+| Wrist tube | One 5 mm hole in place of the slot |
+| Grip links | Wider, still 4 mm thick |
+| Battery case | Four seats for screws and two strips on its front wall. Print it with 5 walls and with support |
+| Chest | Four pads on its back, with holes for heat-set inserts |
+
+They add 54 g, so the CAD now shows 13.89 kg. The simulation and the training package still have 13.84 kg.
 
 ## Corrected since the first package
 
@@ -306,7 +340,7 @@ tube, palm, neck post, neck and head shell.
 - Every motor has an opening for its plug, and a key reaches every screw in the list above.
 - The shoulder pitch motors now sit against the arms. There was a gap of 15 mm.
 - In the thigh, the wall round the hip motor joins the inner cheek. It stopped 0.7 mm short of it.
-- The simulation and the training package have the new weights. Strider weighs 13.84 kg there and in the CAD, and it was
+- The simulation and the training package have the new weights. Strider weighs 13.84 kg there, and it was
   13.70 kg. Start from this version of `software/`, not from the first one.
 - In the stair simulation Strider now climbs with higher hips and with its weight nearer to its ankles. With the old
   posture a shin could catch the next step on steep stairs, and the ankle motors ran hotter. With more than 2 kg in its
