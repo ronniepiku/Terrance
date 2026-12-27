@@ -27,5 +27,8 @@ jobs:
         run: python check_usd.py
       - name: Quick checks
         run: python -m unittest
+      - name: The offline memory budget still holds
+        run: python -m unittest
+        working-directory: strider/software/onboard
       - name: The stored models are up to date
         run: git diff --exit-code -- ..
