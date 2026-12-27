@@ -1,7 +1,7 @@
 partdown 3
 part "Hip yaw link" {
   material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
-  color "#eceef2"
+  color "#0d0e11"
   made by print(walls: 4, infill: 100)
 
   // The origin is the hip's centre, where the roll and pitch axes meet. The yaw axis runs behind it.

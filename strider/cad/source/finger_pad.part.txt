@@ -1,7 +1,7 @@
 partdown 3
 part "Finger pad" {
   material "TPU 95A" (density: 1210 kg/m3, modulus: 26 MPa, poisson: 0.48, yield: 20 MPa)
-  color "#e8682f"
+  color "#7a0a10"
   made by print(walls: 3, infill: 40)
 
   // Drawn in the finger's own place, so the origin is the finger's pivot.

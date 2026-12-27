@@ -24,7 +24,7 @@ assembly "Upper body" {
   use head = part("head_shell.part")
   use visor = part("visor.part")
   use eye_l = part("eye.part")
-  use eye_r = part("eye.part")
+  use eye_r = part("eye.part", mirror: xz)
 
   joint light_seat = fixed(chest.light, light.back, same_way: true)
   joint stop_seat = fixed(chest.stop, stop.seat, same_way: true)
@@ -40,6 +40,6 @@ assembly "Upper body" {
   joint nodding = revolute(post.nod, head.nod, same_way: true, limit: -25..30 deg, at: nod)
   joint nod_servo_seat = fixed(head.servo, nod_servo.axis_top, same_way: true)
   joint visor_seat = fixed(head.middle, visor.middle, same_way: true)
-  joint eye_l_seat = fixed(visor.eye_l, eye_l.back, same_way: true)
-  joint eye_r_seat = fixed(visor.eye_r, eye_r.back, same_way: true)
+  joint eye_l_seat = fixed(visor.middle, eye_l.middle, same_way: true)
+  joint eye_r_seat = fixed(visor.middle, eye_r.middle, same_way: true)
 }

@@ -1,7 +1,7 @@
 partdown 3
 part "Ankle crank" {
   material "6061-T6"
-  color "#3a3f49"
+  color "#7a0a10"
   made by waterjet
   or made by laser
 

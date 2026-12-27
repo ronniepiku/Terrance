@@ -42,6 +42,27 @@ Why every part is the way it is (private link): https://claude.ai/artifact/HZ1ws
 3. Print one finger and one shoulder cup before the large parts, to set your printer's fit. An EduLite 05 has to slide
    into the cup.
 
+## Colours and lights
+
+Strider is black, with red accents and red slanted eyes (chosen on 27 December).
+
+| Colour | Parts | How |
+| --- | --- | --- |
+| Black | All other printed parts | Black PA12-CF, PETG and TPU |
+| Red | Eyes (`eye_left`, `eye_right`) | Translucent red filament, glued inside the visor |
+| Red | Shoulder cups | Red PA-CF, or paint |
+| Red | Finger pads | Red TPU 95A |
+| Red | Ankle cranks | Red anodising, or paint |
+| Red on yellow | Emergency stop button | As before. Don't paint it black |
+
+- **The print plates are sorted by material, not by colour.** When you open one, delete the red parts and print them
+  from the red spool, or the other way round.
+- **Lights:** a red LED goes behind each eye. The V on the chest is two 2 mm red LED filaments that lie on the surface,
+  each with its ends through two small holes. The LEDs, filaments, wiring and driver are not drawn and not in the cost
+  list.
+- Black shells get hotter in the sun than white ones. PETG can soften in the heat, so keep the robot out of hot cars and
+  long direct sun.
+
 ## Change the design in FreeCAD
 
 Open `cad/freecad/strider.FCStd` in FreeCAD 1.1. The tree on the left holds:
@@ -54,7 +75,7 @@ Open `cad/freecad/strider.FCStd` in FreeCAD 1.1. The tree on the left holds:
 | `Pose` | The angle of every joint, with the names and signs of the simulation |
 | `Pose_linkages` | Follows by itself. A gap above 0 means that the ankle can't reach that angle |
 | `Weights` | What each part and the whole robot weigh now |
-| `Parts (change them here)` | The sketches, extrusions, cuts and roundings of every part |
+| `Parts (change them here)` | The sketches, extrusions, cuts and roundings of every part. The two eyes are plain solids |
 | `Bought parts (simplified solids)` | Motors, servos, bearings, battery and boards. They have no features |
 | `Strider` | The robot, with every piece on its joint. Right-hand parts are mirror images and follow by themselves |
 

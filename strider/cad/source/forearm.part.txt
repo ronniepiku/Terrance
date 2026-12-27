@@ -1,7 +1,7 @@
 partdown 3
 part "Forearm" {
   material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
-  color "#eceef2"
+  color "#0d0e11"
   made by print(walls: 5, infill: 100)
 
   // The origin is the elbow. The cover sits on the elbow motor. The wrist servo stands right behind it, close to the

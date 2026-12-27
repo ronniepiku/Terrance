@@ -1,7 +1,7 @@
 partdown 3
 part "Forearm hatch" {
   material "PETG"
-  color "#eceef2"
+  color "#0d0e11"
   made by print(walls: 4, infill: 100)
 
   // Drawn in the forearm's own place, so the origin is the elbow. A tongue hooks in at the top and two screws hold the bottom.

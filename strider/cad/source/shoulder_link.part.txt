@@ -1,7 +1,7 @@
 partdown 3
 part "Shoulder link" {
   material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
-  color "#3a3f49"
+  color "#15161a"
   made by print(walls: 5, infill: 60)
 
   // The origin is the shoulder's centre. The chest's motor turns the disc on its inside, and the ring holds the roll motor.

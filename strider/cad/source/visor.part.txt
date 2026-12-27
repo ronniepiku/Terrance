@@ -1,7 +1,7 @@
 partdown 3
 part "Visor" {
   material "PETG"
-  color "#14161b"
+  color "#0b0c0f"
   made by print(walls: 2, infill: 0)
   or made by thermoform, material "Smoked PETG sheet" (density: 1270 kg/m3)
 
@@ -15,9 +15,12 @@ part "Visor" {
   window = cut(window_plan, outside: true)
   sketch back_plan on yz { back = rect(200 mm, 200 mm) }
   front_only = cut(back_plan, depth: 100 mm)
-  sketch eye_plan on yz { eyes = ellipse(15.4 mm, 24.4 mm, center: [22 mm, 12 mm]) + ellipse(15.4 mm, 24.4 mm, center: [-22 mm, 12 mm]) }
+  // why: the user chose slanted, glaring eyes (27 December). Each opening takes the lens of eye.part, 0.15 mm larger all round.
+  sketch eye_plan on yz {
+    left = offset(polygon([[7 mm, -7 mm], [20 mm, -4 mm], [36 mm, 6 mm], [44 mm, 11.5 mm], [44 mm, 13 mm], [36 mm, 12 mm], [20 mm, 5 mm], [7 mm, -3 mm]]), 0.15 mm)
+    right = offset(polygon([[-7 mm, -7 mm], [-20 mm, -4 mm], [-36 mm, 6 mm], [-44 mm, 11.5 mm], [-44 mm, 13 mm], [-36 mm, 12 mm], [-20 mm, 5 mm], [-7 mm, -3 mm]]), 0.15 mm)
+    eyes = left + right
+  }
   eye_holes = cut(eye_plan, both: true, depth: 300 mm)
-  frame eye_l = place(origin: [69.6 mm, 22 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
-  frame eye_r = place(origin: [69.6 mm, -22 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
   frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,7 +1,7 @@
 partdown 3
 part "Battery case" {
   material "PETG"
-  color "#eceef2"
+  color "#0d0e11"
   made by print(walls: 3, infill: 10)
 
   // Two separate packs drop in from above and rest on the floor. A soft cap snaps over the rim and holds them in a fall.

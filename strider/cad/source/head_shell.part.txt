@@ -1,7 +1,7 @@
 partdown 3
 part "Head shell" {
   material "PETG"
-  color "#eceef2"
+  color "#0d0e11"
   made by print(walls: 3, infill: 0)
 
   // The origin is the middle of the egg.

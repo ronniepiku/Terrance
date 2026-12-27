@@ -1,7 +1,7 @@
 partdown 3
 part "Thigh plate" {
   material "Carbon fibre plate" (density: 1550 kg/m3, modulus: 50 GPa, poisson: 0.3, yield: 250 MPa)
-  color "#262a31"
+  color "#121316"
   made by cnc_router
 
   // Lies on the outer side of the thigh. It takes the hip motor's torque, so that no plastic sits under those screws.

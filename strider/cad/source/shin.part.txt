@@ -1,7 +1,7 @@
 partdown 3
 part "Shin" {
   material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
-  color "#eceef2"
+  color "#0d0e11"
   made by print(walls: 6, infill: 100)
 
   // One shell, printed with the inner side down. The shin plate closes it and carries the knee motor's torque.

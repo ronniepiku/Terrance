@@ -1,7 +1,7 @@
 partdown 3
 part "Hip roll link" {
   material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
-  color "#3a3f49"
+  color "#15161a"
   made by print(walls: 4, infill: 100)
 
   // The origin is the hip's centre. The roll motor turns the block, and the pitch motor sits in the ring.
