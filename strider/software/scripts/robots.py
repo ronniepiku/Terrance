@@ -56,7 +56,17 @@ class Arms:
 
 @dataclass(frozen=True)
 class StriderSpec:
-    arms: Arms = Arms()
+    # Masses from the complete CAD of 27 December 2026, with every screw, cable, board and seal. They total 14.38 kg.
+    arms: Arms = Arms(
+        shoulder_link=0.086,
+        shoulder_cup=0.125,
+        upper_arm=0.144,
+        forearm=0.172,
+        hand=0.205,
+        head=0.230,
+        chest=0.446,
+        computer=0.450,
+    )
     thigh: float = 0.205
     shin: float = 0.29
     ankle_height: float = 0.055
@@ -70,7 +80,7 @@ class StriderSpec:
     horn: float = 0.036  # lever on the foot, seen from the side
     rods: float = 0.035  # each rod beside the middle of the foot
     level: float = 8.0  # degrees the toes point up when crank and lever stand level
-    battery: tuple = (-0.085, 0.0, 0.199)  # middle of the two packs, above the hips
+    battery: tuple = (-0.094, 0.0, 0.199)  # middle of the two packs, above the hips
     drives: dict = field(
         default_factory=lambda: {
             "hip_yaw": Drive("RS00"),
@@ -80,18 +90,18 @@ class StriderSpec:
             "ankle": Drive("EL05", ratio=1.5, count=2),  # the ratio is horn / crank
         }
     )
-    pack: float = 0.70  # one of two battery packs, kg
-    battery_case: float = 0.152  # with its soft cap
-    pelvis: float = 0.351
-    power: float = 0.45  # fuses, ideal diodes, brake chopper, CAN, safety controller and the cables of both legs
+    pack: float = 0.73  # one of two battery packs, kg
+    battery_case: float = 0.176  # with its soft cap
+    pelvis: float = 0.423
+    power: float = 0.515  # board frame with all boards, contactor, fan, speaker and the cables in the body
     camera: float = 0.10
-    yaw_link: float = 0.239  # with the big double row bearing of the yaw axis
-    roll_link: float = 0.104
-    thigh_structure: float = 0.2755  # shell, carbon plate, bearing and screws
-    shin_structure: float = 0.2865
+    yaw_link: float = 0.267  # with the big double row bearing of the yaw axis
+    roll_link: float = 0.124
+    thigh_structure: float = 0.288  # shell, carbon plate, bearing and screws
+    shin_structure: float = 0.288
     ankle_linkage: float = 0.0644  # cranks and rods
-    ankle_cross: float = 0.045  # with its two screws and plain bearings
-    foot: float = 0.160
+    ankle_cross: float = 0.050  # with its two screws and plain bearings
+    foot: float = 0.154
 
 
 @dataclass(frozen=True)
@@ -397,7 +407,7 @@ def strider(spec=StriderSpec()):
         Part("left battery", spec.pack, (x, 0.032, z), (0.020, 0.030, 0.073), "battery"),
         Part("right battery", spec.pack, (x, -0.032, z), (0.020, 0.030, 0.073), "battery"),
         Part("battery case", spec.battery_case, (x, 0, z), (0.022, 0.060, 0.070)),
-        Part("power board and cables", spec.power, (-0.005, 0, 0.115), (0.03, 0.04, 0.03), "electronics"),
+        Part("power board and cables", spec.power, (0.005, 0, 0.205), (0.03, 0.04, 0.03), "electronics"),
         Part(
             "depth camera", spec.camera, (0.028, 0, arms.shoulder_height - 0.160), (0.015, 0.04, 0.015), "electronics"
         ),

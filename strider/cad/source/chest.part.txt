@@ -73,8 +73,8 @@ part "Chest" {
   }
   neck_openings = cut(neck_plan, depth: 30 mm)
 
-  // Warm air leaves at the back, and the speaker talks through the front.
-  // Two screws hold the electronics tray. Vents above them let the computer's warm air out, clear of Strider's battery case.
+  // The speaker talks through the front. It is a splash-proof one, glued in from behind.
+  // Two screws hold the electronics tray.
   sketch tray_plan on yz(-20 mm) { holes = repeat(circle(d: 3.4 mm), at: [[-30 mm, -25 mm], [30 mm, -25 mm]]) }
   tray_holes = cut(tray_plan, depth: 60 mm)
   // Four pads take the battery case. An M3 heat-set insert, 5.7 mm long, goes into each from behind.
@@ -86,10 +86,35 @@ part "Chest" {
   high_inserts = cut(high_insert_plan, depth: 10 mm)
   sketch low_insert_plan on yz(-48.5 mm) { inserts = circle(d: 4 mm, center: [50 mm, -145 mm]) + circle(d: 4 mm, center: [-50 mm, -145 mm]) }
   low_inserts = cut(low_insert_plan, depth: 10 mm)
-  sketch vent_plan on yz(-20 mm) { vents = repeat(slot(from: [-9 mm, 0], to: [9 mm, 0], width: 3 mm), at: grid(center: [0, -3 mm], count: [2, 6], step: [62 mm, 6 mm])) }
-  vents = cut(vent_plan, depth: 60 mm)
+  // Cool air comes in here, behind the battery case, where rain doesn't reach. It rises between the back and the tray, passes the
+  // computer and leaves through the pelvis. Glue a fine mesh over the slots from inside.
+  sketch vent_plan on yz(-48 mm) { vents = repeat(slot(from: [-9 mm, 0], to: [9 mm, 0], width: 3.2 mm), at: grid(center: [0, -122 mm], count: [2, 6], step: [26 mm, 6 mm])) }
+  vents = cut(vent_plan, depth: 30 mm)
+  // The leads of the two battery packs come in through rubber grommets, under the battery cap.
+  sketch lead_plan on yz(-48 mm) { leads = circle(d: 10 mm, center: [14 mm, -42 mm]) + circle(d: 10 mm, center: [-14 mm, -42 mm]) }
+  lead_ways = cut(lead_plan, depth: 30 mm)
+  // A flat frame for the fuse cover, so that a blown fuse can be changed without opening the chest.
+  sketch fuse_frame_plan on yz(-46.5 mm) { frame_plate = rect(36 mm, 40 mm, center: [35 mm, -1 mm], corner: 4 mm) }
+  fuse_frame = extrude(fuse_frame_plan, 12 mm, down: true)
+  sketch fuse_way_plan on yz(-40 mm) { way = rect(24 mm, 26 mm, center: [35 mm, -1 mm], corner: 2 mm) }
+  fuse_way = cut(fuse_way_plan, depth: 30 mm)
+  sketch fuse_insert_plan on yz(-52.3 mm) { inserts = circle(d: 4 mm, center: [35 mm, 15.5 mm]) + circle(d: 4 mm, center: [35 mm, -17.5 mm]) }
+  fuse_inserts = cut(fuse_insert_plan, depth: 20 mm)
+  // The cables of the arms leave here, under the shoulders, in rubber grommets.
+  sketch arm_cable_plan on xz { way = circle(d: 10 mm, center: [-24 mm, -44 mm]) }
+  arm_cables = cut(arm_cable_plan)
+  // The board frame slides up between these lugs, and one screw on each side holds its lower end.
+  sketch lug_plan on yz(17.4 mm) { lugs = rect(6 mm, 14 mm, center: [50 mm, -13 mm]) + rect(6 mm, 14 mm, center: [-50 mm, -13 mm]) }
+  back_lugs = extrude(lug_plan, 2.5 mm)
+  sketch front_lug_plan on yz(23.1 mm) { lugs = rect(6 mm, 14 mm, center: [50 mm, -13 mm]) + rect(6 mm, 14 mm, center: [-50 mm, -13 mm]) }
+  front_lugs = extrude(front_lug_plan, 2.5 mm)
+  sketch frame_boss_plan on xz(-67 mm) { boss = circle(d: 9 mm, center: [26 mm, -136 mm]) }
+  left_frame_boss = extrude(frame_boss_plan, 15 mm)
+  right_frame_boss = mirror(left_frame_boss, across: xz)
+  sketch frame_screw_plan on xz { hole = circle(d: 3.4 mm, center: [26 mm, -136 mm]) }
+  frame_screws = cut(frame_screw_plan)
 
-  // The stop button sits between the vents. Its socket is deep, so that a fall doesn't press it and the batteries slide past it.
+  // The stop button sits at the top of the back. Its socket is deep, so that a fall doesn't press it and the batteries slide past it.
   sketch socket_plan on yz(-37.5 mm) { tube = circle(d: 37 mm, center: [0, 0.5 mm]) }
   socket = extrude(socket_plan, 20.5 mm, down: true)
   // The socket's rim follows the curve of the back, 0.6 mm proud.

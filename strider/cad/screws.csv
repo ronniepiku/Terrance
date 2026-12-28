@@ -1,0 +1,53 @@
+thread,length mm,head,number on the robot,where
+M2,6,socket head,4,"Neck servo, case"
+M2,6,socket head,2,"Head, left"
+M2,6,socket head,2,"Head, right"
+M2,10,socket head,8,"Grip servo, case"
+M2.5,8,socket head,4,Palm cap
+M2.5,12,socket head,4,Forearm hatch
+M3,5,socket head,8,Grip crank on the servo
+M3,8,socket head,8,"Hip yaw motor, back"
+M3,6,socket head,8,Wrist servo horn
+M3,6,socket head,4,Neck post
+M3,6,socket head,4,"Nodding servo, left"
+M3,6,socket head,4,"Nodding servo, right"
+M3,8,socket head,12,"Hip pitch motor, output"
+M3,8,socket head,12,"Knee motor, output"
+M3,8,socket head,4,"Shoulder pitch motor, back"
+M3,8,socket head,4,"Shoulder pitch motor, back, right"
+M3,8,socket head,8,"Shoulder roll motor, back"
+M3,8,socket head,8,"Elbow motor, back"
+M3,8,socket head,4,Battery case
+M3,8,socket head,4,Fan plate
+M3,8,countersunk,2,Fuse cover
+M3,10,socket head,8,"Hip roll motor, back"
+M3,10,socket head,18,Plate on the thigh
+M3,10,socket head,14,Plate on the shin
+M3,10,socket head,12,"Elbow motor, output"
+M3,10,socket head,3,"Chest on pelvis, sides"
+M3,10,socket head,3,"Chest on pelvis, sides, right"
+M3,10,socket head,6,"Chest on pelvis, back"
+M3,10,socket head,2,Electronics tray
+M3,10,socket head,1,"Belly cover, left"
+M3,10,socket head,1,"Belly cover, right"
+M3,10,countersunk,8,"Hip pitch motor, back"
+M3,10,countersunk,8,"Knee motor, back"
+M3,12,socket head,12,"Hip roll motor, output"
+M3,12,socket head,12,"Shoulder pitch motor, output"
+M3,12,socket head,4,"Shoulder yaw motor, back (rear)"
+M3,14,socket head,10,"Hip yaw motor, output"
+M3,16,socket head,4,"Shoulder yaw motor, back (front)"
+M3,18,socket head,12,"Shoulder roll motor, output"
+M3,25,socket head,2,Wrist tube in the coupler
+M3,25,socket head,1,"Board frame, left"
+M3,25,socket head,1,"Board frame, right"
+M3,25,socket head,4,Fan
+M3,35,socket head,2,Hand on the wrist tube
+M3,8,low head,8,"Upper ankle motor, back"
+M3,10,low head,8,"Lower ankle motor, back"
+M4,8,countersunk,12,"Upper ankle motor, output"
+M4,8,countersunk,12,"Lower ankle motor, output"
+M4,12,socket head,8,"Shoulder yaw motor, output"
+M4,20,socket head,2,Upper push rod on its crank
+M4,16,socket head,2,Lower push rod on its crank
+M4,25,"socket head, with nut and spacers",4,Push rods on the foot

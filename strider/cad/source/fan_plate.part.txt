@@ -1,0 +1,20 @@
+partdown 3
+part "Fan plate" {
+  material "PETG"
+  color "#2b2e35"
+  made by print(walls: 3, infill: 100)
+
+  // Lies on the pelvis's top, inside the collar. The fan hangs below it and blows the chest's warm air down and out.
+  // The cables of the legs pass the slot behind the fan, in a split grommet. The origin is midway between the hips.
+  param high = 117 mm in 100..120 mm "Top of the pelvis above the hip axes"
+  sketch plate_plan on xy(high) { plate = rect(58 mm, 62 mm, center: [-14.7 mm, 0], corner: 9 mm) }
+  plate = extrude(plate_plan, 2.4 mm)
+  sketch hole_plan on xy(high + 5 mm) {
+    air = circle(d: 37.5 mm, center: [-8 mm, 0])
+    cables = slot(from: [-35.6 mm, -11 mm], to: [-35.6 mm, 11 mm], width: 10 mm)
+    fan_screws = repeat(circle(d: 3.4 mm), at: [[-24 mm, 16 mm], [-24 mm, -16 mm], [8 mm, 16 mm], [8 mm, -16 mm]])
+    deck_screws = repeat(circle(d: 3.4 mm), at: [[-20 mm, 27 mm], [-20 mm, -27 mm], [8 mm, 27 mm], [8 mm, -27 mm]])
+  }
+  holes = cut(hole_plan, depth: 10 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

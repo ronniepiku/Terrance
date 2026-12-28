@@ -141,13 +141,19 @@ part "Shin" {
   sketch plug_plan on xz(-5.5 mm) { plug = polygon([[-1.56 mm, -low - 20.27 mm], [1.91 mm, -low - 39.97 mm], [19.64 mm, -low - 36.84 mm], [16.16 mm, -low - 17.15 mm]]) }
   plug_room = cut(plug_plan, depth: 11 mm)
   soft_plug_room = fillet(edges(plug_room.start + plug_room.floor, plug_room.walls, concave), 1.5 mm)
+  // The leg's cable comes in here from the inner side of the knee, in a rubber grommet.
+  sketch entry_plan on xz(50 mm) { entry = circle(d: 9 mm, center: [18 mm, -48 mm]) }
+  entry = cut(entry_plan, depth: 30 mm)
   // The cables pass in front of both motors here.
   sketch cable_notch_plan on xz(18 mm) { notches = rect(9 mm, 24 mm, center: [26.8 mm, -high], corner: 4 mm) + rect(9 mm, 24 mm, center: [26.8 mm, -low], corner: 4 mm) }
   cable_notches = cut(cable_notch_plan, depth: 22 mm)
   soft_notches = fillet(edges(cable_notches.start + cable_notches.floor, cable_notches.walls, concave), 2 mm)
+  // The lower motor's cable goes on behind its seat, down to its plug.
+  sketch lower_way_plan on xz(13 mm) { way = slot(from: [27 mm, -low - 9 mm], to: [20.5 mm, -low - 22 mm], width: 5 mm) }
+  lower_way = cut(lower_way_plan, depth: 12 mm)
   // The cranks swing at the back of the calf, up to 80 degrees each way.
   sketch upper_swing on xz(-22.7 mm) { room = circle(d: 61 mm, center: upper) & rect(52 mm, 70 mm, center: [-14 mm, -high]) }
-  upper_room = cut(upper_swing, depth: 6.2 mm)
+  upper_room = cut(upper_swing, depth: 6.6 mm)
   sketch upper_back on yz(-12 mm) { back = path([22.7 mm, -high - 12 mm], line([22.7 mm, -high + 12 mm]), line([31 mm, -high + 28 mm]), line([31 mm, -high - 28 mm])) }
   upper_back_room = cut(upper_back, depth: 40 mm)
   sketch lower_swing on xz(half + 1 mm) { room = circle(d: 61 mm, center: lower) & rect(52 mm, 70 mm, center: [-14 mm, -low]) }

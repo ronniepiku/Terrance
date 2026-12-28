@@ -8,7 +8,7 @@ part "Battery case" {
   // The origin is the middle of the case's flat front.
   param width = 130 mm in 124..150 mm "Width"
   param height = 152 mm in 145..165 mm "Height"
-  param depth = 46 mm in 44..54 mm "Depth"
+  param depth = 58 mm in 44..60 mm "Depth"
   param wall = 1.6 mm in 1.2..2.4 mm "Wall"
   sketch plan on xy(-height / 2) { outline = rect(depth, width, center: [-depth / 2, 0], corner: 14 mm) }
   body = extrude(plan, height)
@@ -26,18 +26,21 @@ part "Battery case" {
   sketch strip_plan on yz(-1.5 mm) { strips = rect(20 mm, 130 mm, center: [47 mm, 1 mm]) + rect(20 mm, 130 mm, center: [-47 mm, 1 mm]) }
   strips = extrude(strip_plan, 3.4 mm)
   sketch high_seat_plan on yz(-1.6 mm) { seats = circle(d: 13 mm, center: [50 mm, screw_high]) + circle(d: 13 mm, center: [-50 mm, screw_high]) }
-  high_seats = extrude(high_seat_plan, 4 mm)
+  high_seats = extrude(high_seat_plan, 7 mm)
   sketch low_seat_plan on yz(-1.6 mm) { seats = circle(d: 13 mm, center: [50 mm, screw_low]) + circle(d: 13 mm, center: [-50 mm, screw_low]) }
-  low_seats = extrude(low_seat_plan, 8.6 mm)
-  sketch high_head_plan on yz(0 mm) { heads = circle(d: 6.2 mm, center: [50 mm, screw_high]) + circle(d: 6.2 mm, center: [-50 mm, screw_high]) }
-  high_heads = cut(high_head_plan, depth: 8 mm)
-  sketch low_head_plan on yz(4.6 mm) { heads = circle(d: 6.2 mm, center: [50 mm, screw_low]) + circle(d: 6.2 mm, center: [-50 mm, screw_low]) }
-  low_heads = cut(low_head_plan, depth: 12 mm)
+  low_seats = extrude(low_seat_plan, 11.6 mm)
+  sketch high_head_plan on yz(3 mm) { heads = circle(d: 6.2 mm, center: [50 mm, screw_high]) + circle(d: 6.2 mm, center: [-50 mm, screw_high]) }
+  high_heads = cut(high_head_plan, depth: 11 mm)
+  sketch low_head_plan on yz(7.6 mm) { heads = circle(d: 6.2 mm, center: [50 mm, screw_low]) + circle(d: 6.2 mm, center: [-50 mm, screw_low]) }
+  low_heads = cut(low_head_plan, depth: 15 mm)
   sketch case_screw_plan on yz(20 mm) { holes = repeat(circle(d: 3.4 mm), at: [[50 mm, screw_low], [-50 mm, screw_low], [50 mm, screw_high], [-50 mm, screw_high]]) }
   case_screws = cut(case_screw_plan, depth: 25 mm)
   // A screwdriver reaches the screws through these holes in the back.
   sketch driver_plan on yz(-40 mm) { ways = repeat(circle(d: 7 mm), at: [[50 mm, screw_low], [-50 mm, screw_low], [50 mm, screw_high], [-50 mm, screw_high]]) }
   driver_ways = cut(driver_plan, depth: 20 mm)
+  // The leads of the packs leave here, under the cap.
+  sketch lead_plan on yz(8 mm) { ways = rect(10 mm, 20 mm, center: [14 mm, height / 2 - 4 mm]) + rect(10 mm, 20 mm, center: [-14 mm, height / 2 - 4 mm]) }
+  lead_ways = cut(lead_plan, depth: 14 mm)
   // A finger pushes a pack up through the hole below it. The holes also let water and warm air out.
   sketch hole_plan on xy(-height / 2 + 6 mm) { holes = circle(d: 22 mm, center: [-depth / 2, 31.8 mm]) + circle(d: 22 mm, center: [-depth / 2, -31.8 mm]) }
   push_holes = cut(hole_plan, depth: 12 mm)

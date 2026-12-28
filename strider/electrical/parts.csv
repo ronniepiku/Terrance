@@ -1,0 +1,32 @@
+part,quantity,job,size mm,grams each,price GBP each incl. VAT,price is,source
+Samsung INR18650-30Q cell,24,Two packs of 12 in series,18.3 x 64.9,48,2.23,checked 24 Dec 2026,NKON
+12S protection board PCM-LI12S20A,2,"Cell protection and balancing, 20 A",130 x 45 x 12,60 (assumed),54,converted from USD 57.50,https://www.batteryspace.com/protection-circuit-module-pcm-with-equilibrium-function-for-12s-li-ion-battery-pack-at-20a-rate.aspx
+"Blade fuse 58 V, 20 A, in the pack",2,Fire protection right at the cells,,5,2,estimate,
+"Pololu 5388 ideal diode, 60 V, 20 A",2,Lets either pack carry the robot alone,17.8 x 11 x 2.8,0.7,6,converted from USD 6.49,https://www.pololu.com/product/5388
+"Contactor Omron G9EJ-1-E-UVD, 12 V coil",1,"Cuts all motor power. 15 A continuous, 30 A for 20 s, breaks 50 A. Mind the marked polarity",44 x 27 x 31,45,30,"estimate, listed from USD 4.70 but out of stock on 27 Dec 2026",https://components.omron.com/eu-en/products/relays/G9EJ-1-E
+"Resistor 47 ohm, 10 W, and small MOSFET switch",1,Charges the motors' capacitors softly,30 x 22 board,10,5,estimate,
+ODrive Regen Clamp,1,Burns braking energy,66 x 50 x 15.3,47,76,converted from EUR 89,https://eu.odriverobotics.com/shop/odrive-regen-clamp
+"Brake resistor 5 ohm, 50 W",1,Takes up to 560 W for a moment,50 x 30 x 16 (assumed),58 (assumed),8,estimate,
+"Fuse board for 6 small blade fuses (LP-mini), 58 V",1,"15 A for each leg, 10 A for each arm, 7.5 A for each converter",40 x 27,17,15,estimate,
+Pololu D42V110F12 converter,1,"12 V, 9 A for the six servos",43.2 x 31.8 x 9,10 (assumed),66,converted from USD 69.95,https://www.pololu.com/product/5677
+Pololu D42V55F12 converter,1,"12 V, 4.5 A for the computer",25.4 x 25.4 x 9,6 (assumed),45,converted from USD 47.95,https://www.pololu.com/product/5577
+Jetson Orin Nano Super kit,1,Computer,103 x 90.5 x 34.8,175,384,checked 24 Dec 2026,https://developer.nvidia.com/embedded/learn/get-started-jetson-orin-nano-devkit
+Teensy 4.1,1,"Motor and safety controller, three CAN ports",61 x 17.8 x 5,10 (assumed),30,converted from USD 31.50,https://www.sparkfun.com/teensy-4-1.html
+"CAN transceiver board, 3.3 V",3,One for each motor data line,20 x 15 x 4 (assumed),3,4,estimate,
+"Motion sensor (BNO085 or similar), SPI",1,Tilt and turning speed,25 x 18 x 5 (assumed),3,20,estimate,
+Waveshare Bus Servo Adapter (A),1,Data for the six servos,42 x 33 x 15 (height assumed),12 (assumed),8,estimate,https://docs.waveshare.com/Bus_Servo_Adapter_A
+Orbbec Gemini 335,1,Depth camera,,97,261,checked 24 Dec 2026,
+Hand camera,2,Sees what the hand holds,20 x 9 x 4.5 module (measure before buying),5,15,estimate,
+"Microphones with membrane, amplifier and splash-proof 40 mm speaker",1,Speech,,38,45,estimate,
+"Eyes, chest V and status light with driver",1,Lights,,15,25,estimate,
+"Fan 40 x 40 x 20 mm, 12 V, at least 4.5 l/s and 60 Pa",1,"Draws air in behind the battery case, over the computer and out through the belly",40 x 40 x 20,35,12,estimate,
+"Stop button 16 mm, IP65",1,"Kneel, then cut the power",,20,16,checked 24 Dec 2026,
+Timer relay board,1,"Cuts the power 5 s after the button, even if the controller hangs",40 x 20 x 15 (assumed),12,8,estimate,
+"Cables, plugs, clips and sleeves",1,"47 cables, 6.2 m in all, lengths in cables.csv",,300,95,estimate,
+SSD 500 GB,1,Storage,80 x 22 x 3,8,55,estimate,
+"Charger 12S, pack cases, nickel and cell delivery",1,Battery parts,,0,110,estimate,
+"USB hub, 7 ports",1,"The computer has 4 ports, and 6 things need one",42 x 32 x 10,20,8,estimate,
+"Weather kit: felt rings, waterproof grease, neutral silicone, boots, grommets, coating spray, gaskets, foam, clear window",1,"Keeps rain out, see the weather section",,80 (assumed),55,estimate,
+Stainless screws and heat-set inserts,1,"322 screws, see cad/screws.csv",,200,25,estimate,
+"Hip yaw bearing 3810-2RS, 50 x 65 x 12",2,"Carries a leg. Its cost is counted with the structure in software/scripts/bom.py",50 x 65 x 12,100 (assumed),60.95,checked 24 Dec 2026,Rubix
+"Thin bearing 6705-2RS, 25 x 32 x 4",4,Inner side of hip and knee,25 x 32 x 4,6,4,estimate,

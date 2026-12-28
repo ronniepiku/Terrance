@@ -1,7 +1,8 @@
 # Strider 3: CAD, software and training files
 
-Strider is a two-legged companion robot with two arms, 1.12 m tall and 13.9 kg. This folder holds everything needed to
-change it, make it and train it. Nothing has been built yet, and every result comes from calculation and simulation.
+Strider is a two-legged companion robot with two arms, 1.12 m tall and 14.38 kg. This folder holds everything needed to
+change it, make it and train it. The design is complete on the computer: every board, cable, plug, screw, bearing and seal has
+its place. Nothing has been built yet, and every result comes from calculation and simulation.
 
 **Use this set and not the first one of 25 December, 10:05.** The motors and servos had wrong sizes and screw holes there.
 See [Corrected since the first package](#corrected-since-the-first-package).
@@ -13,17 +14,19 @@ See [Corrected since the first package](#corrected-since-the-first-package).
 | `cad/strider_whole.step` | The whole robot as solids, every part named and in place |
 | `cad/step/` | Each different part by itself, sorted by how it is made |
 | `cad/dxf/` | The four flat plates for a cutting shop, in mm |
-| `cad/print/` | 14 plates for a printer with a 256 mm bed, sorted by material |
+| `cad/print/` | 15 plates for a printer with a 256 mm bed, sorted by material |
 | `cad/parts.csv` | Every part: how many, material, weight, files and print plate |
+| `cad/screws.csv` | All 322 screws: thread, length, head, number and place |
 | `cad/source/` | The design as it was written: one text file per part, with every size and what it is for |
 | `fea/` | The stress test: results, limits and the files as they were before it. [Guide](fea/README.md) |
+| `electrical/` | The circuit: parts with prices, all 47 cables with their lengths, and the calculations. [Guide](electrical/README.md) |
 | `software/` | The training package, the MuJoCo model and the calculations. [Guide](software/README.md) |
 
 The GitHub repository holds everything but the files that are too large for it: `strider.FCStd`, `strider_whole.step` and
 the folders `cad/step/` and `cad/print/`, and the pictures, STEP files and backup in `fea/`. They are in the project's files, in `concepts/strider/`.
 
 The same robot in a browser, with sliders for its sizes and joints (private link): https://claude.ai/artifact/Kf6A6QEGd1aicAZcnFDYH8.
-It still shows the parts from before the stress test.
+It still shows the parts from before the stress test and none of the electronics.
 Why every part is the way it is (private link): https://claude.ai/artifact/HZ1ws3AG9H4gno7HTaCeTh.
 
 ## Before you spend money
@@ -39,9 +42,10 @@ Why every part is the way it is (private link): https://claude.ai/artifact/HZ1ws
    - The outside of the motor cable's plug, an XT30(2+2). I assumed 7.6 × 15 mm, and the openings for it are 8.3 to 9 mm
      by 17 to 18 mm.
    - The length of the RobStride 00. Its maker gives it only to 1 mm.
-2. **Have someone qualified check the design** before the robot carries anything or stands near people or on stairs.
+2. **Wet-test one motor before you buy the other nineteen.** See [Rain and the outdoors](#rain-and-the-outdoors).
+3. **Have someone qualified check the design and the circuit** before the robot carries anything or stands near people or on stairs.
    Knees and elbows can crush fingers, and the robot can fall.
-3. Print one finger and one shoulder cup before the large parts, to set your printer's fit. An EduLite 05 has to slide
+4. Print one finger and one shoulder cup before the large parts, to set your printer's fit. An EduLite 05 has to slide
    into the cup.
 
 ## Colours and lights
@@ -60,10 +64,10 @@ Strider is black, with red accents and red slanted eyes (chosen on 27 December).
 - **The print plates are sorted by material, not by colour.** When you open one, delete the red parts and print them
   from the red spool, or the other way round.
 - **Lights:** a red LED goes behind each eye. The V on the chest is two 2 mm red LED filaments that lie on the surface,
-  each with its ends through two small holes. The LEDs, filaments, wiring and driver are not drawn and not in the cost
-  list.
-- Black shells get hotter in the sun than white ones. PETG can soften in the heat, so keep the robot out of hot cars and
-  long direct sun.
+  each with its ends through two small holes. Close those holes with clear silicone. Their driver and cables are in the CAD
+  and in the cost, the LEDs and filaments themselves are not drawn.
+- Black shells get hotter in the sun than white ones. For outdoor use, print the shells in black ASA, see
+  [Rain and the outdoors](#rain-and-the-outdoors). PETG can soften from about 70 °C, so keep it out of hot cars and long direct sun.
 
 ## Change the design in FreeCAD
 
@@ -78,8 +82,11 @@ Open `cad/freecad/strider.FCStd` in FreeCAD 1.1. The tree on the left holds:
 | `Pose_linkages` | Follows by itself. A gap above 0 means that the ankle can't reach that angle |
 | `Weights` | What each part and the whole robot weigh now |
 | `Parts (change them here)` | The sketches, extrusions, cuts and roundings of every part. The two eyes are plain solids |
-| `Bought parts (simplified solids)` | Motors, servos, bearings, battery and boards. They have no features |
-| `Strider` | The robot, with every piece on its joint. Right-hand parts are mirror images and follow by themselves |
+| `Bought parts (simplified solids)` | Motors, servos, bearings, battery, computer and camera. They have no features |
+| `Strider` | The robot, with every piece on its joint. Right-hand parts are mirror images and follow by themselves. The boards, cables, screws, plugs and seals hang here too, as plain solids |
+
+**Boards, cables, screws and seals don't follow a change of size.** They are plain solids on the joint where they belong. A
+cable loop is drawn for the standing pose and doesn't bend when you turn a joint. To hide them, search the tree for the name.
 
 **Change a size**
 
@@ -106,6 +113,11 @@ Select the parts and run the macro `cad/freecad/export_parts.FCMacro`. It writes
 flat parts, into a folder `export` beside `strider.FCStd`. With nothing selected it writes every part.
 
 ### Sizes that I tried
+
+I tried these on the file of 25 December. Since then the pelvis, chest, thigh, shin, shin plate, upper arm, forearm, palm,
+battery case and tray have got new holes and walls, and I haven't repeated all of them.
+
+In the final file of 28 December I changed `thigh_length` to 215 and `shin_length` to 280 mm together. All parts rebuilt in 75 seconds.
 
 Each of these rebuilt without an error, one at a time:
 
@@ -168,13 +180,24 @@ and bearing seats are the same. A few curved walls and inside corners differ:
 
 With these parts in place of the STEP files, nothing touches while the joints move either.
 
-`strider_whole.step` shows the motors on the right side as mirror images of the left ones. Real motors are all alike, so
-their sockets and screw holes sit differently there. The FreeCAD file shows them as they are.
+`strider_whole.step` was written from the FreeCAD file, so it has the same shapes, names and colours. It is 45 MB with every screw
+and cable, and takes a few minutes to open.
 
 ### The ankle's real range
 
 The two push rods limit the ankle. With the foot level from side to side it can point down 35° and up 45°. With 22° of
 roll, 13° and 23° are left. The simulation and the training already include this.
+
+### Where the limbs can hit each other
+
+I checked 14 poses with everything fitted: knees and hips fully bent, arms raised, wrists and head turned, packs half out.
+No part, board, plug or seal touches another part of its own limb. Two things need the software, because each joint is
+inside its own limits:
+
+- Both hips turned 40° inwards, or both legs swung 20° inwards: the thighs hit each other.
+- A leg lifted 110° with its hip turned 40°: the thigh hits an arm that hangs down.
+
+When the head nods, its shell presses on the soft neck. That is intended.
 
 ## Change one part without its history
 
@@ -233,7 +256,7 @@ the robot, and each row that says "before" is a step that you can't do later.
 
 | Motor | Side of the motor | Screws | Good to know |
 | --- | --- | --- | --- |
-| Hip yaw (RobStride 00) | Back, on the pelvis | 4 × M3 × 6 | From above |
+| Hip yaw (RobStride 00) | Back, on the pelvis | 4 × M3 × 8 | From above |
 | | Output, on the hip yaw link | 5 × M3 × 14 | Through the five key holes, **before** the hip roll motor goes in |
 | Hip roll (J4340P) | Back, on the hip yaw link | 4 × M3 × 10 with 0.5 mm washers | |
 | | Output, on the hip roll link | 6 × M3 × 12 and three 4 × 12 mm steel pins | Put the pins into the motor first. The screws go in from inside the link, **before** the hip pitch motor |
@@ -256,6 +279,33 @@ the robot, and each row that says "before" is a step that you can't do later.
 The shin has eight holes behind each ankle motor and only four are used, because the same motor sits differently in the
 left and the right leg. Put the motor's socket in its opening, and use the four holes that line up.
 
+## Rain and the outdoors
+
+I designed for steady moderate rain and splashes, air from 0 to 35 °C, and a black shell at up to about 60 °C in the sun. I chose
+these limits myself. They are not a tested or certified protection class. Strider must not stand in water deeper than its soles.
+
+| Place | What keeps the water out |
+| --- | --- |
+| Every joint | A felt ring full of waterproof grease between the motor's turning face and the link |
+| Motor seams and the edges of the carbon plates | Neutral-cure silicone. The kind that smells of vinegar corrodes copper |
+| Every motor plug | A rubber boot filled with dielectric grease |
+| Every hole for a cable | A rubber grommet that fits the cable tightly |
+| Chest and pelvis seam, fuse cover, chest window | Silicone or a 1 mm rubber gasket |
+| Boards | Clear coating spray on both sides. Mask the plugs first |
+| Air way | The air comes in behind the battery case. It leaves through slots that look down, with 10 mm of open foam above them |
+| Depth camera | A clear acrylic window in place of the printed PETG one, which the camera can't see through |
+| Speaker, microphones, stop button | A sealed cone, waterproof membranes, and a button rated IP65 |
+
+- **Print plates 12 to 15 in black ASA in place of PETG** for a robot that lives outdoors. The files and wall counts stay the
+  same. ASA softens near 100 °C and PETG near 80 °C, and it stands sunlight better. It weighs about 100 g less and is at least as
+  strong, so the stress test for PETG is on the safe side. It warps more: use an enclosed printer and a brim.
+- **The motors have no rain rating.** Seal one, let it turn, spray it with water for 10 minutes, wait an hour and open it.
+  Only buy the others when it is dry inside.
+- The battery is up to 50 V. Dry the robot before you open it, and never touch its inside while it is wet.
+- Charge it indoors and only above 0 °C.
+- Wet PA12-CF is softer: about 12 % weaker along the layers and 23 % between them. The [stress test](fea/README.md) gives the
+  factors for wet and for hot parts.
+
 ## Which screws hold the servos
 
 The horn and the idler of a servo have M3 threads. They are 2.5 mm thick with 1.5 mm of air behind the horn, so don't use
@@ -277,6 +327,41 @@ for it, so thread the wires first and crimp the plugs after that.
 
 The heads of the screws in the neck post's cheeks sit 2 mm deep in the plastic, so the same M3 × 6 screws still fit.
 
+## Which screws hold the rest
+
+`cad/screws.csv` lists all of them. Use stainless steel screws outdoors, with grease where they meet the carbon plates.
+
+| What | Screws | Good to know |
+| --- | --- | --- |
+| Carbon plate on the thigh and on the shin | 9 and 7 × M3 × 10 | Seal the plate's edge with silicone |
+| Foot on the ankle cross | Shoulder pin 8 × 44 and two 5 mm shoulder screws | |
+| Push rods | M4 × 20 at the upper crank, M4 × 16 at the lower one, two M4 × 25 with nuts at the foot | The upper bolt swings in the curved opening of the shin plate |
+| Hand on the wrist tube | M3 × 35 with a locknut | |
+| Wrist tube in the coupler | M3 × 25 with a locknut | |
+| Chest on the pelvis | 12 × M3 × 10 | From outside, into the pelvis's collar |
+| Fan plate, and the fan below it | 4 × M3 × 8 and 4 × M3 × 25 | **Before** the chest goes on. The four short ones cut their thread in the pelvis |
+| Board frame | 2 × M3 × 25 | Through the chest's sides, into heat-set inserts in the frame |
+| Electronics tray with the computer | 2 × M3 × 10 | Through the chest's back, **before** the battery case |
+| Fuse cover | 2 × M3 × 8, countersunk | On its gasket |
+| Belly cover | 2 × M3 × 10 | The last part. Put the foam above its slots first |
+
+Twelve M3 heat-set inserts, 5.7 mm long, go in before assembly: four for the battery case and two for the fuse cover in the
+chest, and two each in the electronics tray, the board frame and the belly cover.
+
+## Order of assembly
+
+1. Melt in the inserts, coat the boards, and press in the bearings.
+2. **Legs**, from the hip down: motors with their seals and boots, then the cable, then the carbon plate. In the shin, lay the
+   flat cable of the lower ankle motor in its slot before that motor goes in.
+3. **Arms**, from the shoulder down, in the order of the two tables above. Thread the wrist's wires before you crimp the plugs.
+4. **Pelvis:** hip yaw motors, both leg cables through the grommets, then the fan plate with its fan.
+5. **Chest:** shoulder motors, arm cables, then the tray with the computer, then the board frame with its boards.
+6. Plug in everything, put the chest on the pelvis, and test each limb by itself without its fuses in the others.
+7. Neck, head, fuse cover, battery case, packs and belly cover.
+
+I worked this order out from the drawings and tested it only as far as the reach of a key and the way of a cable. Expect to
+change it.
+
 ## Which screws hold the battery case
 
 Four M3 × 8 screws hold the case to four pads on the chest's back, 50 mm to the left and right of the middle.
@@ -286,7 +371,7 @@ Four M3 × 8 screws hold the case to four pads on the chest's back, 50 mm to the
 3. Put each screw through the 7 mm hole in the back of the case, with a long 2.5 mm hex key. The heads must be at most
    6 mm wide. They end up below the inner face, clear of the packs.
 
-The screws hold the case and both packs, about 1.5 kg, at 20 times gravity with a safety factor of 1.96 or more. The inserts'
+The screws hold the case and both packs, about 1.6 kg, at 20 times gravity with a safety factor of 1.96 or more. The inserts'
 own pull-out strength is not part of that number: pull one out of a test print first.
 
 ## When you change something
@@ -314,7 +399,26 @@ The other files don't follow by themselves. These are then out of date:
 | Battery case | Four seats for screws and two strips on its front wall. Print it with 5 walls and with support |
 | Chest | Four pads on its back, with holes for heat-set inserts |
 
-They add 54 g, so the CAD now shows 13.89 kg. The simulation and the training package still have 13.84 kg.
+They added 54 g. The weights of the whole robot are in the next section.
+
+## The full build, 27 December 2026, evening
+
+| Part | What is new |
+| --- | --- |
+| Pelvis | Walls of 4.2 mm in place of 3.2 mm, a thicker band round each hip bearing, 2 mm pads under the yaw motors' screws (now M3 × 8), a slot for the leg cables, and holes for the fan plate and the belly cover |
+| Shin | A slot for the lower ankle motor's cable, which had no way out, and an entry hole for the leg cable |
+| Shin plate | A curved opening. The old plate blocked the bolt between the upper crank and its rod, so the leg could not be assembled |
+| Battery case, cap and pack | 12 mm deeper, for the packs' protection boards |
+| Chest | Lugs for the board frame, a window for the fuses, and holes for the arm cables |
+| Electronics tray | Held by two screws, with room for the boards |
+| Thigh, upper arm, forearm, palm | Holes with grommets for the cables |
+| Board frame, fuse cover, fan plate, belly cover | New parts, on plate 15 |
+
+- They and all fitted things make Strider 0.5 kg heavier than in the simulation before. The CAD and the simulation now both have 14.38 kg.
+- `before_full_build/strider_all_files.zip` is the whole package as it was. Unpack it to go back.
+- On plates 10 and 12 three parts moved, because the battery cap and the tray grew.
+- The emergency kneel in `software/scripts/stops.py` is slower and higher. In 144 new simulated stops it loads the hips about
+  40 % less than the old one. The head touches a step a little more often, in 9 of 100 stops and at up to 0.8 m/s.
 
 ## Corrected since the first package
 
@@ -351,6 +455,8 @@ are new.
 
 ## What is not here
 
-- Most screws, the cables and their plugs, the small circuit boards and the hand and head cameras are not drawn.
-- There are no assembly instructions, wiring diagram or tolerances yet.
+- No part has been printed, and no board has been powered. The calculations can't replace those tests.
+- There are no tolerances on the drawings. Print a test piece for each fit.
+- The LEDs, zip ties, wire ends and crimps are not drawn. The boards are plain blocks of the maker's size. Some sizes
+  are assumed, see `electrical/parts.csv`.
 - There is no software for the robot itself yet, and no trained policy.

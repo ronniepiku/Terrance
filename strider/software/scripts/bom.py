@@ -27,7 +27,7 @@ DRY_BOX, HAND_TOOLS = 45, 110  # estimates
 QUOTED, ESTIMATED = 0.05, 0.10  # contingency on lines with and without a price behind them
 
 # kg of plastic as printed, from the CAD: PA12-CF, PETG, TPU
-PLASTIC = {"strider": (2.81, 0.71, 0.16), "centaur": (3.96, 0.63, 0.16)}
+PLASTIC = {"strider": (2.84, 0.90, 0.17), "centaur": (3.96, 0.63, 0.16)}
 # estimates: flat plates cut to order, small bearings, tubes and fixings, push-rods and soles or feet
 OTHER_STRUCTURE = {"strider": (130, 95, 60), "centaur": (110, 105, 20)}
 MOTOR_DELIVERY = 90  # estimate
@@ -37,6 +37,9 @@ SAFETY = 55  # estimate: ideal diodes, brake chopper, safety controller, a fuse 
 WIRING = 125  # estimate
 PACK_PARTS = 45 + 45 + 45 + 20  # estimates: two battery management boards, charger, cases and nickel, delivery of cells
 OTHER_SENSORS = 95  # estimate: motion sensor, gripper cameras, foot contacts
+# estimates: what the full electrical design and the weather protection need beyond the lines above, see electrical/parts.csv.
+# Centaur has no such design yet, so its total is too low.
+FULL_DESIGN = {"strider": 218, "centaur": 0}
 
 
 def motor_count(name):
@@ -63,7 +66,7 @@ def lines(name):
     estimated = {
         "Motors": MOTOR_DELIVERY,
         "Structure": WASTE * (petg * PETG + tpu * TPU) + plates + fixings + feet,
-        "Computer": ELECTRONICS + SAFETY + WIRING,
+        "Computer": ELECTRONICS + SAFETY + WIRING + FULL_DESIGN[name],
         "Power": PACK_PARTS,
         "Sensors": OTHER_SENSORS,
     }

@@ -385,10 +385,10 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.038999584, 0, 0.19335687)
-        float3 physics:diagonalInertia = (0.020406568, 0.04111149, 0.046619017)
-        float physics:mass = 4.786
-        quatf physics:principalAxes = (0.77147406, -3.5977327e-17, -0.63626075, 8.427023e-17)
+        point3f physics:centerOfMass = (-0.04105215, 0, 0.20013493)
+        float3 physics:diagonalInertia = (0.022069005, 0.041331004, 0.045835372)
+        float physics:mass = 5.062
+        quatf physics:principalAxes = (0.79959804, 0, -0.6005356, -0)
         double3 xformOp:translate = (0, 0, 0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -462,10 +462,10 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.012301613, 0, 0.011564516)
-        float3 physics:diagonalInertia = (0.00032132363, 0.000440211, 0.00046213352)
-        float physics:mass = 0.62
-        quatf physics:principalAxes = (0.42738003, -0.42738003, 0.563335, 0.563335)
+        point3f physics:centerOfMass = (-0.012115741, 0, 0.012361111)
+        float3 physics:diagonalInertia = (0.00033814047, 0.000466595, 0.00048853434)
+        float physics:mass = 0.648
+        quatf physics:principalAxes = (0.42829457, -0.42829457, 0.56264, 0.56264)
         double3 xformOp:translate = (-0.06, 0.065, 0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -496,9 +496,9 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.0026781117, 0, 0)
-        float3 physics:diagonalInertia = (0.00022221096, 0.00022225527, 0.00023384468)
-        float physics:mass = 0.466
+        point3f physics:centerOfMass = (-0.0030617283, 0, 0)
+        float3 physics:diagonalInertia = (0.00023421095, 0.0002359217, 0.0002475111)
+        float physics:mass = 0.486
         quatf physics:principalAxes = (1, 0, 0, 0)
         double3 xformOp:translate = (0, 0.065, 0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -508,10 +508,10 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.0038894117, 0.0012964706, -0.1639451)
-        float3 physics:diagonalInertia = (0.00033032088, 0.0025743318, 0.0025823729)
-        float physics:mass = 0.6375
-        quatf physics:principalAxes = (0.6830121, 0.061057653, 0.7235198, -0.07928084)
+        point3f physics:centerOfMass = (0.0039876923, 0.0013292307, -0.16290769)
+        float3 physics:diagonalInertia = (0.00033801838, 0.0026557308, 0.002663674)
+        float physics:mass = 0.65
+        quatf physics:principalAxes = (0.68282497, 0.06479167, 0.7229433, -0.08309692)
         double3 xformOp:translate = (0, 0.065, 0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -555,10 +555,10 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.0021487602, 0, -0.1055863)
-        float3 physics:diagonalInertia = (0.0003609561, 0.0025473519, 0.0025531065)
-        float physics:mass = 0.8349
-        quatf physics:principalAxes = (0.68050736, -9.788782e-16, 0.73274124, 9.809978e-16)
+        point3f physics:centerOfMass = (0.0021520804, 0, -0.10557628)
+        float3 physics:diagonalInertia = (0.0003618839, 0.002552854, 0.0025585806)
+        float physics:mass = 0.8364
+        quatf physics:principalAxes = (0.7326912, 0, -0.6805612, -0)
         double3 xformOp:translate = (0, 0.065, -0.205)
         uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -627,8 +627,8 @@ def Xform "strider" (
     )
     {
         point3f physics:centerOfMass = (0.025, 0, -0.04)
-        float3 physics:diagonalInertia = (0.00009301333, 0.00030768, 0.00038533335)
-        float physics:mass = 0.16
+        float3 physics:diagonalInertia = (0.00008952533, 0.000296142, 0.00037088332)
+        float physics:mass = 0.154
         quatf physics:principalAxes = (1, 0, 0, 0)
         double3 xformOp:translate = (0, 0.065, -0.495)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -670,8 +670,8 @@ def Xform "strider" (
     )
     {
         point3f physics:centerOfMass = (0, 0, 0)
-        float3 physics:diagonalInertia = (0.00000507, 0.00000507, 0.00000507)
-        float physics:mass = 0.045
+        float3 physics:diagonalInertia = (0.0000056333333, 0.0000056333333, 0.0000056333333)
+        float physics:mass = 0.05
         quatf physics:principalAxes = (1, 0, 0, 0)
         double3 xformOp:translate = (0, 0.065, -0.495)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -681,10 +681,10 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.012301613, 0, 0.011564516)
-        float3 physics:diagonalInertia = (0.00032132363, 0.000440211, 0.00046213352)
-        float physics:mass = 0.62
-        quatf physics:principalAxes = (0.42738003, -0.42738003, 0.563335, 0.563335)
+        point3f physics:centerOfMass = (-0.012115741, 0, 0.012361111)
+        float3 physics:diagonalInertia = (0.00033814047, 0.000466595, 0.00048853434)
+        float physics:mass = 0.648
+        quatf physics:principalAxes = (0.42829457, -0.42829457, 0.56264, 0.56264)
         double3 xformOp:translate = (-0.06, -0.065, 0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -715,9 +715,9 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.0026781117, 0, 0)
-        float3 physics:diagonalInertia = (0.00022221096, 0.00022225527, 0.00023384468)
-        float physics:mass = 0.466
+        point3f physics:centerOfMass = (-0.0030617283, 0, 0)
+        float3 physics:diagonalInertia = (0.00023421095, 0.0002359217, 0.0002475111)
+        float physics:mass = 0.486
         quatf physics:principalAxes = (1, 0, 0, 0)
         double3 xformOp:translate = (0, -0.065, 0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -727,10 +727,10 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.0038894117, -0.0012964706, -0.1639451)
-        float3 physics:diagonalInertia = (0.00033032088, 0.0025743318, 0.0025823729)
-        float physics:mass = 0.6375
-        quatf physics:principalAxes = (0.6830121, -0.061057653, 0.7235198, 0.07928084)
+        point3f physics:centerOfMass = (0.0039876923, -0.0013292307, -0.16290769)
+        float3 physics:diagonalInertia = (0.00033801838, 0.0026557308, 0.002663674)
+        float physics:mass = 0.65
+        quatf physics:principalAxes = (0.68282497, -0.06479167, 0.7229433, 0.08309692)
         double3 xformOp:translate = (0, -0.065, 0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -774,10 +774,10 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.0021487602, 0, -0.1055863)
-        float3 physics:diagonalInertia = (0.0003609561, 0.0025473519, 0.0025531065)
-        float physics:mass = 0.8349
-        quatf physics:principalAxes = (0.68050736, -9.788782e-16, 0.73274124, 9.809978e-16)
+        point3f physics:centerOfMass = (0.0021520804, 0, -0.10557628)
+        float3 physics:diagonalInertia = (0.0003618839, 0.002552854, 0.0025585806)
+        float physics:mass = 0.8364
+        quatf physics:principalAxes = (0.7326912, 0, -0.6805612, -0)
         double3 xformOp:translate = (0, -0.065, -0.205)
         uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -846,8 +846,8 @@ def Xform "strider" (
     )
     {
         point3f physics:centerOfMass = (0.025, 0, -0.04)
-        float3 physics:diagonalInertia = (0.00009301333, 0.00030768, 0.00038533335)
-        float physics:mass = 0.16
+        float3 physics:diagonalInertia = (0.00008952533, 0.000296142, 0.00037088332)
+        float physics:mass = 0.154
         quatf physics:principalAxes = (1, 0, 0, 0)
         double3 xformOp:translate = (0, -0.065, -0.495)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -889,8 +889,8 @@ def Xform "strider" (
     )
     {
         point3f physics:centerOfMass = (0, 0, 0)
-        float3 physics:diagonalInertia = (0.00000507, 0.00000507, 0.00000507)
-        float physics:mass = 0.045
+        float3 physics:diagonalInertia = (0.0000056333333, 0.0000056333333, 0.0000056333333)
+        float physics:mass = 0.05
         quatf physics:principalAxes = (1, 0, 0, 0)
         double3 xformOp:translate = (0, -0.065, -0.495)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -900,10 +900,10 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.008051948, 0.04012987, 0)
-        float3 physics:diagonalInertia = (0.00015010322, 0.00019126684, 0.00019444)
-        float physics:mass = 0.385
-        quatf physics:principalAxes = (0.5476243, -0, 0, 0.83672434)
+        point3f physics:centerOfMass = (-0.007828283, 0.039570708, 0)
+        float3 physics:diagonalInertia = (0.00015304092, 0.00019922268, 0.0002024002)
+        float physics:mass = 0.396
+        quatf physics:principalAxes = (0.54904544, -0, 0, 0.8357925)
         double3 xformOp:translate = (0, 0.115, 0.31)
         uniform token[] xformOpOrder = ["xformOp:translate"]
     }
@@ -913,8 +913,8 @@ def Xform "strider" (
     )
     {
         point3f physics:centerOfMass = (0, 0.01, -0.01)
-        float3 physics:diagonalInertia = (0.000046366666, 0.000046366666, 0.0000642)
-        float physics:mass = 0.107
+        float3 physics:diagonalInertia = (0.000054166667, 0.000054166667, 0.000075)
+        float physics:mass = 0.125
         quatf physics:principalAxes = (-0, 0, 0.70710677, 0.70710677)
         double3 xformOp:translate = (0, 0.16, 0.31)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -935,9 +935,9 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0, 0, -0.15471372)
-        float3 physics:diagonalInertia = (0.00029722118, 0.004112907, 0.0041362606)
-        float physics:mass = 0.751
+        point3f physics:centerOfMass = (0, 0, -0.15419817)
+        float3 physics:diagonalInertia = (0.00030388785, 0.004151942, 0.0041752956)
+        float physics:mass = 0.767
         quatf physics:principalAxes = (0.70710677, 0, 0.70710677, -0)
         double3 xformOp:translate = (0, 0.16, 0.31)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -971,10 +971,10 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0, 0.0026190476, -0.08309524)
-        float3 physics:diagonalInertia = (0.00006314386, 0.0005422202, 0.0005531507)
-        float physics:mass = 0.231
-        quatf physics:principalAxes = (0.009869972, 0.70703787, 0.009869972, 0.70703787)
+        point3f physics:centerOfMass = (0, 0.0026651982, -0.08297357)
+        float3 physics:diagonalInertia = (0.00006204515, 0.00053069694, 0.0005415954)
+        float physics:mass = 0.227
+        quatf physics:principalAxes = (0.010034122, 0.7070356, 0.010034122, 0.7070356)
         double3 xformOp:translate = (0, 0.16, 0.09)
         uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -1019,8 +1019,8 @@ def Xform "strider" (
     )
     {
         point3f physics:centerOfMass = (0, 0, -0.055)
-        float3 physics:diagonalInertia = (0.00007128667, 0.00014066166, 0.000180375)
-        float physics:mass = 0.185
+        float3 physics:diagonalInertia = (0.00007899333, 0.00015586833, 0.000199875)
+        float physics:mass = 0.205
         quatf physics:principalAxes = (0.70710677, 0, 0.70710677, -0)
         double3 xformOp:translate = (0, 0.16, -0.09)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -1071,10 +1071,10 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.008051948, -0.04012987, 0)
-        float3 physics:diagonalInertia = (0.00015010322, 0.00019126684, 0.00019444)
-        float physics:mass = 0.385
-        quatf physics:principalAxes = (0.83672434, 0, 0, 0.5476243)
+        point3f physics:centerOfMass = (-0.007828283, -0.039570708, 0)
+        float3 physics:diagonalInertia = (0.00015304092, 0.00019922268, 0.0002024002)
+        float physics:mass = 0.396
+        quatf physics:principalAxes = (0.8357925, 0, 0, 0.54904544)
         double3 xformOp:translate = (0, -0.115, 0.31)
         uniform token[] xformOpOrder = ["xformOp:translate"]
     }
@@ -1084,8 +1084,8 @@ def Xform "strider" (
     )
     {
         point3f physics:centerOfMass = (0, -0.01, -0.01)
-        float3 physics:diagonalInertia = (0.000046366666, 0.000046366666, 0.0000642)
-        float physics:mass = 0.107
+        float3 physics:diagonalInertia = (0.000054166667, 0.000054166667, 0.000075)
+        float physics:mass = 0.125
         quatf physics:principalAxes = (-0, 0, 0.70710677, 0.70710677)
         double3 xformOp:translate = (0, -0.16, 0.31)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -1106,9 +1106,9 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0, 0, -0.15471372)
-        float3 physics:diagonalInertia = (0.00029722118, 0.004112907, 0.0041362606)
-        float physics:mass = 0.751
+        point3f physics:centerOfMass = (0, 0, -0.15419817)
+        float3 physics:diagonalInertia = (0.00030388785, 0.004151942, 0.0041752956)
+        float physics:mass = 0.767
         quatf physics:principalAxes = (0.70710677, 0, 0.70710677, -0)
         double3 xformOp:translate = (0, -0.16, 0.31)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -1142,10 +1142,10 @@ def Xform "strider" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0, -0.0026190476, -0.08309524)
-        float3 physics:diagonalInertia = (0.00006314386, 0.0005422202, 0.0005531507)
-        float physics:mass = 0.231
-        quatf physics:principalAxes = (-0.009869972, 0.70703787, -0.009869972, 0.70703787)
+        point3f physics:centerOfMass = (0, -0.0026651982, -0.08297357)
+        float3 physics:diagonalInertia = (0.00006204515, 0.00053069694, 0.0005415954)
+        float physics:mass = 0.227
+        quatf physics:principalAxes = (-0.010034122, 0.7070356, -0.010034122, 0.7070356)
         double3 xformOp:translate = (0, -0.16, 0.09)
         uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -1190,8 +1190,8 @@ def Xform "strider" (
     )
     {
         point3f physics:centerOfMass = (0, 0, -0.055)
-        float3 physics:diagonalInertia = (0.00007128667, 0.00014066166, 0.000180375)
-        float physics:mass = 0.185
+        float3 physics:diagonalInertia = (0.00007899333, 0.00015586833, 0.000199875)
+        float physics:mass = 0.205
         quatf physics:principalAxes = (0.70710677, 0, 0.70710677, -0)
         double3 xformOp:translate = (0, -0.16, -0.09)
         uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -1243,8 +1243,8 @@ def Xform "strider" (
     )
     {
         point3f physics:centerOfMass = (0.01, 0, 0.09)
-        float3 physics:diagonalInertia = (0.000595, 0.0007, 0.000791)
-        float physics:mass = 0.21
+        float3 physics:diagonalInertia = (0.00065166666, 0.00076666666, 0.0008663333)
+        float physics:mass = 0.23
         quatf physics:principalAxes = (-0.5, 0.5, 0.5, 0.5)
         double3 xformOp:translate = (0, 0, 0.36)
         uniform token[] xformOpOrder = ["xformOp:translate"]
