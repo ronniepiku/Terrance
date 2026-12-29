@@ -3,7 +3,7 @@ part "Damiao J4340 motor" {
   // Sizes from the maker's drawing DM-J4340-2EC of 30 November 2026. Small parts are left out.
   material "Motor mix" (density: 2708 kg/m3)
   mass 362 g
-  color "#5b616b"
+  color "#202329"
   bought
   designation "DM-J4340-2EC V4 48 V"
 

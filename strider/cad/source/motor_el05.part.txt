@@ -3,7 +3,7 @@ part "RobStride EduLite 05 motor" {
   // Sizes from the maker's CAD file and the manual of 13 July 2026. Its socket stands 0.6 mm out of the side, which isn't drawn.
   material "Motor mix" (density: 3341 kg/m3)
   mass 242 g
-  color "#5b616b"
+  color "#202329"
   bought
   designation "RobStride EduLite 05"
 

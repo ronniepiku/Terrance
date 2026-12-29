@@ -1,7 +1,7 @@
 partdown 3
 part "Palm cap" {
   material "TPU 95A" (density: 1210 kg/m3, modulus: 26 MPa, poisson: 0.48, yield: 20 MPa)
-  color "#e8682f"
+  color "#15161a"
   made by print(walls: 4, infill: 100)
 
   // A soft plug between the fingers. A small camera looks out through its middle. The origin is on its outer face.

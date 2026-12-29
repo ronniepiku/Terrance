@@ -1,7 +1,7 @@
 partdown 3
 part "Chest" {
   material "PETG"
-  color "#eceef2"
+  color "#0d0e11"
   made by print(walls: 5, infill: 10)
   or made by print(process: "SLS"), material "PA12"
 
@@ -98,6 +98,11 @@ part "Chest" {
   light_seat = cut(light_plan, depth: 23 mm)
   sketch floor_plan on yz(67 mm) { plate = circle(d: 42 mm, center: [0, -62 mm]) }
   light_floor = extrude(floor_plan, 3 mm, down: true)
+
+  // why: the user chose a lit V on the breastbone (27 December). Each bar is a 2 mm red LED filament that lies on the surface
+  // with its ends through these holes. A groove for it was left out, so that the wall keeps its full thickness.
+  sketch v_ways_plan on yz(90 mm) { ways = repeat(circle(d: 2.4 mm), at: [[38 mm, 30 mm], [-38 mm, 30 mm], [6 mm, -18 mm], [-6 mm, -18 mm]]) }
+  v_ways = cut(v_ways_plan, depth: 70 mm)
 
   frame shoulder_l = place(origin: [0, 113.5 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
   frame shoulder_r = place(origin: [0, -113.5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])

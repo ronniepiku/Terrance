@@ -1,7 +1,7 @@
 partdown 3
 part "Neck post" {
   material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
-  color "#3a3f49"
+  color "#15161a"
   made by print(walls: 4, infill: 100)
 
   // Stands on the horn of the turning servo, and holds the horn and the idler of the nodding servo between its cheeks.

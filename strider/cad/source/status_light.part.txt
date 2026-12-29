@@ -10,6 +10,6 @@ part "Status light" {
   disc = extrude(plan, 3 mm)
   sketch ring_plan on disc.top { ring = circle(d: 22 mm) - circle(d: 16 mm) }
   ring = extrude(ring_plan, 0.8 mm)
-  color ring "#ff8a4c"
+  color ring "#ff1a14"
   frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

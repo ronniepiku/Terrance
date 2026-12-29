@@ -3,7 +3,7 @@ part "RobStride 00 motor" {
   // Sizes from the maker's CAD file of 17 November 2026 and the manual of 13 July 2026. Its length is 51 mm, give or take 1 mm. Small parts are left out.
   material "Motor mix" (density: 2375 kg/m3)
   mass 310 g
-  color "#5b616b"
+  color "#202329"
   bought
   designation "RobStride 00"
 

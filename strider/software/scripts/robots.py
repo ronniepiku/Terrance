@@ -12,11 +12,12 @@ from pathlib import Path
 import numpy as np
 from parts import MOTORS, Drive, Part, combine
 
-WHITE = "0.93 0.93 0.95 1"
-DARK = "0.16 0.17 0.20 1"
-MOTOR = "0.33 0.36 0.42 1"
+SHELL = "0.06 0.06 0.08 1"
+DARK = "0.10 0.10 0.12 1"
+MOTOR = "0.13 0.14 0.16 1"
 RUBBER = "0.08 0.08 0.09 1"
-ORANGE = "0.90 0.42 0.22 1"
+ACCENT = "0.48 0.04 0.06 1"
+EYE = "1.00 0.10 0.08 1"
 PLUM = "0.60 0.27 0.52 1"
 TILT = 22  # degrees Strider's foot can tilt sideways with its toes at the level angle
 ROD_TRAVEL = 0.985  # sine of the largest crank angle, 80 degrees; beyond it a crank would jam against its rod
@@ -250,7 +251,7 @@ def arms_and_head(b, arms, colour):
             ],
             [
                 cylinder((0, -0.027, 0), (0, 0.027, 0), 0.029, MOTOR),
-                capsule((0, 0, -0.03), (0, 0, -arms.fore + 0.03), 0.021, WHITE),
+                capsule((0, 0, -0.03), (0, 0, -arms.fore + 0.03), 0.021, SHELL),
             ],
             hand,
         )
@@ -264,7 +265,7 @@ def arms_and_head(b, arms, colour):
             (0, 0, 0),
             b.joint(f"{side}_shoulder_yaw", drive["shoulder_yaw"], "z", -90, 90),
             yaw,
-            [capsule((0, 0, -0.04), (0, 0, -arms.upper + 0.04), 0.027, WHITE)],
+            [capsule((0, 0, -0.04), (0, 0, -arms.upper + 0.04), 0.027, SHELL)],
             forearm,
         )
         roll = b.body(
@@ -293,8 +294,9 @@ def arms_and_head(b, arms, colour):
         [Part("head", arms.head, (0.01, 0, 0.09), (0.07, 0.06, 0.08), "head")],
         [
             cylinder((0, 0, -0.02), (0, 0, 0.02), 0.03, DARK),
-            solid("ellipsoid", (0, 0, 0.115), (0.085, 0.080, 0.098), WHITE),
+            solid("ellipsoid", (0, 0, 0.115), (0.085, 0.080, 0.098), SHELL),
             solid("ellipsoid", (0.040, 0, 0.120), (0.056, 0.064, 0.062), DARK),
+            *(solid("ellipsoid", (0.0915, y, 0.124), (0.003, 0.017, 0.004), EYE) for y in (0.025, -0.025)),
         ],
     )
     return out + head
@@ -323,7 +325,7 @@ def strider(spec=StriderSpec()):
                     (sole[0] / 2, spec.half_foot, 0.013),
                     RUBBER,
                 ),
-                solid("box", (0.02, 0, -0.022), (0.05, 0.03, 0.018), ORANGE),
+                solid("box", (0.02, 0, -0.022), (0.05, 0.03, 0.018), ACCENT),
                 *(
                     site(f"{side}_{end}_{edge}", (x, s * (spec.half_foot - 0.002) * y, -spec.ankle_height))
                     for end, x in (("toe", spec.toe), ("heel", -spec.heel))
@@ -343,8 +345,8 @@ def strider(spec=StriderSpec()):
             ],
             [
                 cylinder((0, -0.032, 0), (0, 0.032, 0), 0.031, MOTOR),
-                capsule((0, 0, -0.05), (0, 0, -0.14), 0.029, WHITE),
-                capsule((0, 0, -0.14), (0, 0, -spec.shin + 0.02), 0.017, WHITE),
+                capsule((0, 0, -0.05), (0, 0, -0.14), 0.029, SHELL),
+                capsule((0, 0, -0.14), (0, 0, -spec.shin + 0.02), 0.017, SHELL),
             ],
             foot,
         )
@@ -357,8 +359,8 @@ def strider(spec=StriderSpec()):
                 Part("thigh", spec.thigh_structure, (0.009, 0.003 * y, -0.11), (0.03, 0.03, 0.10)),
             ],
             [
-                cylinder((0, -0.032, 0), (0, 0.032, 0), 0.031, ORANGE),
-                capsule((0, 0, -0.03), (0, 0, -spec.thigh + 0.03), 0.027, WHITE),
+                cylinder((0, -0.032, 0), (0, 0.032, 0), 0.031, ACCENT),
+                capsule((0, 0, -0.03), (0, 0, -spec.thigh + 0.03), 0.027, SHELL),
             ],
             shin,
         )
@@ -382,8 +384,8 @@ def strider(spec=StriderSpec()):
                 Part("hip yaw link", spec.yaw_link, (-0.008, 0, 0.030), (0.03, 0.03, 0.03)),
             ],
             [
-                cylinder((spec.yaw_behind - 0.107, 0, 0), (spec.yaw_behind - 0.046, 0, 0), 0.032, WHITE),
-                cylinder((0, 0, 0.02), (0, 0, 0.055), 0.028, WHITE),
+                cylinder((spec.yaw_behind - 0.107, 0, 0), (spec.yaw_behind - 0.046, 0, 0), 0.032, SHELL),
+                cylinder((0, 0, 0.02), (0, 0, 0.055), 0.028, SHELL),
             ],
             roll,
         )
@@ -405,10 +407,9 @@ def strider(spec=StriderSpec()):
         solid("box", (-0.030, 0, 0.084), (0.062, 0.054, 0.033), DARK),
         cylinder((-spec.yaw_behind, spec.half_hips, 0.052), (-spec.yaw_behind, spec.half_hips, 0.117), 0.035, DARK),
         cylinder((-spec.yaw_behind, -spec.half_hips, 0.052), (-spec.yaw_behind, -spec.half_hips, 0.117), 0.035, DARK),
-        solid("ellipsoid", (0, 0, arms.shoulder_height - 0.095), (0.082, 0.108, 0.140), WHITE),
-        solid("ellipsoid", (0.045, 0, arms.shoulder_height - 0.085), (0.048, 0.075, 0.085), ORANGE),
+        solid("ellipsoid", (0, 0, arms.shoulder_height - 0.095), (0.082, 0.108, 0.140), SHELL),
     ]
-    root = b.body("base", (0, 0, 0), "", base, shapes, legs + arms_and_head(b, arms, ORANGE))
+    root = b.body("base", (0, 0, 0), "", base, shapes, legs + arms_and_head(b, arms, ACCENT))
     return b.xml("strider_3", root, spec.thigh + spec.shin + spec.ankle_height), b
 
 
@@ -438,8 +439,8 @@ def centaur(spec=CentaurSpec()):
             ],
             [
                 cylinder((0, -0.032, 0), (0, 0.032, 0), 0.031, MOTOR),
-                capsule((0, 0, -0.03), (0, 0, -0.11), 0.020, WHITE),
-                capsule((0, 0, -0.11), (0, 0, -spec.shin + 0.013), 0.012, WHITE),
+                capsule((0, 0, -0.03), (0, 0, -0.11), 0.020, SHELL),
+                capsule((0, 0, -0.11), (0, 0, -spec.shin + 0.013), 0.012, SHELL),
                 solid("sphere", (0, 0, -spec.shin), (spec.ball,), RUBBER),
                 site(f"{name}_foot", (0, 0, -spec.shin)),  # the middle of the ball
             ],
@@ -454,7 +455,7 @@ def centaur(spec=CentaurSpec()):
             ],
             [
                 cylinder((0, -0.032, 0), (0, 0.032, 0), 0.031, PLUM),
-                capsule((0, 0, -0.03), (0, 0, -spec.thigh + 0.03), 0.026, WHITE),
+                capsule((0, 0, -0.03), (0, 0, -spec.thigh + 0.03), 0.026, SHELL),
             ],
             shin,
         )
@@ -476,7 +477,7 @@ def centaur(spec=CentaurSpec()):
         [*chest_parts(arms), Part("waist fork", spec.waist_fork, (0, 0, 0.045), (0.03, 0.035, 0.03))],
         [
             cylinder((0, -0.05, 0), (0, 0.05, 0), 0.040, DARK),
-            solid("ellipsoid", (0, 0, arms.shoulder_height - 0.095), (0.080, 0.108, 0.135), WHITE),
+            solid("ellipsoid", (0, 0, arms.shoulder_height - 0.095), (0.080, 0.108, 0.135), SHELL),
             solid("ellipsoid", (0.042, 0, arms.shoulder_height - 0.085), (0.048, 0.075, 0.085), PLUM),
         ],
         arms_and_head(b, arms, PLUM),

@@ -1,7 +1,7 @@
 partdown 3
 part "Wrist coupler" {
   material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
-  color "#3a3f49"
+  color "#15161a"
   made by print(walls: 6, infill: 100)
 
   // Joins the horn of the wrist servo to the tube. The origin is on the horn's face, and the part hangs along -Z.

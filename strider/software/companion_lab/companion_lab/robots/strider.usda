@@ -394,7 +394,7 @@ def Xform "strider" (
 
         def Cube "look_0"
         {
-            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            color3f[] primvars:displayColor = [(0.1, 0.1, 0.12)]
             double size = 2
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.062, 0.054, 0.033)
@@ -406,7 +406,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.065
-            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            color3f[] primvars:displayColor = [(0.1, 0.1, 0.12)]
             double radius = 0.035
             quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
             double3 xformOp:translate = (-0.06, 0.065, 0.0845)
@@ -417,7 +417,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.065
-            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            color3f[] primvars:displayColor = [(0.1, 0.1, 0.12)]
             double radius = 0.035
             quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
             double3 xformOp:translate = (-0.06, -0.065, 0.0845)
@@ -428,21 +428,10 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.216
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.082
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, 0.215)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
-        }
-
-        def Cylinder "look_4"
-        {
-            uniform token axis = "Z"
-            double height = 0.15
-            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
-            double radius = 0.048
-            quatf xformOp:orient = (1, 0, 0, 0)
-            double3 xformOp:translate = (0.045, 0, 0.225)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
@@ -484,7 +473,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.061
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.032
             quatf xformOp:orient = (0.70710677, 0, -0.70710677, 0)
             double3 xformOp:translate = (-0.0165, 0, 0)
@@ -495,7 +484,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.035
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.028
             quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
             double3 xformOp:translate = (0, 0, 0.0375)
@@ -530,7 +519,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.064
-            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            color3f[] primvars:displayColor = [(0.48, 0.04, 0.06)]
             double radius = 0.031
             quatf xformOp:orient = (0.70710677, 0.70710677, 0, -0)
             double3 xformOp:translate = (0, 0, 0)
@@ -541,7 +530,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.145
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.027
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, -0.1025)
@@ -577,7 +566,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.064
-            color3f[] primvars:displayColor = [(0.33, 0.36, 0.42)]
+            color3f[] primvars:displayColor = [(0.13, 0.14, 0.16)]
             double radius = 0.031
             quatf xformOp:orient = (0.70710677, 0.70710677, 0, -0)
             double3 xformOp:translate = (0, 0, 0)
@@ -588,7 +577,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.09000000000000001
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.029
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, -0.095)
@@ -599,7 +588,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.13
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.017
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, -0.20500000000000002)
@@ -656,7 +645,7 @@ def Xform "strider" (
 
         def Cube "look_1"
         {
-            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            color3f[] primvars:displayColor = [(0.48, 0.04, 0.06)]
             double size = 2
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.05, 0.03, 0.018)
@@ -703,7 +692,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.061
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.032
             quatf xformOp:orient = (0.70710677, 0, -0.70710677, 0)
             double3 xformOp:translate = (-0.0165, 0, 0)
@@ -714,7 +703,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.035
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.028
             quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
             double3 xformOp:translate = (0, 0, 0.0375)
@@ -749,7 +738,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.064
-            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            color3f[] primvars:displayColor = [(0.48, 0.04, 0.06)]
             double radius = 0.031
             quatf xformOp:orient = (0.70710677, 0.70710677, 0, -0)
             double3 xformOp:translate = (0, 0, 0)
@@ -760,7 +749,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.145
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.027
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, -0.1025)
@@ -796,7 +785,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.064
-            color3f[] primvars:displayColor = [(0.33, 0.36, 0.42)]
+            color3f[] primvars:displayColor = [(0.13, 0.14, 0.16)]
             double radius = 0.031
             quatf xformOp:orient = (0.70710677, 0.70710677, 0, -0)
             double3 xformOp:translate = (0, 0, 0)
@@ -807,7 +796,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.09000000000000001
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.029
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, -0.095)
@@ -818,7 +807,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.13
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.017
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, -0.20500000000000002)
@@ -875,7 +864,7 @@ def Xform "strider" (
 
         def Cube "look_1"
         {
-            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            color3f[] primvars:displayColor = [(0.48, 0.04, 0.06)]
             double size = 2
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.05, 0.03, 0.018)
@@ -934,7 +923,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0
-            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            color3f[] primvars:displayColor = [(0.48, 0.04, 0.06)]
             double radius = 0.04
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, 0)
@@ -957,7 +946,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.13999999999999999
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.027
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, -0.11)
@@ -993,7 +982,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.054
-            color3f[] primvars:displayColor = [(0.33, 0.36, 0.42)]
+            color3f[] primvars:displayColor = [(0.13, 0.14, 0.16)]
             double radius = 0.029
             quatf xformOp:orient = (0.70710677, 0.70710677, 0, -0)
             double3 xformOp:translate = (0, 0, 0)
@@ -1004,7 +993,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.12
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.021
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, -0.09)
@@ -1038,7 +1027,7 @@ def Xform "strider" (
 
         def Cube "look_0"
         {
-            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            color3f[] primvars:displayColor = [(0.1, 0.1, 0.12)]
             double size = 2
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.016, 0.036, 0.038)
@@ -1048,7 +1037,7 @@ def Xform "strider" (
 
         def Cube "look_1"
         {
-            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            color3f[] primvars:displayColor = [(0.48, 0.04, 0.06)]
             double size = 2
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.01, 0.007, 0.036)
@@ -1058,7 +1047,7 @@ def Xform "strider" (
 
         def Cube "look_2"
         {
-            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            color3f[] primvars:displayColor = [(0.48, 0.04, 0.06)]
             double size = 2
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.01, 0.007, 0.036)
@@ -1105,7 +1094,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0
-            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            color3f[] primvars:displayColor = [(0.48, 0.04, 0.06)]
             double radius = 0.04
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, 0)
@@ -1128,7 +1117,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.13999999999999999
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.027
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, -0.11)
@@ -1164,7 +1153,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.054
-            color3f[] primvars:displayColor = [(0.33, 0.36, 0.42)]
+            color3f[] primvars:displayColor = [(0.13, 0.14, 0.16)]
             double radius = 0.029
             quatf xformOp:orient = (0.70710677, 0.70710677, 0, -0)
             double3 xformOp:translate = (0, 0, 0)
@@ -1175,7 +1164,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.12
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.021
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, -0.09)
@@ -1209,7 +1198,7 @@ def Xform "strider" (
 
         def Cube "look_0"
         {
-            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            color3f[] primvars:displayColor = [(0.1, 0.1, 0.12)]
             double size = 2
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.016, 0.036, 0.038)
@@ -1219,7 +1208,7 @@ def Xform "strider" (
 
         def Cube "look_1"
         {
-            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            color3f[] primvars:displayColor = [(0.48, 0.04, 0.06)]
             double size = 2
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.01, 0.007, 0.036)
@@ -1229,7 +1218,7 @@ def Xform "strider" (
 
         def Cube "look_2"
         {
-            color3f[] primvars:displayColor = [(0.9, 0.42, 0.22)]
+            color3f[] primvars:displayColor = [(0.48, 0.04, 0.06)]
             double size = 2
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.01, 0.007, 0.036)
@@ -1264,7 +1253,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.04
-            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            color3f[] primvars:displayColor = [(0.1, 0.1, 0.12)]
             double radius = 0.03
             quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
             double3 xformOp:translate = (0, 0, 0)
@@ -1275,7 +1264,7 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.16
-            color3f[] primvars:displayColor = [(0.93, 0.93, 0.95)]
+            color3f[] primvars:displayColor = [(0.06, 0.06, 0.08)]
             double radius = 0.085
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0, 0, 0.115)
@@ -1286,10 +1275,32 @@ def Xform "strider" (
         {
             uniform token axis = "Z"
             double height = 0.128
-            color3f[] primvars:displayColor = [(0.16, 0.17, 0.2)]
+            color3f[] primvars:displayColor = [(0.1, 0.1, 0.12)]
             double radius = 0.056
             quatf xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:translate = (0.04, 0, 0.12)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "look_3"
+        {
+            uniform token axis = "Z"
+            double height = 0.034
+            color3f[] primvars:displayColor = [(1, 0.1, 0.08)]
+            double radius = 0.003
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.0915, 0.025, 0.124)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "look_4"
+        {
+            uniform token axis = "Z"
+            double height = 0.034
+            color3f[] primvars:displayColor = [(1, 0.1, 0.08)]
+            double radius = 0.003
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.0915, -0.025, 0.124)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 

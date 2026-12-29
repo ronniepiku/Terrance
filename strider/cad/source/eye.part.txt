@@ -1,12 +1,20 @@
 partdown 3
 part "Eye" {
   material "PETG"
-  color "#9fe3ff"
+  color "#ff1a14"
   made by print
-  // Soft light behind the visor. It can blink, look aside and show what the robot is about to do.
-  param w = 15 mm in 8..22 mm "Width"
-  param h = 24 mm in 8..30 mm "Height"
-  sketch plan on yz { glow = ellipse(w, h) }
-  glow = extrude(plan, 2.4 mm)
-  frame back = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // A red lens for one slanted eye, lit from behind. It fills its opening flush with the visor and has a ledge inside, which
+  // is glued to the visor. The origin is the middle of the visor's egg. The right eye is this part mirrored.
+  param r = 75 mm in 65..90 mm "Radius of the egg"
+  param wall = 1.6 mm in 1.2..2.4 mm "Thickness of the visor"
+  sketch egg_plan on xz { half = path([0, r + 10 mm], arc([r, 10 mm], center: [0, 10 mm], way: cw), arc([r * 0.77, -r * 0.75], radius: r * 1.9, way: cw), arc([r * 0.42, -r * 1.06], radius: r * 0.55, way: cw), line([0, -r * 1.06])) }
+  egg = revolve(egg_plan, axis: y)
+  hollow = shell(open: egg.bottom, wall: wall + 1.2 mm)
+  sketch ledge_plan on yz { ledge = offset(polygon([[7 mm, -7 mm], [20 mm, -4 mm], [36 mm, 6 mm], [44 mm, 11.5 mm], [44 mm, 13 mm], [36 mm, 12 mm], [20 mm, 5 mm], [7 mm, -3 mm]]), 1.6 mm) }
+  ledge = cut(ledge_plan, outside: true)
+  sketch back_plan on yz { back = rect(200 mm, 200 mm) }
+  front_only = cut(back_plan, depth: 100 mm)
+  sketch ring_plan on yz { ring = offset(polygon([[7 mm, -7 mm], [20 mm, -4 mm], [36 mm, 6 mm], [44 mm, 11.5 mm], [44 mm, 13 mm], [36 mm, 12 mm], [20 mm, 5 mm], [7 mm, -3 mm]]), 3 mm) - polygon([[7 mm, -7 mm], [20 mm, -4 mm], [36 mm, 6 mm], [44 mm, 11.5 mm], [44 mm, 13 mm], [36 mm, 12 mm], [20 mm, 5 mm], [7 mm, -3 mm]]) }
+  step = offset(egg.sides, by: -(wall + 0.15 mm), within: ring_plan)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

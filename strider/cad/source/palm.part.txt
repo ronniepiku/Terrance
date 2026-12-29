@@ -1,7 +1,7 @@
 partdown 3
 part "Palm" {
   material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
-  color "#3a3f49"
+  color "#15161a"
   made by print(walls: 5, infill: 100)
 
   // The origin is the wrist, where the forearm ends. The grip servo stands inside and looks at the fingers.

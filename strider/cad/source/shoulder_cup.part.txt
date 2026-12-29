@@ -1,7 +1,7 @@
 partdown 3
 part "Shoulder cup" {
   material "PA12-CF" (density: 1060 kg/m3, modulus: 3.8 GPa, poisson: 0.35, yield: 48 MPa)
-  color "#e8682f"
+  color "#7a0a10"
   made by print(walls: 6, infill: 60)
 
   // The origin is the shoulder's centre. The front disc sits on the roll motor, and the ring below holds the yaw motor.
