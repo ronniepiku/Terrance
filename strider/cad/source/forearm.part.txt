@@ -88,6 +88,11 @@ part "Forearm" {
   coupler_room = cut(coupler_plan, depth: 17.4 mm)
   sketch wire_plan on xy(-46 mm) { wires = rect(14 mm, 5 mm, center: [0, -15.7 mm], corner: 2 mm) }
   wires = cut(wire_plan, depth: 60 mm)
+  // The hand's cables come in here from the inner side of the elbow. The camera's cable leaves again near the wrist.
+  sketch entry_plan on xz(40 mm) { entry = circle(d: 7 mm, center: [0, -57 mm]) }
+  entry = cut(entry_plan, depth: 23 mm)
+  sketch camera_cable_plan on yz(30 mm) { way = circle(d: 4.5 mm, center: [0, -150 mm]) }
+  camera_way = cut(camera_cable_plan, depth: 18 mm)
   upper_bearing = hole(bearing_plate.start, at: [0, 0], d: 19 mm, depth: 5 mm)
   upper_step = hole(bearing_plate.start, at: [0, 0], d: 15 mm)
   sketch lower_bearing_plan on xy(-length + 5 mm) { bearing = circle(d: 26 mm) }

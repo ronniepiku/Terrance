@@ -53,6 +53,9 @@ part "Palm" {
   screws = cut(screw_plan, depth: 20 mm)
   sketch head_plan on xy(1 mm) { heads = repeat(circle(d: 4.6 mm), at: [[10.25 mm, aside - 8.3 mm], [-10.25 mm, aside - 8.3 mm], [10.25 mm, aside - 32.8 mm], [-10.25 mm, aside - 32.8 mm]]) }
   heads = cut(head_plan, depth: roof - 2.5 mm)
+  // The camera's cable comes in here. The hole on the other side is for the other hand, and lets water out.
+  sketch camera_cable_plan on yz { way = circle(d: 4.5 mm, center: [0, -roof - 53.6 mm]) }
+  camera_ways = cut(camera_cable_plan)
   // Two screws hold the soft cap between the fingers.
   sketch cap_plan on yz { cap_screws = circle(d: 2.7 mm, center: [8 mm, -height + 4 mm]) + circle(d: 2.7 mm, center: [-8 mm, -height + 4 mm]) }
   cap_screws = cut(cap_plan)

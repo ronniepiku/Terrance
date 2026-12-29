@@ -126,6 +126,9 @@ part "Thigh" {
   plug_way = cut(plug_plan, depth: 7.8 mm)
   soft_plug_way = fillet(edges(plug_way.start, plug_way.walls, concave), 2 mm)
 
+  // The knee motor's cable comes in here from the inner side, in a rubber grommet.
+  sketch entry_plan on xz(40 mm) { entry = circle(d: 8 mm, center: [12 mm, -112 mm]) }
+  entry = cut(entry_plan, depth: 18 mm)
   // The plate lies flush in its recess.
   sketch recess_plan on xz(-29.2 mm) {
     middle = path([27 mm, 0], spline([[front, -45 mm], [front + 2 mm, -100 mm], [front + 1 mm, -length + 45 mm], [front - 0.5 mm, -length]]), line([-10 mm, -length]), line([-30.6 mm, -length + 17.6 mm]), spline([[-27 mm, -length + 22.7 mm], [-22.7 mm, -length + 27 mm], [-17.7 mm, -length + 30.6 mm], [-14.2 mm, -length + 32.9 mm], [-12.2 mm, -length + 36.8 mm], [-11.2 mm, -length + 43 mm], [-10.8 mm, -length + 52 mm], [front - waist + 1 mm, -length + 80 mm], [front - waist, -85 mm], [-22 mm, -35 mm], [-27.5 mm, 0]]))

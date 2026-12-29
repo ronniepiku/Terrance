@@ -9,9 +9,10 @@ part "Wrist tube" {
   param into_hand = 9 mm in 8..13 mm "Length inside the palm"
   sketch plan on xy(-into_hand) { ring = circle(d: 10 mm) - circle(d: 8 mm) }
   body = extrude(plan, up + into_hand)
+  // why: one round hole and no slot, because a slot weakens the tube against twisting. Crimp the plugs after threading.
   // The cables leave the tube here, halfway up the forearm, and lie in a loose turn round it.
-  sketch slot_plan on yz { slot = slot(from: [0, 40 mm], to: [0, 52 mm], width: 5 mm) }
-  cable_slot = cut(slot_plan, depth: 10 mm)
+  sketch cable_plan on yz { way = circle(d: 5 mm, center: [0, 46 mm]) }
+  cable_way = cut(cable_plan, depth: 10 mm)
   sketch cross_plan on yz { holes = circle(d: 3.1 mm, center: [0, -5.6 mm]) + circle(d: 3.1 mm, center: [0, up - 3.8 mm]) }
   cross_holes = cut(cross_plan)
   frame servo_end = place(origin: [0, 0, up + 6.4 mm], z: [0, 0, 1], x: [1, 0, 0])

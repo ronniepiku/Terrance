@@ -7,7 +7,7 @@ part "Battery cap" {
   // A soft lid that snaps over the rim of the battery case. It holds both packs if the robot falls, and keeps
   // dust and drips out. The origin is the middle of the case's flat front, level with its rim.
   param width = 130 mm in 124..150 mm "Width of the case"
-  param depth = 46 mm in 44..54 mm "Depth of the case"
+  param depth = 58 mm in 44..60 mm "Depth of the case"
   param skirt = 11 mm in 9..16 mm "How far it reaches down"
   let wall = 1.8 mm
   let gap = 0.2 mm

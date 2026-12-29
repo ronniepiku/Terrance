@@ -10,7 +10,7 @@ part "Pelvis" {
   param motor_d = 57 mm "Diameter of a yaw motor"
   param low = 50 mm in 50..62 mm "Underside above the hip axes"
   param high = 117 mm in 100..120 mm "Top above the hip axes"
-  param wall = 3.2 mm in 2..5 mm "Wall"
+  param wall = 4.2 mm in 2..5 mm "Wall"
   let seat = 65 mm
   let od = seat + 2 * wall
 
@@ -27,7 +27,7 @@ part "Pelvis" {
   raised = cut(side_view, outside: true)
   soft_rim = fillet(edges(body.end, body.sides), 3 mm)
 
-  // The middle is hollow and open below, for the power board and the cables of both legs.
+  // The middle is hollow and open below. The fan blows out here, and the cables of both legs pass.
   sketch room_plan on xy(high - 4.5 mm) {
     left = circle(d: od, center: [-yaw_x, half_hips])
     right = circle(d: od, center: [-yaw_x, -half_hips])
@@ -53,17 +53,33 @@ part "Pelvis" {
   collar = extrude(collar_plan, 30 mm)
   soft_collar = fillet(edges(collar.sides.near([-48 mm, 0, high + 6 mm]) + collar.sides.near([-20 mm, 46.8 mm, high + 6 mm]) + collar.sides.near([-20 mm, -46.8 mm, high + 6 mm]), body.end, concave), 2.4 mm)
 
+  // A thicker band round the lower rim of each socket, where the bearing pushes in a stumble.
+  sketch band_plan on xy(low) { bands = circle(d: od + 5 mm, center: [-yaw_x, half_hips]) + circle(d: od + 5 mm, center: [-yaw_x, -half_hips]) }
+  bands = extrude(band_plan, 20 mm)
+  soft_bands = fillet(edges(bands.end, bands.sides), 2 mm)
+  // The deck is 2 mm thicker round the yaw motors' screws. The pads stop short of the chest's hem.
+  sketch pad_plan on xy(high) { pads = circle(d: 56 mm, center: [-yaw_x, half_hips]) + circle(d: 56 mm, center: [-yaw_x, -half_hips]) - rect(100 mm, 118 mm, center: [-6.5 mm, 0]) }
+  pads = extrude(pad_plan, 2 mm)
+
   // Each socket: a seat for the double row 3810 bearing below, and the yaw motor above it.
   sketch seat_plan on xy(low + 12.2 mm) { seats = circle(d: seat + 0.1 mm, center: [-yaw_x, half_hips]) + circle(d: seat + 0.1 mm, center: [-yaw_x, -half_hips]) }
   seats = cut(seat_plan, depth: 40 mm)
   sketch bore_plan on xy(high - 2.9 mm) { bores = circle(d: motor_d + 0.4 mm, center: [-yaw_x, half_hips]) + circle(d: motor_d + 0.4 mm, center: [-yaw_x, -half_hips]) }
   bores = cut(bore_plan, depth: 90 mm)
-  sketch vent_plan on xy(high + 5 mm) { vents = circle(d: 22 mm, center: [-yaw_x, half_hips]) + circle(d: 22 mm, center: [-yaw_x, -half_hips]) + rect(50 mm, 44 mm, center: [-4 mm, 0], corner: 10 mm) }
+  sketch vent_plan on xy(high + 5 mm) { vents = circle(d: 22 mm, center: [-yaw_x, half_hips]) + circle(d: 22 mm, center: [-yaw_x, -half_hips]) + rect(63 mm, 44 mm, center: [-10.5 mm, 0], corner: 10 mm) }
   vents = cut(vent_plan, depth: 30 mm)
-  // Four M3 x 6 screws hold each yaw motor from above. They stand clear of the chest's hem.
+  // Four M3 x 8 screws hold each yaw motor from above. They stand clear of the chest's hem.
   sketch motor_screw_plan on xy(high + 5 mm) { holes = repeat(circle(d: 3.4 mm), at: ring(center: [-yaw_x, half_hips], d: 38 mm, count: 4)) + repeat(circle(d: 3.4 mm), at: ring(center: [-yaw_x, -half_hips], d: 38 mm, count: 4)) }
   motor_screws = cut(motor_screw_plan, depth: 30 mm)
-  // The yaw motors' plugs stand in the middle room, next to the power board.
+  // The cables of the legs pass here into the room behind, and leave through the opening in its floor.
+  sketch cable_plan on yz(-40 mm) { way = slot(from: [-9 mm, 98 mm], to: [9 mm, 98 mm], width: 11 mm) }
+  cable_way = cut(cable_plan, depth: 14 mm)
+  // Four M3 screws hold the plate with the fan, and two hold the belly cover.
+  sketch fan_screw_plan on xy(high + 5 mm) { taps = repeat(circle(d: 2.6 mm), at: [[-20 mm, 27 mm], [-20 mm, -27 mm], [8 mm, 27 mm], [8 mm, -27 mm]]) }
+  fan_screws = cut(fan_screw_plan, depth: 14 mm)
+  sketch belly_screw_plan on xz { holes = circle(d: 3.4 mm, center: [15 mm, 93 mm]) }
+  belly_screws = cut(belly_screw_plan)
+  // The yaw motors' plugs stand in the middle room.
   sketch plug_plan on xy(high - 5 mm) { plugs = polygon([[-yaw_x + 11.31 mm, half_hips - 24.04 mm], [-yaw_x + 24.75 mm, half_hips - 37.48 mm], [-yaw_x + 37.48 mm, half_hips - 24.75 mm], [-yaw_x + 24.04 mm, half_hips - 11.31 mm]]) + polygon([[-yaw_x + 11.31 mm, -half_hips + 24.04 mm], [-yaw_x + 24.75 mm, -half_hips + 37.48 mm], [-yaw_x + 37.48 mm, -half_hips + 24.75 mm], [-yaw_x + 24.04 mm, -half_hips + 11.31 mm]]) }
   plug_ways = cut(plug_plan, depth: 11 mm)
 

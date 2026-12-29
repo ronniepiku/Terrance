@@ -6,7 +6,7 @@ part "Grip link" {
 
   // Runs from a pin on the crank, at the origin, to the ball on a finger.
   param length = 22 mm in 18..26 mm "Pin to ball"
-  sketch plan on xy(-2 mm) { outline = circle(d: 7.8 mm) + circle(d: 9 mm, center: [length, 0]) + rect(length, 5.6 mm, center: [length / 2, 0]) }
+  sketch plan on xy(-2 mm) { outline = circle(d: 8.8 mm) + circle(d: 10.4 mm, center: [length, 0]) + rect(length, 6.8 mm, center: [length / 2, 0]) }
   body = extrude(plan, 4 mm)
   pin_hole = hole(body.end, at: [0, 0], d: 3.2 mm)
   // The ball snaps in from below.

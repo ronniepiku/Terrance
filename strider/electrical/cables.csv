@@ -1,0 +1,48 @@
+cable,number,length mm (each),outside mm,wires
+"Leg cable, loop at the hip yaw joint",2,112,8,2 x 16 AWG + CAN pair 24 AWG
+"Leg cable, loop at the hip roll joint",2,128,8,2 x 16 AWG + CAN pair 24 AWG
+"Leg cable, loop at the hip pitch joint",2,157,8,2 x 16 AWG + CAN pair 24 AWG
+Leg cable along the thigh,2,40,8,2 x 16 AWG + CAN pair 24 AWG
+Branch to the knee motor,2,74,5,2 x 18 AWG + CAN pair
+"Leg cable, loop at the knee",2,134,8,2 x 16 AWG + CAN pair 24 AWG
+"Leg cable into the shin, to the upper ankle motor",2,30,6,2 x 16 AWG + CAN pair 24 AWG
+Flat cable to the lower ankle motor,2,142,3.4,"2 x 18 AWG + CAN pair, side by side"
+"Arm cable, loop at the shoulder pitch joint",2,120,8,2 x 16 AWG + CAN pair + 3 x 20 AWG for the servos
+"Arm cable, loop at the shoulder roll joint",2,64,8,2 x 16 AWG + CAN pair + 3 x 20 AWG for the servos
+"Arm cable, loop at the shoulder yaw joint",2,105,8,2 x 16 AWG + CAN pair + 3 x 20 AWG for the servos
+Arm cable to the elbow motor,2,62,6,2 x 16 AWG + CAN pair + 3 x 20 AWG for the servos
+"Hand cable, loop at the elbow",2,172,6,3 x 20 AWG
+Hand cable to the wrist servo,2,29,4,3 x 20 AWG
+Hand camera cable in the forearm,2,118,2.8,"USB 2.0, 2.8 mm"
+"Hand camera cable, loop at the wrist",2,125,2.8,"USB 2.0, 2.8 mm"
+Left battery lead,1,208,5,2 x 16 AWG side by side
+Left leg cable in the body,1,275,8,2 x 16 AWG + CAN pair 24 AWG
+Left arm cable in the body,1,90,8,2 x 16 AWG + CAN pair + 3 x 20 AWG for the servos
+Left hip yaw motor cable,1,30,5,2 x 18 AWG + CAN pair
+Left shoulder motor cable,1,41,5,2 x 18 AWG + CAN pair
+Right battery lead,1,231,5,2 x 16 AWG side by side
+Right leg cable in the body,1,281,8,2 x 16 AWG + CAN pair 24 AWG
+Right arm cable in the body,1,154,8,2 x 16 AWG + CAN pair + 3 x 20 AWG for the servos
+Right hip yaw motor cable,1,30,5,2 x 18 AWG + CAN pair
+Right shoulder motor cable,1,47,5,2 x 18 AWG + CAN pair
+Diodes to contactor,1,18,5,2 x 14 AWG side by side
+Contactor to fuse board,1,183,5,2 x 14 AWG side by side
+Contactor to regen clamp,1,16,4,2 x 16 AWG
+Regen clamp to brake resistor,1,50,3,2 x 16 AWG
+Fuse board to the 12 V converters,1,55,3,2 x 18 AWG
+Fuse board to the computer converter,1,72,3,2 x 18 AWG
+12 V to the computer,1,73,4,2 x 18 AWG
+12 V to the servo adapter,1,6,3,2 x 18 AWG
+12 V to the fan,1,136,2.5,2 x 18 AWG
+USB: computer to hub,1,83,4,USB 2.0
+USB: hub to controller board,1,95,3.5,USB 2.0
+USB: hub to depth camera,1,136,4,USB 2.0
+USB: hub to servo adapter,1,20,3.5,USB 2.0
+"Motor data, left side",1,93,3,CAN pair 24 AWG
+"Motor data, right side",1,92,3,CAN pair 24 AWG
+Servo lines to the head,1,80,4,3 x 20 AWG
+Microphone and eye lines to the head,1,103,4,2 x 24 AWG signal
+Stop button to timer relay,1,63,3,2 x 24 AWG signal
+Speaker cable,1,22,2.5,2 x 24 AWG signal
+Status light and chest V cable,1,63,2.5,2 x 24 AWG signal
+Contactor and precharge control,1,108,2.5,2 x 24 AWG signal
