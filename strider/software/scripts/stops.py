@@ -38,7 +38,7 @@ class Kneel:
 
 
 KNEEL = {
-    "strider": Kneel(ahead=0.281, height=0.38, pitch=0.666, shoulder=-2.22, elbow=-0.87, seconds=0.92, hold=0.55),
+    "strider": Kneel(ahead=0.26, height=0.41, pitch=0.62, shoulder=-2.22, elbow=-0.87, seconds=1.05, hold=0.55),
     "centaur": Kneel(ahead=0.079, height=0.436, pitch=-0.887, shoulder=-0.997, elbow=-1.491, seconds=0.71, hold=0.8),
 }
 

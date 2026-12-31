@@ -13,6 +13,7 @@ backwards, facing uphill.
 """
 
 import multiprocessing as mp
+import os
 import re
 import sys
 from dataclasses import dataclass, replace
@@ -964,6 +965,8 @@ def steady_point(points, near, margin):
     return least_squares(lambda p: np.r_[p - near, 100 * np.minimum(0, normals @ p - limits - keep)], widest[:2]).x
 
 
+# The friction between sole and step is drawn from this range. GRIP=0.3,0.5 python climb.py strider  tests wet, smooth steps.
+GRIP = tuple(float(v) for v in os.environ.get("GRIP", "0.4,0.9").split(","))
 ROBOTS = {"strider": (Biped, 0.10), "centaur": (Quadruped, 0.05)}
 
 
@@ -981,7 +984,7 @@ def random_flight(job):
     name, stairs_name, down, shove, load, seed = job
     rng = np.random.default_rng(seed)
     robot = climber(name, stairs_name, load=load, foothold_error=(0.006, 0.004), seed=seed)
-    truth = build(robot.xml, robot.stairs, load=load * rng.uniform(1.5, 2.5) / 2, friction=rng.uniform(0.4, 0.9))
+    truth = build(robot.xml, robot.stairs, load=load * rng.uniform(1.5, 2.5) / 2, friction=rng.uniform(*GRIP))
     trunk = truth.body("base").id
     truth.body_mass[trunk] *= rng.uniform(0.9, 1.1)
     truth.body_ipos[trunk] += rng.uniform((-0.015, -0.010, 0), (0.015, 0.010, 0))

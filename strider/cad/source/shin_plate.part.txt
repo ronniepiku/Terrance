@@ -16,7 +16,7 @@ part "Shin plate" {
   sketch side_view on xz(-29.2 mm - plate) {
     leg = path([27 mm, 0], spline([[4 mm + calf - 1.5 mm, -36 mm], [4 mm + calf, -high], [4 mm + calf, -low], [4 mm + calf - 11 mm, -low - 36 mm], [15 mm, -220 mm], [13 mm, -length]]), line([-13 mm, -length]), spline([[-12 mm, -230 mm], [-15 mm, -low - 40 mm], [4 mm - calf, -low], [4 mm - calf, -high], [-26.5 mm, -36 mm], [-27 mm, 0]]))
     lower_end = path([-60 mm, 60 mm], line([60 mm, 60 mm]), line([60 mm, -154 mm]), spline([[33 mm, -156 mm], [21 mm, -166 mm], [4 mm, -168 mm], [-12 mm, -166 mm], [-25 mm, -156 mm], [-60 mm, -154 mm]]))
-    lighter = circle(d: 20 mm, center: upper) + circle(d: 20 mm, center: lower)
+    lighter = circle(d: 20 mm, center: lower)
     outline = circle(d: 55 mm) + offset(leg & lower_end, -1.2 mm) - circle(d: 14 mm) - lighter
   }
   plate_body = extrude(side_view, plate)
@@ -24,6 +24,10 @@ part "Shin plate" {
   // Six screws and three 4 mm steel pins go into the motor's output.
   sketch screw_plan on xz(-26 mm) { holes = repeat(circle(d: 3.2 mm), at: screws) + repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 27 mm, count: 6)) + repeat(circle(d: 4 mm), at: ring(center: [0, 0], d: 24 mm, count: 3, start: 30 deg)) }
   screw_holes = cut(screw_plan, depth: 20 mm)
+  // The bolt between the upper ankle's crank and its rod passes the plate, and swings in this opening,
+  // from 80 degrees up to 75 degrees down.
+  sketch swing_plan on xz(-26 mm) { swing = (circle(d: 58 mm, center: upper) - circle(d: 38 mm, center: upper)) & polygon([[4 mm, -high], [-11.5 mm, -high + 58 mm], [-60 mm, -high + 58 mm], [-60 mm, -high - 59 mm], [-6.4 mm, -high - 59 mm]]) + circle(d: 10 mm, center: [-2.2 mm, -high + 23.2 mm]) + circle(d: 10 mm, center: [-0.2 mm, -high - 23.6 mm]) }
+  swing = cut(swing_plan, depth: 20 mm)
 
   frame knee = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
 }

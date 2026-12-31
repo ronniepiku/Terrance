@@ -1,0 +1,35 @@
+partdown 3
+part "Board frame" {
+  material "PETG"
+  color "#2b2e35"
+  made by print(walls: 3, infill: 100)
+
+  // Carries every circuit board but the computer, on both faces, and the depth camera on its slanted foot. It slides up into the
+  // chest between two pairs of lugs, and one M3 x 25 screw on each side holds it. The origin is midway between the shoulders.
+  param face = 23 mm in 22..24 mm "Front of the frame, forward of the shoulders' axis"
+  sketch plate_plan on yz(face) { plate = rect(101 mm, 132 mm, center: [0, -72 mm], corner: 4 mm) }
+  plate = extrude(plate_plan, 3 mm, down: true)
+  // The depth camera's back lies against this foot, 45 degrees down. Two M3 screws hold it.
+  sketch foot_plan on xz(-30 mm) { foot = polygon([[4.2 mm, -157.2 mm], [face, -138.4 mm], [face, -134 mm], [face - 3 mm, -134 mm], [face - 3 mm, -137.2 mm], [2.1 mm, -155.1 mm]]) }
+  foot = extrude(foot_plan, 60 mm)
+  // Two ends with M3 heat-set inserts for the screws through the chest's sides.
+  sketch end_plan on xz(-50.5 mm) { end = rect(10 mm, 9 mm, center: [26 mm, -136 mm]) }
+  left_end = extrude(end_plan, 10 mm)
+  right_end = mirror(left_end, across: xz)
+  sketch insert_plan on xz { insert = circle(d: 4 mm, center: [26 mm, -136 mm]) }
+  inserts = cut(insert_plan)
+  // Feet for the boards: M2.5 x 6 screws cut their own thread.
+  sketch front_feet_plan on yz(face - 1 mm) { feet = repeat(circle(d: 6 mm), at: [[-43 mm, -60 mm], [17 mm, -60 mm], [-43 mm, -16 mm], [17 mm, -16 mm], [29 mm, -55 mm], [43 mm, -21 mm], [29 mm, -101 mm], [43 mm, -67 mm], [16 mm, -130 mm], [42 mm, -110 mm]]) }
+  front_feet = extrude(front_feet_plan, 5 mm)
+  sketch back_feet_plan on yz(face - 2 mm) { feet = repeat(circle(d: 6 mm), at: [[-43.5 mm, -127.5 mm], [43.5 mm, -127.5 mm], [-43.5 mm, -88.5 mm], [43.5 mm, -88.5 mm], [-43.4 mm, -76.7 mm], [-4.6 mm, -51.3 mm], [6.3 mm, -73.7 mm], [25.7 mm, -54.3 mm], [-42 mm, -41.5 mm], [-6 mm, -14.5 mm], [6 mm, -28 mm], [46 mm, -28 mm]]) }
+  back_feet = extrude(back_feet_plan, 5 mm, down: true)
+  sketch tap_plan on yz(face + 10 mm) { taps = repeat(circle(d: 2.1 mm), at: [[-43 mm, -60 mm], [17 mm, -60 mm], [-43 mm, -16 mm], [17 mm, -16 mm], [29 mm, -55 mm], [43 mm, -21 mm], [29 mm, -101 mm], [43 mm, -67 mm], [16 mm, -130 mm], [42 mm, -110 mm], [-43.5 mm, -127.5 mm], [43.5 mm, -127.5 mm], [-43.5 mm, -88.5 mm], [43.5 mm, -88.5 mm], [-43.4 mm, -76.7 mm], [-4.6 mm, -51.3 mm], [6.3 mm, -73.7 mm], [25.7 mm, -54.3 mm], [-42 mm, -41.5 mm], [-6 mm, -14.5 mm], [6 mm, -28 mm], [46 mm, -28 mm]]) }
+  taps = cut(tap_plan, depth: 40 mm)
+  // M3 holes for the contactor and the brake resistor.
+  sketch bolt_plan on yz(face + 10 mm) { bolts = repeat(circle(d: 3.4 mm), at: [[-20 mm, -82 mm], [20 mm, -82 mm], [-41.5 mm, -121 mm], [-2.5 mm, -121 mm]]) }
+  bolts = cut(bolt_plan, depth: 40 mm)
+  // Holes for cables and cable ties.
+  sketch way_plan on yz(face + 10 mm) { ways = repeat(slot(from: [-6 mm, 0], to: [6 mm, 0], width: 5 mm), at: [[-24 mm, -102 mm], [0, -102 mm], [24 mm, -102 mm], [20 mm, -45 mm], [-24 mm, -45 mm]]) }
+  ways = cut(way_plan, depth: 40 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

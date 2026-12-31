@@ -20,8 +20,27 @@ part "Electronics tray" {
   bosses = extrude(boss_plan, 11.6 mm)
   sketch insert_plan on yz(face + 1 mm) { inserts = circle(d: 4 mm, center: [30 mm, screws]) + circle(d: 4 mm, center: [-30 mm, screws]) }
   inserts = cut(insert_plan, depth: 16 mm)
-  sketch slot_plan on yz(face) { slots = repeat(slot(from: [-6 mm, 0], to: [6 mm, 0], width: 3.2 mm), at: grid(center: [0, -91 mm], count: [3, 6], step: [27 mm, 16 mm])) }
+  sketch slot_plan on yz(face) { slots = repeat(slot(from: [-6 mm, 0], to: [6 mm, 0], width: 3.2 mm), at: grid(center: [0, -91 mm], count: [2, 6], step: [74 mm, 16 mm])) }
   slots = cut(slot_plan, depth: 5 mm)
+  // Between the ribs the tray and the chest's back make a duct. This floor closes it below, so that the cool air has to rise.
+  // A strip of foam seals it against the chest.
+  sketch duct_floor_plan on xy(low + 3 mm) { floor = rect(9.4 mm, 60 mm, center: [face - 5.7 mm, 0]) }
+  duct_floor = extrude(duct_floor_plan, 2 mm)
+  // The fuse board stands in front of this window, and its fuses point through it at the fuse cover.
+  sketch fuse_tab_plan on yz(face) { tab = rect(27.5 mm, 42.5 mm, center: [33.75 mm, -4.75 mm], corner: 7 mm) }
+  fuse_tab = extrude(fuse_tab_plan, 2.4 mm, down: true)
+  sketch fuse_foot_plan on yz(face - 1 mm) { feet = repeat(circle(d: 5 mm), at: [[23 mm, 14 mm], [44.5 mm, 14 mm], [23 mm, -18 mm], [44.5 mm, -18 mm]]) }
+  fuse_feet = extrude(fuse_foot_plan, 5 mm)
+  sketch fuse_window_plan on yz(face + 1 mm) { window = rect(20 mm, 28 mm, center: [34 mm, -1 mm], corner: 2 mm) }
+  fuse_window = cut(fuse_window_plan, depth: 5 mm)
+  sketch fuse_screw_plan on yz(face + 6 mm) { taps = repeat(circle(d: 2.1 mm), at: [[23 mm, 14 mm], [44.5 mm, 14 mm], [23 mm, -18 mm], [44.5 mm, -18 mm]]) }
+  fuse_screws = cut(fuse_screw_plan, depth: 10 mm)
+  // Four M3 screws hold the computer on its spacers.
+  sketch computer_screw_plan on yz(face + 1 mm) { holes = repeat(circle(d: 3.2 mm), at: [[29 mm, -48 mm], [-29 mm, -48 mm], [29 mm, -134 mm], [-29 mm, -134 mm]]) }
+  computer_screws = cut(computer_screw_plan, depth: 5 mm)
+  // Room for the insert that holds the fuse cover.
+  sketch relief_plan on yz(-47 mm) { relief = circle(d: 11 mm, center: [35 mm, -17.5 mm]) }
+  relief = cut(relief_plan, depth: 20 mm)
   frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame computer = place(origin: [face, 0, -91 mm], z: [1, 0, 0], x: [0, 0, 1])
 }

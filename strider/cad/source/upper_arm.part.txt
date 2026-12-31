@@ -53,6 +53,9 @@ part "Upper arm" {
   // The four screws of the yaw motor and a long key pass through these holes, before the elbow motor goes in.
   sketch key_plan on xy(-length + 36 mm) { keys = repeat(circle(d: 7.6 mm), at: [[6 mm, 10.39 mm], [-6 mm, 10.39 mm], [-6 mm, -10.39 mm], [6 mm, -10.39 mm]]) }
   key_holes = cut(key_plan, depth: 16 mm)
+  // The elbow motor's cable comes in here from behind, in a rubber grommet.
+  sketch entry_plan on yz(-10 mm) { entry = circle(d: 9 mm, center: [0, -135 mm]) }
+  entry = cut(entry_plan, depth: 30 mm)
   // Four M3 screws through the floor hold the motor's back. Its thread is only 4 mm deep, so a longer screw would block.
   sketch floor_screw_plan on xz(40 mm) { holes = repeat(circle(d: 3.4 mm), at: ring(center: [0, -length], d: 38 mm, count: 4, start: 59 deg)) }
   floor_screws = cut(floor_screw_plan, depth: 20 mm)

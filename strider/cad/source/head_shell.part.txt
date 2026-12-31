@@ -2,11 +2,12 @@ partdown 3
 part "Head shell" {
   material "PETG"
   color "#0d0e11"
-  made by print(walls: 3, infill: 0)
+  made by print(walls: 4, infill: 0)
 
   // The origin is the middle of the egg.
   param r = 75 mm in 65..90 mm "Radius of the egg"
   param wall = 1.6 mm in 1.2..2.4 mm "Wall"
+  param web_wall = 3.2 mm in 1.8..3.2 mm "Webs beside the nodding servo"
 
   sketch egg_plan on xz { half = path([0, r + 10 mm], arc([r, 10 mm], center: [0, 10 mm], way: cw), arc([r * 0.77, -r * 0.75], radius: r * 1.9, way: cw), arc([r * 0.42, -r * 1.06], radius: r * 0.55, way: cw), line([0, -r * 1.06])) }
   egg = revolve(egg_plan, axis: y)
@@ -22,15 +23,19 @@ part "Head shell" {
 
   // Two webs across the head, joined by a short wall and a bar, make a socket for the nodding servo. It goes in from below,
   // and four M2 x 6 screws hold its upper end.
+  // why: a knock on the brow or the back twists the head round the servo, and the webs take all of it in bending.
   let axis = -r * 1.06 + 22 mm
   sketch web_plan on yz {
     socket = rect(35.4 mm, 47.5 mm, center: [0, axis + 11.3 mm])
-    arms = path([-60.4 mm, -46 mm], line([60.4 mm, -46 mm]), line([65.8 mm, -31 mm]), line([-65.8 mm, -31 mm]), line([-60.4 mm, -46 mm]))
+    arms = polygon([[-60.4 mm, -46 mm], [60.4 mm, -46 mm], [65.54 mm, -33 mm], [69.25 mm, -20 mm], [71.5 mm, -8 mm], [-71.5 mm, -8 mm], [-69.25 mm, -20 mm], [-65.54 mm, -33 mm]])
+    gussets = polygon([[17 mm, -53 mm], [17.7 mm, -53 mm], [26.8 mm, -46 mm], [17 mm, -46 mm]]) + polygon([[-17 mm, -53 mm], [-17.7 mm, -53 mm], [-26.8 mm, -46 mm], [-17 mm, -46 mm]])
     ways = rect(16 mm, 7 mm, center: [0, axis + 26 mm], corner: 3 mm)
-    web = round(socket + arms, 4 mm) - ways
+    // The post's corners pass here when the head nods.
+    notches = rect(4 mm, 4 mm, center: [16.6 mm, axis - 11.7 mm]) + rect(4 mm, 4 mm, center: [-16.6 mm, axis - 11.7 mm])
+    web = socket + arms + gussets - ways - notches
   }
-  front_web = extrude(web_plan, 1.8 mm, from: 12.6 mm)
-  back_web = extrude(web_plan, 1.8 mm, from: -14.4 mm)
+  front_web = extrude(web_plan, web_wall, from: 12.6 mm)
+  back_web = extrude(web_plan, web_wall, from: -12.6 mm - web_wall)
   sketch wall_plan on xy(axis + 35 mm) { wall_front = rect(27 mm, 2.9 mm, center: [0, 16.85 mm]) }
   short_wall = extrude(wall_plan, 21 mm, down: true)
   sketch bar_plan on xy(axis + 36 mm) { bar = rect(27 mm, 2.2 mm, center: [0, -17.5 mm]) }
